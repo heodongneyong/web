@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 1,
+  "game": "PickSide",
+  "locale": "ko-KR",
+  "playerRange": [
+    2,
+    4
+  ],
+  "cardCount": 30,
+  "rules": {
+    "twistReveal": "after_first_vote_results",
+    "adultPolicy": "off_by_default_require_all_adults_and_unanimous_opt_in",
+    "passAllowed": true,
+    "noRepeatWithinSession": true,
+    "seatOrder": "clockwise_skip_empty_seats",
+    "whenTwoPlayers": "left_and_right_both_mean_the_other_player"
+  },
+  "packs": [
+    {
+      "id": "money",
+      "name": "돈·직장",
+      "adultOnly": false,
+      "count": 30
+    }
+  ],
+  "cards": [
+    {
+      "id": "money-01",
+      "packId": "money",
+      "category": "돈·직장",
+      "question": "다음 회사의 복지를 고른다면?",
+      "optionA": "매주 수요일 휴무",
+      "optionB": "매년 두 달 연속 유급휴가",
+      "twist": "두 달의 시기를 회사가 정한다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "money-02",
+      "packId": "money",
+      "category": "돈·직장",
+      "question": "월급날 어떤 알림을 받겠어?",
+      "optionA": "내 월급 50만 원 인상",
+      "optionB": "나 빼고 팀원 전부 100만 원 인상",
+      "twist": "팀원 전부가 지난달 내 일을 대신 해줬다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "money-03",
+      "packId": "money",
+      "category": "돈·직장",
+      "question": "10억을 받는 조건, 어느 쪽이 나아?",
+      "optionA": "10년 동안 매일 지출 내역 공개",
+      "optionB": "10년 뒤에야 받을 수 있고 그때까지 비밀 유지",
+      "twist": "공개 대상이 가족과 친구 다섯 명뿐이라면?",
+      "adultOnly": false
+    },
+    {
+      "id": "money-04",
+      "packId": "money",
+      "category": "돈·직장",
+      "question": "연봉이 같은 두 회사가 있다면?",
+      "optionA": "일은 지루하지만 퇴근 후 연락 없음",
+      "optionB": "일은 게임처럼 재밌지만 주말도 가끔 호출",
+      "twist": "두 번째 회사의 주말 호출은 재택 30분이라면?",
+      "adultOnly": false
+    },
+    {
+      "id": "money-05",
+      "packId": "money",
+      "category": "돈·직장",
+      "question": "아무도 안 보는 버튼을 누른다면?",
+      "optionA": "확실하게 3천만 원 받기",
+      "optionB": "10% 확률로 5억 원 받기",
+      "twist": "당첨금을 친구 넷이 나눠 가져야 한다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "money-06",
+      "packId": "money",
+      "category": "돈·직장",
+      "question": "회사에 생길 새로운 규칙은?",
+      "optionA": "회의는 무조건 서서 10분 이내",
+      "optionB": "메일은 하루 두 번만 확인 가능",
+      "twist": "내가 전 직원 일정 조율 담당이라면?",
+      "adultOnly": false
+    },
+    {
+      "id": "money-07",
+      "packId": "money",
+      "category": "돈·직장",
+      "question": "이직 면접에서 하나만 볼 수 있다면?",
+      "optionA": "팀원들끼리 나눈 어제의 익명 대화",
+      "optionB": "퇴사한 사람들의 솔직한 한 줄 후기",
+      "twist": "팀장이 지난주에 새로 왔다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "money-08",
+      "packId": "money",
+      "category": "돈·직장",
+      "question": "사장님이 내 성과 한 가지만 기억한다면?",
+      "optionA": "내가 낸 대박 아이디어 하나",
+      "optionB": "팀을 살린 자잘한 수습 100번",
+      "twist": "오늘 한 명을 팀장으로 뽑는다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "money-09",
+      "packId": "money",
+      "category": "돈·직장",
+      "question": "내 집에 붙일 마법 옵션은?",
+      "optionA": "평생 관리비와 공과금 무료",
+      "optionB": "직장까지 걸어서 3분인 문",
+      "twist": "이직해도 문이 새 회사로 연결된다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "money-10",
+      "packId": "money",
+      "category": "돈·직장",
+      "question": "쇼핑할 때 한 가지 제한이 생긴다면?",
+      "optionA": "모든 물건을 정가로만 사기",
+      "optionB": "할인은 되지만 배송이 무조건 30일",
+      "twist": "식재료와 생필품은 예외라면?",
+      "adultOnly": false
+    },
+    {
+      "id": "money-11",
+      "packId": "money",
+      "category": "돈·직장",
+      "question": "연봉 협상을 대신 맡긴다면?",
+      "optionA": "내 활약을 다 본 소심한 동료",
+      "optionB": "나를 오늘 처음 본 협상 전문가",
+      "twist": "성공 보수로 인상분 절반을 줘야 한다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "money-12",
+      "packId": "money",
+      "category": "돈·직장",
+      "question": "두 부업 중 하나만 가능하다면?",
+      "optionA": "실명으로 월 300만 원 버는 일상 채널",
+      "optionB": "익명으로 월 100만 원 버는 취미 뉴스레터",
+      "twist": "회사 사람들이 매주 콘텐츠를 돌려본다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "money-13",
+      "packId": "money",
+      "category": "돈·직장",
+      "question": "회사에서 실수 하나를 없앤다면?",
+      "optionA": "잘못 보낸 메일 1분 안에 완전 회수",
+      "optionB": "회의에서 뱉은 말 하루 한 번 취소",
+      "twist": "취소한 흔적은 모두에게 남는다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "money-14",
+      "packId": "money",
+      "category": "돈·직장",
+      "question": "퇴근 직전 새 업무가 왔다면?",
+      "optionA": "오늘 두 시간 더 하고 금요일 두 시간 일찍 퇴근",
+      "optionB": "내일 한 시간 먼저 출근해서 끝내기",
+      "twist": "내일 아침 폭우가 예보됐다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "money-15",
+      "packId": "money",
+      "category": "돈·직장",
+      "question": "같이 일할 파트너를 고른다면?",
+      "optionA": "일은 두 배 빠른데 파일명을 전부 최종최종으로 저장",
+      "optionB": "정리는 완벽한데 모든 결정에 내 승인 필요",
+      "twist": "내가 한 달간 휴가를 간다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "money-16",
+      "packId": "money",
+      "category": "돈·직장",
+      "question": "딱 한 번 미래의 시세를 안다면?",
+      "optionA": "내일 한 종목의 종가",
+      "optionB": "10년 뒤 가장 비싼 동네 이름",
+      "twist": "가진 돈이 100만 원이고 빌릴 수 없다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "money-17",
+      "packId": "money",
+      "category": "돈·직장",
+      "question": "공짜 쿠폰 하나를 고른다면?",
+      "optionA": "매일 2만 원 식사권, 당일 소멸",
+      "optionB": "매달 35만 원 자유 이용권, 이월 가능",
+      "twist": "식사권을 가족에게 보낼 수 있다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "money-18",
+      "packId": "money",
+      "category": "돈·직장",
+      "question": "회사에서 더 지키고 싶은 비밀은?",
+      "optionA": "내 정확한 연봉",
+      "optionB": "이직 사이트에서 본 공고 목록",
+      "twist": "공개되는 쪽은 팀장만 본다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "money-19",
+      "packId": "money",
+      "category": "돈·직장",
+      "question": "복권 1등 당첨 후 출근한다면?",
+      "optionA": "티 내지 않고 1년 더 일하기",
+      "optionB": "전 직원에게 이유를 밝히고 오늘 퇴사",
+      "twist": "내가 빠지면 절친이 세 달간 야근한다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "money-20",
+      "packId": "money",
+      "category": "돈·직장",
+      "question": "전 재산을 들여 만든 앱이 성공했다면?",
+      "optionA": "오늘 5억에 전부 매각",
+      "optionB": "평생 매출의 10% 받기",
+      "twist": "매각하면 서비스 이름과 내 이름도 사라진다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "money-21",
+      "packId": "money",
+      "category": "돈·직장",
+      "question": "스타트업 첫 멤버가 된다면?",
+      "optionA": "대표와 단둘이 모든 걸 처음부터 설계",
+      "optionB": "완성 직전 합류해 출시 책임지기",
+      "twist": "회사 지분은 첫 번째가 세 배라면?",
+      "adultOnly": false
+    },
+    {
+      "id": "money-22",
+      "packId": "money",
+      "category": "돈·직장",
+      "question": "직장에서 하루 종일 하나만 쓴다면?",
+      "optionA": "음성 메시지만 허용",
+      "optionB": "그림과 이모티콘만 허용",
+      "twist": "오늘은 신입에게 인수인계를 해야 한다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "money-23",
+      "packId": "money",
+      "category": "돈·직장",
+      "question": "100만 원을 오늘 다 써야 한다면?",
+      "optionA": "내가 평소 아까워하던 사치 한 가지",
+      "optionB": "친구들이 평생 기억할 하루 사주기",
+      "twist": "오늘 쓴 내역이 10년 뒤 다시 배달된다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "money-24",
+      "packId": "money",
+      "category": "돈·직장",
+      "question": "5년간 내 직함이 고정된다면?",
+      "optionA": "이름만 임원인 막내",
+      "optionB": "이름만 인턴인 최종 결정권자",
+      "twist": "거래처에는 명함만 보여줄 수 있다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "money-25",
+      "packId": "money",
+      "category": "돈·직장",
+      "question": "새 회사 첫날 더 당황스러운 건?",
+      "optionA": "내가 면접에서 떨어뜨린 사람이 새 팀장",
+      "optionB": "내 흑역사를 가장 잘 아는 친구가 부하 직원",
+      "twist": "두 사람 모두 나를 무척 반가워한다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "money-26",
+      "packId": "money",
+      "category": "돈·직장",
+      "question": "보너스를 한 가지 형태로 받는다면?",
+      "optionA": "지금 현금 500만 원",
+      "optionB": "1년 뒤 두 배 가치의 여행 이용권",
+      "twist": "여행 이용권을 나눠 쓸 수 없다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "money-27",
+      "packId": "money",
+      "category": "돈·직장",
+      "question": "평생 한 가지 가격만 고정한다면?",
+      "optionA": "내가 단골인 모든 식당의 오늘 가격",
+      "optionB": "현재 사는 집의 월세",
+      "twist": "이사하면 집 혜택이 사라진다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "money-28",
+      "packId": "money",
+      "category": "돈·직장",
+      "question": "월요일을 바꿀 수 있다면?",
+      "optionA": "오후 1시 출근에 정상 퇴근",
+      "optionB": "정상 출근에 점심 먹고 퇴근",
+      "twist": "월요일마다 오전에만 중요한 결정이 난다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "money-29",
+      "packId": "money",
+      "category": "돈·직장",
+      "question": "혼자 만든 성과를 어떻게 나눌래?",
+      "optionA": "팀 전체가 상을 받고 나는 현금 200만 원",
+      "optionB": "나만 상을 받고 팀 회식에 200만 원 지원",
+      "twist": "수상 기록이 다음 회사 면접에 쓰인다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "money-30",
+      "packId": "money",
+      "category": "돈·직장",
+      "question": "창업 전에 한 가지를 내다볼 수 있다면?",
+      "optionA": "실패할 사업 아이템을 미리 알아보기",
+      "optionB": "함께하면 갈라설 동업자를 미리 알아보기",
+      "twist": "동업자 후보가 전부 오래된 친구라면?",
+      "adultOnly": false
+    }
+  ]
+}

@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 1,
+  "game": "PickSide",
+  "locale": "ko-KR",
+  "playerRange": [
+    2,
+    4
+  ],
+  "cardCount": 30,
+  "rules": {
+    "twistReveal": "after_first_vote_results",
+    "adultPolicy": "off_by_default_require_all_adults_and_unanimous_opt_in",
+    "passAllowed": true,
+    "noRepeatWithinSession": true,
+    "seatOrder": "clockwise_skip_empty_seats",
+    "whenTwoPlayers": "left_and_right_both_mean_the_other_player"
+  },
+  "packs": [
+    {
+      "id": "fun",
+      "name": "황당·병맛",
+      "adultOnly": false,
+      "count": 30
+    }
+  ],
+  "cards": [
+    {
+      "id": "fun-01",
+      "packId": "fun",
+      "category": "황당·병맛",
+      "question": "등장할 때마다 효과가 붙는다면?",
+      "optionA": "문 열 때마다 보스전 음악 8초",
+      "optionB": "의자에 앉을 때마다 관객 기립박수",
+      "twist": "소리가 그날의 자신감에 비례한다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "fun-02",
+      "packId": "fun",
+      "category": "황당·병맛",
+      "question": "내 몸에 동물 옵션을 달아야 한다면?",
+      "optionA": "기분이 다 보이는 강아지 꼬리",
+      "optionB": "집중할 때마다 바짝 서는 토끼 귀",
+      "twist": "매일 포커 대회에 나간다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "fun-03",
+      "packId": "fun",
+      "category": "황당·병맛",
+      "question": "비밀 요원에게 주어진 위장술은?",
+      "optionA": "정지하면 완벽한 화분",
+      "optionB": "웅크리면 완벽한 택배 상자",
+      "twist": "잠입 장소가 이사 중인 꽃집이라면?",
+      "adultOnly": false
+    },
+    {
+      "id": "fun-04",
+      "packId": "fun",
+      "category": "황당·병맛",
+      "question": "매번 한 가지 자막이 뜬다면?",
+      "optionA": "밥 먹을 때 머리 위에 음식 평점",
+      "optionB": "누굴 만날 때 상대방 호감도 변화량",
+      "twist": "숫자가 주변 사람들에게도 보인다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "fun-05",
+      "packId": "fun",
+      "category": "황당·병맛",
+      "question": "웃음소리를 바꿔야 한다면?",
+      "optionA": "시동 안 걸리는 오토바이",
+      "optionB": "물을 끝까지 빨아들이는 빨대",
+      "twist": "웃음이 터지면 주변 사람도 같은 소리가 난다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "fun-06",
+      "packId": "fun",
+      "category": "황당·병맛",
+      "question": "내가 키운 채소가 말을 한다면?",
+      "optionA": "요리할 때마다 훈수 두는 대파",
+      "optionB": "냉장고 열 때마다 박수 치는 양배추",
+      "twist": "둘 중 하나를 친구한테 입양 보낼 수 있다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "fun-07",
+      "packId": "fun",
+      "category": "황당·병맛",
+      "question": "평생 한 가지 춤을 의무로 춘다면?",
+      "optionA": "엘리베이터 문 닫히면 무조건 5초 웨이브",
+      "optionB": "횡단보도 건너기 전 제자리 탭댄스",
+      "twist": "옆 사람이 따라 하면 바로 끝난다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "fun-08",
+      "packId": "fun",
+      "category": "황당·병맛",
+      "question": "회사에 따라올 수호신은?",
+      "optionA": "회의 때 내 말에 추임새 넣는 거위",
+      "optionB": "야근할 때 사장실 앞에서 드러눕는 물개",
+      "twist": "사장님도 수호신 한 마리를 데려온다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "fun-09",
+      "packId": "fun",
+      "category": "황당·병맛",
+      "question": "말할 때마다 한 가지 효과가 붙는다면?",
+      "optionA": "끝에 무조건 광고 문구가 붙음",
+      "optionB": "첫 단어가 무조건 세 번 울림",
+      "twist": "프러포즈 때도 예외가 없다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "fun-10",
+      "packId": "fun",
+      "category": "황당·병맛",
+      "question": "친구가 내 인생에 편집 효과를 넣는다면?",
+      "optionA": "넘어질 때마다 세 각도 리플레이",
+      "optionB": "썸 타는 순간마다 슬로모션과 자막",
+      "twist": "편집자가 나를 짝사랑하고 있다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "fun-11",
+      "packId": "fun",
+      "category": "황당·병맛",
+      "question": "내 신발에 붙은 저주는?",
+      "optionA": "한 걸음마다 뽁뽁이 터지는 소리",
+      "optionB": "멈추면 양쪽 신발이 서로 말다툼",
+      "twist": "하루 한 시간은 도서관에 있어야 한다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "fun-12",
+      "packId": "fun",
+      "category": "황당·병맛",
+      "question": "펭귄 100마리가 나를 따른다면?",
+      "optionA": "내가 걸을 때마다 일렬종대",
+      "optionB": "내가 서면 다 같이 나를 둘러싸고 회의",
+      "twist": "펭귄 중 한 마리가 내 상사 말을 알아듣는다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "fun-13",
+      "packId": "fun",
+      "category": "황당·병맛",
+      "question": "지각할 때만 나타나는 탈것은?",
+      "optionA": "시속 80km의 거대한 달팽이",
+      "optionB": "목적지까지 직행하는 투명한 욕조",
+      "twist": "내릴 때 반드시 탈것에게 감사 인사를 해야 한다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "fun-14",
+      "packId": "fun",
+      "category": "황당·병맛",
+      "question": "면접 중 하나가 튀어나온다면?",
+      "optionA": "가방에서 내 장점을 외치는 미니 나",
+      "optionB": "책상 아래서 면접관 질문을 미리 맞히는 앵무새",
+      "twist": "면접관은 이걸 지원자의 기획으로 안다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "fun-15",
+      "packId": "fun",
+      "category": "황당·병맛",
+      "question": "내 방 가구 하나에 생명이 생긴다면?",
+      "optionA": "내 수면 자세를 분석하는 침대",
+      "optionB": "내 패션 점수를 매기는 전신거울",
+      "twist": "매주 월요일 가족 단톡방에 보고서를 올린다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "fun-16",
+      "packId": "fun",
+      "category": "황당·병맛",
+      "question": "재채기를 할 때마다 뭐가 나오면 좋겠어?",
+      "optionA": "꽃가루 없는 벚꽃잎 한 바구니",
+      "optionB": "내 얼굴이 인쇄된 할인 쿠폰 한 장",
+      "twist": "쿠폰을 쓰려면 내가 직접 동행해야 한다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "fun-17",
+      "packId": "fun",
+      "category": "황당·병맛",
+      "question": "하루 동안 내 얼굴이 바뀐다면?",
+      "optionA": "표정이 전부 휴대폰 기본 이모티콘",
+      "optionB": "말할 때마다 입만 화면 두 배 확대",
+      "twist": "오늘 영상 면접이 세 건이라면?",
+      "adultOnly": false
+    },
+    {
+      "id": "fun-18",
+      "packId": "fun",
+      "category": "황당·병맛",
+      "question": "평생 물만 마시면 한마디 해야 한다면?",
+      "optionA": "원산지를 맞히는 척 진지한 시음평",
+      "optionB": "물 광고처럼 카메라 찾고 미소",
+      "twist": "주변 사람이 만족해야 다음 모금을 마실 수 있다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "fun-19",
+      "packId": "fun",
+      "category": "황당·병맛",
+      "question": "요리를 할 때만 요정이 나타난다면?",
+      "optionA": "맛은 최고지만 그릇을 30개 쓰는 요정",
+      "optionB": "설거지는 다 하지만 음식 모양을 내 얼굴로 만드는 요정",
+      "twist": "오늘 상견례 음식을 준비한다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "fun-20",
+      "packId": "fun",
+      "category": "황당·병맛",
+      "question": "내 인생에 붙일 게임 기능은?",
+      "optionA": "사람과 눈 마주치면 결투 신청창",
+      "optionB": "계단을 오를 때마다 경험치 획득음",
+      "twist": "레벨이 오르면 동네 전체에 방송된다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "fun-21",
+      "packId": "fun",
+      "category": "황당·병맛",
+      "question": "반려동물이 내 직업을 정한다면?",
+      "optionA": "강아지가 고른 하루 8시간 산책 가이드",
+      "optionB": "고양이가 고른 박스 품질 평가원",
+      "twist": "상사가 그 동물이고 평가가 간식에 달렸다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "fun-22",
+      "packId": "fun",
+      "category": "황당·병맛",
+      "question": "내 차의 경적을 골라야 한다면?",
+      "optionA": "내 목소리로 조심스럽게 실례합니다",
+      "optionB": "웅장한 합창단의 비켜주세요",
+      "twist": "소리 크기가 내 심박수와 연동된다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "fun-23",
+      "packId": "fun",
+      "category": "황당·병맛",
+      "question": "거짓말할 때마다 티가 난다면?",
+      "optionA": "콧수염이 5초간 생김",
+      "optionB": "몸에서 갓 구운 붕어빵 냄새가 남",
+      "twist": "좋아하는 사람이 붕어빵 장사 중이라면?",
+      "adultOnly": false
+    },
+    {
+      "id": "fun-24",
+      "packId": "fun",
+      "category": "황당·병맛",
+      "question": "세상에서 하나만 바뀐다면?",
+      "optionA": "고백은 무조건 뮤지컬로 진행",
+      "optionB": "이별은 무조건 기자회견처럼 진행",
+      "twist": "친구들이 백댄서나 기자로 참석해야 한다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "fun-25",
+      "packId": "fun",
+      "category": "황당·병맛",
+      "question": "집에 올 때마다 마중 나오는 건?",
+      "optionA": "내 하루를 심사하는 고양이 세 마리",
+      "optionB": "내 가방을 뒤져 영수증 검사하는 너구리",
+      "twist": "통과하지 못하면 10분간 소명해야 한다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "fun-26",
+      "packId": "fun",
+      "category": "황당·병맛",
+      "question": "달리기 대회에서 쓸 필살기는?",
+      "optionA": "뒤로 달리면 두 배 빨라짐",
+      "optionB": "응원단이 내 이름을 틀릴 때마다 순간 가속",
+      "twist": "내 이름이 엄청나게 흔하다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "fun-27",
+      "packId": "fun",
+      "category": "황당·병맛",
+      "question": "밥 먹을 때 자동으로 열린다면?",
+      "optionA": "첫입 먹으면 식재료 인터뷰 영상",
+      "optionB": "마지막 한입 먹으면 내 위장의 별점 발표",
+      "twist": "배달 기사님도 같은 화면을 본다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "fun-28",
+      "packId": "fun",
+      "category": "황당·병맛",
+      "question": "중요한 순간마다 등장하는 건?",
+      "optionA": "내 왼쪽 어깨에서 반대하는 미니 변호사",
+      "optionB": "오른쪽 어깨에서 부추기는 미니 응원단",
+      "twist": "둘 다 내 목소리로 말한다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "fun-29",
+      "packId": "fun",
+      "category": "황당·병맛",
+      "question": "길을 잃었을 때 믿을 내비게이션은?",
+      "optionA": "방향 대신 감정으로 설명하는 시인",
+      "optionB": "좌우 대신 춤으로 알려주는 아이돌",
+      "twist": "약속까지 5분 남았고 둘 다 실시간 공연이라면?",
+      "adultOnly": false
+    },
+    {
+      "id": "fun-30",
+      "packId": "fun",
+      "category": "황당·병맛",
+      "question": "친구들과 단체로 저주에 걸린다면?",
+      "optionA": "한 명이 웃으면 전원이 오리 소리",
+      "optionB": "한 명이 거짓말하면 전원이 제자리 한 바퀴",
+      "twist": "이 모임이 끝나도 서로 연결된 채라면?",
+      "adultOnly": false
+    }
+  ]
+}

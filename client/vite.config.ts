@@ -13,7 +13,8 @@ export default defineConfig({
   server: {
     port: 5173,
     host: true,
-    fs: { allow: ['..'] },
+    // 질문 데이터는 서버만 읽는다. 개발 서버로도 내려받지 못하게 막는다.
+    fs: { allow: ['..'], deny: ['.env', '.env.*', '*.{crt,pem}', '**/.git/**', '**/shared/collections/**', '**/shared/questions.ts'] },
     proxy: {
       '/socket.io': {
         target: 'http://127.0.0.1:3001',

@@ -91,17 +91,17 @@ export async function leaveRoom(page) {
   }
 }
 
-/** Pick the 순한맛 pack through the 3D table, ready everyone, start, and wait for the draw phase. */
-export async function selectPackAndStart(host, guests, bots = []) {
-  const packPos = await host.evaluate(() => {
-    const obj = window.__pickside.getRoom().objects.find((o) => o.id === 'pack-mild');
+/** Pick a pack through the 3D table, ready everyone, start, and wait for the draw phase. */
+export async function selectPackAndStart(host, guests, bots = [], packId = 'mild') {
+  const packPos = await host.evaluate((id) => {
+    const obj = window.__pickside.getRoom().objects.find((o) => o.id === `pack-${id}`);
     return window.__pickside.project(obj.position.x, obj.position.y, obj.position.z);
-  });
+  }, packId);
   await host.mouse.click(packPos.x, packPos.y);
   await host.waitForSelector('[data-testid="pack-toggle"]', { timeout: 8000 });
   await host.click('[data-testid="pack-toggle"]');
   await host.keyboard.press('Escape');
-  await waitFor(host, () => (window.__pickside.getRoom()?.selectedPacks || []).includes('mild'), 8000, 'pack selected');
+  await waitFor(host, (id) => (window.__pickside.getRoom()?.selectedPacks || []).includes(id), 8000, 'pack selected', packId);
   for (const g of guests) await g.click('[data-testid="ready-btn"]');
   for (const b of bots) b.socket.emit('ready', true);
   await waitFor(host, () => window.__pickside.getRoom().players.every((p) => p.ready || p.isHost), 8000, 'all ready');
@@ -147,7 +147,8 @@ export async function chat(page, text) {
 /** A third player that speaks the real Socket.IO protocol without a browser. */
 export async function socketPlayer(code, nickname) {
   const socket = io(SERVER, { transports: ['websocket'] });
-  const state = { room: null, playerId: null, errors: [] };
+  const state = { room: null, playerId: null, errors: [], frames: [] };
+  socket.onAny((...args) => state.frames.push(JSON.stringify(args)));
   socket.on('room_state', (room) => {
     state.room = room;
   });

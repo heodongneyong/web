@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 1,
+  "game": "PickSide",
+  "locale": "ko-KR",
+  "playerRange": [
+    2,
+    4
+  ],
+  "cardCount": 30,
+  "rules": {
+    "twistReveal": "after_first_vote_results",
+    "adultPolicy": "off_by_default_require_all_adults_and_unanimous_opt_in",
+    "passAllowed": true,
+    "noRepeatWithinSession": true,
+    "seatOrder": "clockwise_skip_empty_seats",
+    "whenTwoPlayers": "left_and_right_both_mean_the_other_player"
+  },
+  "packs": [
+    {
+      "id": "adult",
+      "name": "19금·성인 연애",
+      "adultOnly": true,
+      "count": 30
+    }
+  ],
+  "cards": [
+    {
+      "id": "adult-01",
+      "packId": "adult",
+      "category": "19금·성인 연애",
+      "question": "둘만의 여행, 더 아찔한 우연은?",
+      "optionA": "호텔 로비에서 내 상사 커플을 만남",
+      "optionB": "조식당에서 연인의 전 애인 커플과 합석",
+      "twist": "넷이 같은 투어까지 예약했다면?",
+      "adultOnly": true
+    },
+    {
+      "id": "adult-02",
+      "packId": "adult",
+      "category": "19금·성인 연애",
+      "question": "연인과 더 맞았으면 하는 건?",
+      "optionA": "입맞춤의 타이밍과 취향",
+      "optionB": "잠들기 전 깊은 대화의 온도",
+      "twist": "한 달에 단 하루만 만날 수 있다면?",
+      "adultOnly": true
+    },
+    {
+      "id": "adult-03",
+      "packId": "adult",
+      "category": "19금·성인 연애",
+      "question": "사적인 취향을 털어놓는 방법은?",
+      "optionA": "조명 끄고 얼굴 안 보고 말하기",
+      "optionB": "각자 종이에 적고 동시에 교환하기",
+      "twist": "서로 딱 한 가지씩만 질문할 수 있다면?",
+      "adultOnly": true
+    },
+    {
+      "id": "adult-04",
+      "packId": "adult",
+      "category": "19금·성인 연애",
+      "question": "분위기를 깨는 쪽을 고른다면?",
+      "optionA": "키스 직전 자동 재생되는 내 출근 알람",
+      "optionB": "포옹할 때마다 반려견이 질투하며 끼어들기",
+      "twist": "매번 같은 타이밍이라 미리 알 수 있다면?",
+      "adultOnly": true
+    },
+    {
+      "id": "adult-05",
+      "packId": "adult",
+      "category": "19금·성인 연애",
+      "question": "둘이 묵을 숙소의 조건은?",
+      "optionA": "침실은 작지만 단독 노천탕",
+      "optionB": "욕조는 없지만 바다가 보이는 넓은 침실",
+      "twist": "체크인하자마자 비가 온다면?",
+      "adultOnly": true
+    },
+    {
+      "id": "adult-06",
+      "packId": "adult",
+      "category": "19금·성인 연애",
+      "question": "성인 연인 사이 더 어색한 상황은?",
+      "optionA": "데이트 중 커플용품점에서 직장 동료 마주치기",
+      "optionB": "집들이 전날 커플용품 택배가 본가에 도착하기",
+      "twist": "택배 상자에는 브랜드만 보인다면?",
+      "adultOnly": true
+    },
+    {
+      "id": "adult-07",
+      "packId": "adult",
+      "category": "19금·성인 연애",
+      "question": "애정 표현이 딱 한 가지로 제한된다면?",
+      "optionA": "매일 10분씩 긴 포옹",
+      "optionB": "마주칠 때마다 짧은 입맞춤",
+      "twist": "일주일 동안 같은 공간에서 일한다면?",
+      "adultOnly": true
+    },
+    {
+      "id": "adult-08",
+      "packId": "adult",
+      "category": "19금·성인 연애",
+      "question": "둘만의 신호를 만든다면?",
+      "optionA": "평범한 단어에 비밀스러운 뜻 정하기",
+      "optionB": "특정 액세서리로 오늘의 기분 알리기",
+      "twist": "친구들이 우연히 같은 신호를 자주 쓴다면?",
+      "adultOnly": true
+    },
+    {
+      "id": "adult-09",
+      "packId": "adult",
+      "category": "19금·성인 연애",
+      "question": "서로의 지난 연애에서 궁금한 건?",
+      "optionA": "가장 오래 만난 사람과 헤어진 진짜 이유",
+      "optionB": "가장 설렜던 데이트에서 무슨 일이 있었는지",
+      "twist": "나도 똑같은 질문에 답해야 한다면?",
+      "adultOnly": true
+    },
+    {
+      "id": "adult-10",
+      "packId": "adult",
+      "category": "19금·성인 연애",
+      "question": "로맨틱한 밤의 음악 담당은?",
+      "optionA": "내가 10년 전 만든 비밀 플레이리스트",
+      "optionB": "연인이 오늘 즉석에서 부르는 세레나데",
+      "twist": "첫 곡이 전 애인과의 추억이 담긴 노래라면?",
+      "adultOnly": true
+    },
+    {
+      "id": "adult-11",
+      "packId": "adult",
+      "category": "19금·성인 연애",
+      "question": "연인과 스킨십 취향이 다르다면?",
+      "optionA": "매번 먼저 물어보는 다소 어색한 대화",
+      "optionB": "서로 편한 범위를 미리 정하고 가끔 조율",
+      "twist": "취향이 자주 달라지는 편이라면?",
+      "adultOnly": true
+    },
+    {
+      "id": "adult-12",
+      "packId": "adult",
+      "category": "19금·성인 연애",
+      "question": "둘만의 밤에 더 민망한 말실수는?",
+      "optionA": "분위기 잡다가 갑자기 회사 말투 쓰기",
+      "optionB": "영화 대사 따라 했는데 출처까지 들키기",
+      "twist": "상대가 웃음을 못 멈춘다면?",
+      "adultOnly": true
+    },
+    {
+      "id": "adult-13",
+      "packId": "adult",
+      "category": "19금·성인 연애",
+      "question": "연인이 준비한 깜짝 의상은?",
+      "optionA": "둘이 맞춰 입는 과감한 커플 잠옷",
+      "optionB": "처음 만났던 날 옷을 완벽하게 재현",
+      "twist": "필수로 어울리는 대사까지 준비했다면?",
+      "adultOnly": true
+    },
+    {
+      "id": "adult-14",
+      "packId": "adult",
+      "category": "19금·성인 연애",
+      "question": "친밀한 얘기를 나눌 때 더 편한 순간은?",
+      "optionA": "마주 앉아 맨정신으로 저녁 먹을 때",
+      "optionB": "같이 누워 서로 얼굴이 안 보이는 새벽",
+      "twist": "다음 날 장거리 출장이 시작된다면?",
+      "adultOnly": true
+    },
+    {
+      "id": "adult-15",
+      "packId": "adult",
+      "category": "19금·성인 연애",
+      "question": "연인과 한 달 동안 하나만 허용된다면?",
+      "optionA": "만날 때 스킨십만 가능하고 다정한 말 금지",
+      "optionB": "애정 표현은 무제한이지만 스킨십 금지",
+      "twist": "둘이 매일 같은 침대에서 잔다면?",
+      "adultOnly": true
+    },
+    {
+      "id": "adult-16",
+      "packId": "adult",
+      "category": "19금·성인 연애",
+      "question": "둘이 같이 볼 연애 영화는?",
+      "optionA": "내 취향이 너무 정확히 드러나는 로맨스",
+      "optionB": "연인이 예전 연인과 열 번 본 영화",
+      "twist": "영화가 끝나고 감상평을 솔직하게 말해야 한다면?",
+      "adultOnly": true
+    },
+    {
+      "id": "adult-17",
+      "packId": "adult",
+      "category": "19금·성인 연애",
+      "question": "연인에게 잘못 보낸 메시지는?",
+      "optionA": "친구에게 자랑하려던 어제의 키스 후기",
+      "optionB": "보낼지 고민하던 대담한 데이트 제안 초안",
+      "twist": "상대가 답장 없이 웃는 이모티콘만 보냈다면?",
+      "adultOnly": true
+    },
+    {
+      "id": "adult-18",
+      "packId": "adult",
+      "category": "19금·성인 연애",
+      "question": "성인 커플 여행에 친구 한 쌍이 합류한다면?",
+      "optionA": "객실은 바로 옆이지만 종일 따로 놀기",
+      "optionB": "숙소는 멀리 떨어져 있지만 밤늦게까지 같이 놀기",
+      "twist": "다음 날 아침 6시 비행기라면?",
+      "adultOnly": true
+    },
+    {
+      "id": "adult-19",
+      "packId": "adult",
+      "category": "19금·성인 연애",
+      "question": "내 첫 키스에 관한 기억 하나를 본다면?",
+      "optionA": "그때 내 표정을 상대 시점으로 보기",
+      "optionB": "직후 내가 친구에게 남긴 과장된 후기 보기",
+      "twist": "지금 연인이 그때 그 사람이라면?",
+      "adultOnly": true
+    },
+    {
+      "id": "adult-20",
+      "packId": "adult",
+      "category": "19금·성인 연애",
+      "question": "오래된 연애에 설렘을 더한다면?",
+      "optionA": "한 달에 한 번 낯선 사이처럼 만나 플러팅",
+      "optionB": "일주일에 한 번 서로의 비밀 소원 하나씩 듣기",
+      "twist": "소원은 실행하지 않아도 된다면?",
+      "adultOnly": true
+    },
+    {
+      "id": "adult-21",
+      "packId": "adult",
+      "category": "19금·성인 연애",
+      "question": "연인의 애정 표현이 더 대담해지는 순간은?",
+      "optionA": "낮에 둘만 있을 때",
+      "optionB": "밤에 문자로 대화할 때",
+      "twist": "문자로는 절대 이모티콘을 못 쓴다면?",
+      "adultOnly": true
+    },
+    {
+      "id": "adult-22",
+      "packId": "adult",
+      "category": "19금·성인 연애",
+      "question": "다음 중 더 숨기고 싶은 흔적은?",
+      "optionA": "셔츠 깃에 남은 선명한 립스틱 자국",
+      "optionB": "손목에 남은 지워지지 않는 애칭 낙서",
+      "twist": "오늘 양가가 처음 만난다면?",
+      "adultOnly": true
+    },
+    {
+      "id": "adult-23",
+      "packId": "adult",
+      "category": "19금·성인 연애",
+      "question": "둘만의 데이트 주도권은?",
+      "optionA": "처음부터 끝까지 내가 준비하고 상대 반응 보기",
+      "optionB": "정한 범위 안에서 상대가 전부 준비한 밤 즐기기",
+      "twist": "예산이 3만 원이고 비가 많이 온다면?",
+      "adultOnly": true
+    },
+    {
+      "id": "adult-24",
+      "packId": "adult",
+      "category": "19금·성인 연애",
+      "question": "연인의 침실에 꼭 있어야 하는 건?",
+      "optionA": "취향대로 밝기와 색이 바뀌는 조명",
+      "optionB": "바깥 소리가 전혀 안 들어오는 방음벽",
+      "twist": "집이 번화가 한복판이라면?",
+      "adultOnly": true
+    },
+    {
+      "id": "adult-25",
+      "packId": "adult",
+      "category": "19금·성인 연애",
+      "question": "둘 사이의 불꽃을 하나 고른다면?",
+      "optionA": "만날 때마다 첫날 같은 긴장감",
+      "optionB": "어떤 민망한 얘기도 할 수 있는 편안함",
+      "twist": "앞으로 10년 동안 변하지 않는다면?",
+      "adultOnly": true
+    },
+    {
+      "id": "adult-26",
+      "packId": "adult",
+      "category": "19금·성인 연애",
+      "question": "전 애인과 함께 쓰던 물건 중 더 거슬리는 건?",
+      "optionA": "아직도 매일 쓰는 비싼 침대",
+      "optionB": "여행 갈 때마다 챙기는 커플 잠옷 한 벌",
+      "twist": "침대는 내가 직접 같이 골라 새로 꾸밀 수 있다면?",
+      "adultOnly": true
+    },
+    {
+      "id": "adult-27",
+      "packId": "adult",
+      "category": "19금·성인 연애",
+      "question": "연인이 나를 유혹하는 방식은?",
+      "optionA": "한 주 내내 차곡차곡 쌓는 달콤한 말",
+      "optionB": "약속한 날 완전히 달라진 분위기로 등장",
+      "twist": "그날 내가 야근을 하게 된다면?",
+      "adultOnly": true
+    },
+    {
+      "id": "adult-28",
+      "packId": "adult",
+      "category": "19금·성인 연애",
+      "question": "함께 해 볼 성인 커플 수업은?",
+      "optionA": "눈을 맞춰야 하는 밀착 커플 댄스",
+      "optionB": "서로를 모델로 그리는 로맨틱 초상화",
+      "twist": "강사가 연인의 오래된 친구라면?",
+      "adultOnly": true
+    },
+    {
+      "id": "adult-29",
+      "packId": "adult",
+      "category": "19금·성인 연애",
+      "question": "둘만의 기념일에 한 가지를 포기한다면?",
+      "optionA": "좋아하는 향수와 향초 전부",
+      "optionB": "플레이리스트와 영화 등 모든 배경음",
+      "twist": "숙소 밖에서 축제 음악이 들린다면?",
+      "adultOnly": true
+    },
+    {
+      "id": "adult-30",
+      "packId": "adult",
+      "category": "19금·성인 연애",
+      "question": "결혼 전 솔직한 대화를 딱 하나 먼저 한다면?",
+      "optionA": "서로 원하는 친밀감의 빈도와 기준",
+      "optionB": "전 연인과의 연락 및 사생활 경계",
+      "twist": "답을 듣고 일주일 동안 질문을 더 못 한다면?",
+      "adultOnly": true
+    }
+  ]
+}

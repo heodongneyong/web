@@ -1,5 +1,6 @@
-// Plays one full round of every game mode with two browser clients (plus a Socket.IO
-// third player for 소수결/다수결, where two players can only tie or agree).
+// Plays full rounds of every game mode with two browser clients (plus a Socket.IO third player
+// for 소수결/다수결, where two players can only tie or agree). Every round uses a 우리 테이블 card,
+// so each one also checks that the twist stays secret until the reveal and leads to a revote.
 import fs from 'node:fs';
 import {
   chat,
@@ -21,32 +22,94 @@ import {
 const OUT = process.env.PICKSIDE_SHOTS || '/tmp/pickside-phase2-modes';
 const only = process.env.MODES ? process.env.MODES.split(',') : null;
 const rec = recorder(OUT);
-const conditionBank = fs.readFileSync(new URL('../shared/conditions.ts', import.meta.url), 'utf8');
+const PACK = 'table';
+const collections = new URL('../shared/collections/', import.meta.url);
+const twistCards = fs.readdirSync(collections).filter((f) => !f.startsWith('00')).flatMap((f) => JSON.parse(fs.readFileSync(new URL(f, collections), 'utf8')).cards);
+// Twists from finished rounds stay in the chat log, so only unrevealed ones count as leaks.
+const revealed = new Set();
+const leakedIn = (text) => twistCards.filter((c) => !revealed.has(c.twist) && text.includes(c.twist)).map((c) => c.id);
 
 const hostBrowser = await launch(`/tmp/pickside-modes-host-${Date.now()}`);
 const guestBrowser = await launch(`/tmp/pickside-modes-guest-${Date.now()}`);
 const host = await openPage(hostBrowser, 'host');
 const guest = await openPage(guestBrowser, 'guest');
 
+const frames = new Map();
+for (const page of [host, guest]) {
+  frames.set(page, []);
+  const cdp = await page.createCDPSession();
+  await cdp.send('Network.enable');
+  cdp.on('Network.webSocketFrameReceived', (e) => frames.get(page).push(e.response.payloadData));
+}
+let currentMode = '';
+let currentBot = null;
+let rounds = 0;
+let roundTwist = null;
+
+/** Everything each player has received or can see since the card was drawn. */
+async function leaks() {
+  const found = [];
+  for (const page of [host, guest]) {
+    const seen = await page.evaluate(() => document.body.innerText + JSON.stringify(window.__pickside.getRoom()));
+    found.push(...leakedIn(seen + frames.get(page).join('\n')));
+  }
+  if (currentBot) found.push(...leakedIn(currentBot.state.frames.join('\n')));
+  return found;
+}
+
+async function deal() {
+  frames.set(host, []);
+  frames.set(guest, []);
+  if (currentBot) currentBot.state.frames.length = 0;
+  rounds += 1;
+  await drawAndFlip([host, guest]);
+}
+
 const phaseIs = (page, phase, label = phase, timeout = 12000) =>
   waitFor(page, (p) => window.__pickside.getRoom()?.phase === p, timeout, `${label}`, phase);
 
 async function firstVote(votes) {
   await phaseIs(host, 'vote');
+  const before = await leaks();
+  const framesBefore = [host, guest].map((p) => frames.get(p).length);
   for (const [page, choice] of votes) {
     if (page.socket) page.socket.emit('vote', { choice, final: false });
     else await vote(page, choice);
   }
+  await phaseIs(host, 'reveal', 'reveal');
+  before.push(...(await leaks()));
   await phaseIs(host, 'discuss', 'discuss after reveal');
+  await phaseIs(guest, 'discuss', 'guest discuss after reveal');
+  const card = (await getRoom(host)).currentCard;
+  roundTwist = twistCards.find((c) => c.question === card.title)?.twist;
+  revealed.add(roundTwist);
+  const shown = [];
+  for (const page of [host, guest]) {
+    shown.push(await waitFor(page, (t) => document.querySelector('[data-testid="reveal-panel"]')?.innerText.includes(t), 5000, 'twist shown', roundTwist).then(() => true, () => false));
+  }
+  rec.check(`${currentMode}-twist-secret-then-shown-${rounds}`, before.length === 0 && framesBefore.every((n) => n > 0) && card.twist === roundTwist && shown.every(Boolean), { title: card.title, twist: card.twist, leakedBeforeReveal: before, framesBefore, shown });
 }
 
 async function finalVote(votes, expectPhase = 'round_end') {
   await phaseIs(host, 'final_vote');
+  const revote = await waitFor(host, () => document.body.innerText.includes('재투표'), 5000, 'revote label').then(() => true, () => false);
   for (const [page, choice] of votes) {
     if (page.socket) page.socket.emit('vote', { choice, final: true });
     else await vote(page, choice);
   }
   await phaseIs(host, expectPhase, `${expectPhase} after final`);
+  if (expectPhase !== 'round_end') return;
+  await phaseIs(guest, 'round_end', 'guest round end');
+  await sleep(300);
+  const { finalReveal } = await getRoom(host);
+  const panels = [];
+  for (const page of [host, guest]) panels.push(await page.$eval('[data-testid="final-panel"]', (el) => el.innerText));
+  const changed = finalReveal.votes.filter((v) => v.changed);
+  rec.check(
+    `${currentMode}-revote-${rounds}`,
+    revote && panels.every((t) => t.includes(roundTwist) && t.split('마음이 바뀜').length - 1 === changed.length),
+    { votes: finalReveal.votes.map((v) => `${v.nickname} ${v.first}→${v.final}`), panel: panels[1] },
+  );
 }
 
 async function endDiscuss() {
@@ -80,8 +143,12 @@ async function setup(mode, withBot = false) {
     await waitFor(host, () => window.__pickside.getRoom().players.length === 3, 8000, 'bot joined');
   }
   const label = await host.$eval('[data-testid="mode-label"]', (el) => el.textContent);
-  await selectPackAndStart(host, [guest], bot ? [bot] : []);
-  await drawAndFlip([host, guest]);
+  currentMode = mode;
+  currentBot = bot;
+  rounds = 0;
+  revealed.clear();
+  await selectPackAndStart(host, [guest], bot ? [bot] : [], PACK);
+  await deal();
   return { code, bot, label };
 }
 
@@ -120,11 +187,21 @@ const modes = {
     const { label, bot } = await setup('minority', true);
     await firstVote([[host, 'A'], [guest, 'A'], [bot, 'B']]);
     await endDiscuss();
-    await finalVote([[host, 'A'], [guest, 'A'], [bot, 'B']]);
+    await finalVote([[host, 'A'], [guest, 'B'], [bot, 'B']]);
     const h = await finalSummary(host);
     const g = await finalSummary(guest);
     await host.screenshot({ path: `${OUT}/mode-minority-end.png` });
-    rec.check('minority-winner', h.winner === 'B' && h.modeNote === '소수결 승자 B' && g.shownNote === h.modeNote, { label, host: h, guest: g });
+    rec.check('minority-winner', h.winner === 'A' && h.modeNote === '소수결 승자 A' && h.changedCount === 1 && g.shownNote === h.modeNote, { label, host: h, guest: g });
+
+    await host.click('[data-testid="next-round"]');
+    await phaseIs(host, 'draw', 'round 2 draw');
+    await deal();
+    await firstVote([[host, 'A'], [guest, 'A'], [bot, 'B']]);
+    await endDiscuss();
+    await finalVote([[host, 'A'], [guest, 'A'], [bot, 'pass']]);
+    const e = await finalSummary(guest);
+    await guest.screenshot({ path: `${OUT}/mode-minority-empty-side.png` });
+    rec.check('minority-empty-side', e.winner === null && e.shownNote === '소수결 · 모두 같은 쪽이라 소수 의견이 없습니다', e);
     bot.close();
   },
 
@@ -165,10 +242,11 @@ const modes = {
     ).then(() => true, () => false);
     rec.check('predict-labels-reset', labelsCleared, { labelsCleared });
     await endDiscuss();
-    await finalVote([[host, 'A'], [guest, 'B']]);
+    await finalVote([[host, 'B'], [guest, 'B']]);
     const h = await finalSummary(host);
     const g = await finalSummary(guest);
-    rec.check('predict-score', h.modeNote === '친구 예측 적중 1/2' && g.shownNote === h.modeNote, { label, host: h, guest: g });
+    await host.screenshot({ path: `${OUT}/mode-predict-end.png` });
+    rec.check('predict-score', h.modeNote === '친구 예측 적중 1/2' && h.changedCount === 1 && g.shownNote === h.modeNote, { label, host: h, guest: g });
   },
 
   async forced() {
@@ -188,10 +266,11 @@ const modes = {
     await chat(guest, 'B를 고른 이유를 말할게요');
     await waitFor(host, () => document.querySelector('[data-testid="debate-status"]')?.textContent === '변론 2/2', 5000, 'debate 2/2');
     await endDiscuss();
-    await finalVote([[host, 'A'], [guest, 'B']]);
+    await finalVote([[host, 'A'], [guest, 'A']]);
     const h = await finalSummary(host);
     const g = await finalSummary(guest);
-    rec.check('forced-round-end', h.modeNote === '강제 변론 라운드가 끝났습니다.' && g.shownNote === h.modeNote, { label, host: h, guest: g });
+    await guest.screenshot({ path: `${OUT}/mode-forced-end.png` });
+    rec.check('forced-round-end', h.changedCount === 1 && h.modeNote === '강제 변론 라운드가 끝났습니다.' && g.shownNote === h.modeNote, { label, host: h, guest: g });
   },
 
   async unanimous() {
@@ -214,7 +293,7 @@ const modes = {
 
     await host.click('[data-testid="next-round"]');
     await phaseIs(host, 'draw', 'round 2 draw');
-    await drawAndFlip([host, guest]);
+    await deal();
     await firstVote([[host, 'A'], [guest, 'B']]);
     for (let i = 1; i <= 2; i += 1) {
       await endDiscuss();
@@ -235,14 +314,13 @@ const modes = {
       hud: document.querySelector('[data-testid="condition-text"]')?.textContent || '',
     }));
     await guest.screenshot({ path: `${OUT}/mode-condition-vote.png` });
-    const fromBank = Boolean(cond.condition) && conditionBank.includes(`'${cond.condition}'`);
-    rec.check('condition-from-local-bank', fromBank && cond.hud === `조건 · ${cond.condition}`, { ...cond, openaiKey: Boolean(process.env.OPENAI_API_KEY) });
+    rec.check('condition-waits-for-twist', !cond.condition && !cond.hud, cond);
     await firstVote([[host, 'A'], [guest, 'B']]);
     await endDiscuss();
     await finalVote([[host, 'B'], [guest, 'B']]);
     const h = await finalSummary(host);
     const g = await finalSummary(guest);
-    rec.check('condition-round-end', h.modeNote === `조건: ${cond.condition}` && g.shownNote === h.modeNote, { label, host: h, guest: g });
+    rec.check('condition-round-end', h.modeNote === `조건: ${roundTwist}` && g.shownNote === h.modeNote, { label, host: h, guest: g });
     await host.screenshot({ path: `${OUT}/mode-condition-end.png` });
   },
 };

@@ -1,7 +1,7 @@
 import { useThree } from '@react-three/fiber';
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
-import { CARD_Y } from '@pickside/shared';
+import { CARD_Y, PACK_BY_ID, PACK_SELECT_RADIUS } from '@pickside/shared';
 import { playSfx } from '../audio/sfx';
 import { socket } from '../net/socket';
 import { useLocal } from '../store/local';
@@ -145,6 +145,14 @@ export function Interaction() {
         playSfx(Math.hypot(linvel.x, linvel.z) > 1.2 ? 'throw' : 'chip');
         heldTarget.id = null;
         useLocal.getState().setDragging(null);
+        const room = useRoom.getState().room;
+        const packId = room?.objects.find((o) => o.id === state.id)?.packId;
+        if (
+          room?.phase === 'lobby' && packId && state.id.startsWith('pack-') && PACK_BY_ID[packId].adult && pt &&
+          Math.hypot(pt.x, pt.z) <= PACK_SELECT_RADIUS && !room.adultConfirmed[useSession.getState().playerId]
+        ) {
+          useLocal.getState().setAdultAsk(true);
+        }
         return;
       }
       if (state.id) {

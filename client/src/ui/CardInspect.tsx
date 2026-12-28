@@ -1,7 +1,7 @@
 import { Canvas, useFrame } from '@react-three/fiber';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
-import { PACK_BY_ID, questionById, type VoteChoice } from '@pickside/shared';
+import { PACK_BY_ID, type VotePick } from '@pickside/shared';
 import { cardBackTexture, cardFrontTexture } from '../scene/cardTexture';
 import { socket } from '../net/socket';
 import { useLocal } from '../store/local';
@@ -64,8 +64,8 @@ export function CardInspect({ temporary = false }: { temporary?: boolean }) {
   const current = room?.currentCard;
   const isCurrent = Boolean(current && obj && current.objectId === obj.id);
   const revealed = Boolean(isCurrent && current?.revealed);
-  const q = obj?.cardId ? questionById(obj.cardId) : undefined;
-  const hidden = Boolean(obj && obj.kind === 'card' && (!obj.faceUp || (isCurrent && !revealed)));
+  const shown = revealed ? current : isCurrent ? undefined : obj?.face;
+  const hidden = Boolean(obj && obj.kind === 'card' && (!obj.faceUp || !shown));
   const active = temporary ? Boolean(altZoom && obj?.kind === 'card') : Boolean(detail?.kind === 'card' && obj);
 
   useEffect(() => {
@@ -98,11 +98,11 @@ export function CardInspect({ temporary = false }: { temporary?: boolean }) {
   if (!active || !obj) return null;
 
   const pack = obj.packId ? PACK_BY_ID[obj.packId] : undefined;
-  const front = hidden
+  const front = hidden || !shown
     ? cardFrontTexture({ title: '', optionA: '', optionB: '', packId: obj.packId || 'mild' }, true)
-    : cardFrontTexture(revealed && current ? current : q || { title: '', optionA: '', optionB: '', packId: 'mild' });
+    : cardFrontTexture(shown);
   const canVote = !temporary && Boolean(revealed && (room?.phase === 'vote' || room?.phase === 'final_vote' || room?.phase === 'predict'));
-  const sendChoice = (choice: VoteChoice) => {
+  const sendChoice = (choice: VotePick) => {
     if (room?.phase === 'predict') socket.emit('predict', choice);
     else socket.emit('vote', { choice, final: room?.phase === 'final_vote' });
   };
@@ -151,6 +151,9 @@ export function CardInspect({ temporary = false }: { temporary?: boolean }) {
             <>
               <button className="pick-btn bg-[#4f7fe0] text-white" data-testid="detail-vote-a" onClick={() => sendChoice('A')}>{room?.phase === 'predict' ? 'A로 예측' : 'A 선택'}</button>
               <button className="pick-btn bg-[#e06b5c] text-white" data-testid="detail-vote-b" onClick={() => sendChoice('B')}>{room?.phase === 'predict' ? 'B로 예측' : 'B 선택'}</button>
+              {room?.phase !== 'predict' ? (
+                <button className="pick-btn bg-[#ddd3c4] text-[#1b1d27]" data-testid="detail-vote-pass" onClick={() => sendChoice('pass')}>패스</button>
+              ) : null}
             </>
           ) : null}
           <button className="pick-btn bg-[#ddd3c4] text-[#1b1d27]" disabled title="즐겨찾기는 이후 단계에서 제공됩니다">즐겨찾기 · 준비 중</button>

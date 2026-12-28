@@ -11,10 +11,19 @@ export function vec3(x: number, y: number, z: number): Vec3 {
   return { x, y, z };
 }
 
+/** 13개 팩이 한 바퀴에 겹치지 않고 들어가는 크기. */
+export const PACK_SIZE = { w: 0.32, h: 0.06, d: 0.42 };
+
 export function packHome(index: number, total = PACKS.length): Vec3 {
   const angle = (index / total) * Math.PI * 2 - Math.PI / 2;
   const r = 1.18;
   return vec3(Math.cos(angle) * r, CARD_Y + 0.04, Math.sin(angle) * r);
+}
+
+/** 고른 팩을 중앙에 부채꼴로 펼친다. 팩이 많아져도 선택 영역을 벗어나지 않는다. */
+export function selectedPackPose(index: number, total: number): Vec3 {
+  const step = total > 1 ? Math.min(0.34, 0.8 / (total - 1)) : 0;
+  return vec3((index - (total - 1) / 2) * step, CARD_Y + 0.05 + index * 0.006, 0.02);
 }
 
 export function packHomeById(id: PackId): Vec3 {

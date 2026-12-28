@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 1,
+  "game": "PickSide",
+  "locale": "ko-KR",
+  "playerRange": [
+    2,
+    4
+  ],
+  "cardCount": 30,
+  "rules": {
+    "twistReveal": "after_first_vote_results",
+    "adultPolicy": "off_by_default_require_all_adults_and_unanimous_opt_in",
+    "passAllowed": true,
+    "noRepeatWithinSession": true,
+    "seatOrder": "clockwise_skip_empty_seats",
+    "whenTwoPlayers": "left_and_right_both_mean_the_other_player"
+  },
+  "packs": [
+    {
+      "id": "hard",
+      "name": "극악의 밸런스",
+      "adultOnly": false,
+      "count": 30
+    }
+  ],
+  "cards": [
+    {
+      "id": "hard-01",
+      "packId": "hard",
+      "category": "극악의 밸런스",
+      "question": "1년간 휴대폰에 생길 오류는?",
+      "optionA": "알림이 올 때마다 발신자 이름을 큰 소리로 읽음",
+      "optionB": "보낸 메시지 다섯 개 중 하나에 하트가 붙음",
+      "twist": "업무용 메신저에도 적용된다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "hard-02",
+      "packId": "hard",
+      "category": "극악의 밸런스",
+      "question": "평생 음식을 먹을 때마다?",
+      "optionA": "첫입은 최고지만 갈수록 밍밍해짐",
+      "optionB": "마지막 한입만 완벽하고 앞은 무맛",
+      "twist": "한 끼에 메뉴를 여러 개 시킬 수 있다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "hard-03",
+      "packId": "hard",
+      "category": "극악의 밸런스",
+      "question": "10억을 주면 어느 쪽으로 살래?",
+      "optionA": "평생 집 반경 3km 안에서만 살기",
+      "optionB": "매달 다른 도시로 이사하며 살기",
+      "twist": "10년 뒤 제한을 풀려면 5억을 돌려줘야 한다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "hard-04",
+      "packId": "hard",
+      "category": "극악의 밸런스",
+      "question": "내 흑역사가 공개될 장소는?",
+      "optionA": "회사 엘리베이터에서 한 달간 반복 상영",
+      "optionB": "모르는 사람 100만 명의 추천 영상",
+      "twist": "추천 영상에는 얼굴 대신 내 목소리만 나온다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "hard-05",
+      "packId": "hard",
+      "category": "극악의 밸런스",
+      "question": "최애 콘텐츠에 저주가 걸린다면?",
+      "optionA": "모든 결말을 미리 알고 시작",
+      "optionB": "매번 마지막 10분을 볼 수 없음",
+      "twist": "마지막 10분을 친구 한 명이 설명할 수 있다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "hard-06",
+      "packId": "hard",
+      "category": "극악의 밸런스",
+      "question": "심야에 마지막으로 남은 숙소는?",
+      "optionA": "거울 속 내가 한 박자 늦는 방",
+      "optionB": "문밖에서 누가 내 목소리로 자장가를 부르는 방",
+      "twist": "거울을 덮으면 소리가 나고 문은 잠긴다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "hard-07",
+      "packId": "hard",
+      "category": "극악의 밸런스",
+      "question": "앞으로 사람을 만날 때마다?",
+      "optionA": "이름은 정확하지만 얼굴이 기억 안 남",
+      "optionB": "얼굴은 기억나지만 이름 대신 별명만 떠오름",
+      "twist": "상대에게도 내 별명이 보인다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "hard-08",
+      "packId": "hard",
+      "category": "극악의 밸런스",
+      "question": "사라진 파일 하나만 복구한다면?",
+      "optionA": "지난 10년의 모든 사진",
+      "optionB": "지난 10년의 모든 대화 기록",
+      "twist": "가족과 친구에게 남은 사본도 없다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "hard-09",
+      "packId": "hard",
+      "category": "극악의 밸런스",
+      "question": "매일 출근길에 당해야 한다면?",
+      "optionA": "눈앞에서 매번 버스를 한 대 놓침",
+      "optionB": "버스는 바로 오지만 매번 한 정거장 지나침",
+      "twist": "버스 배차가 25분이고 한 정거장은 언덕이라면?",
+      "adultOnly": false
+    },
+    {
+      "id": "hard-10",
+      "packId": "hard",
+      "category": "극악의 밸런스",
+      "question": "평생 통화에 붙는 기능은?",
+      "optionA": "내 말이 상대에게 5초 늦게 전달",
+      "optionB": "내 말이 끝날 때마다 통화 내용 한 줄 요약 재생",
+      "twist": "요약을 친구가 실시간으로 작성한다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "hard-11",
+      "packId": "hard",
+      "category": "극악의 밸런스",
+      "question": "둘 중 한 소리를 매일 견뎌야 한다면?",
+      "optionA": "집중할 때마다 귓가에 모기 한 마리",
+      "optionB": "잠들기 직전에 누군가 내 이름을 한 번 부름",
+      "twist": "둘 다 진짜인지 구분할 수 없다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "hard-12",
+      "packId": "hard",
+      "category": "극악의 밸런스",
+      "question": "휴가가 7일이라면?",
+      "optionA": "갈 때마다 가방이 5일 늦게 도착",
+      "optionB": "짐은 완벽하지만 매일 숙소를 옮김",
+      "twist": "여행지가 매일 눈 오는 산골이라면?",
+      "adultOnly": false
+    },
+    {
+      "id": "hard-13",
+      "packId": "hard",
+      "category": "극악의 밸런스",
+      "question": "모든 식당에서 적용될 규칙은?",
+      "optionA": "음식을 받자마자 7분 안에 식사 끝내기",
+      "optionB": "음식이 나오고 25분 기다렸다 먹기",
+      "twist": "일행도 나와 똑같이 해야 한다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "hard-14",
+      "packId": "hard",
+      "category": "극악의 밸런스",
+      "question": "매일 신발을 신을 때마다?",
+      "optionA": "한쪽 양말만 축축함",
+      "optionB": "신발 한쪽에 작은 모래알 세 개",
+      "twist": "하루에 1만 보를 걸어야 한다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "hard-15",
+      "packId": "hard",
+      "category": "극악의 밸런스",
+      "question": "무인도에서 100일을 버틴다면?",
+      "optionA": "식량이 풍족하지만 매일 밤 나타나는 낯선 발자국",
+      "optionB": "안전하지만 매 끼니 똑같은 미지근한 죽",
+      "twist": "발자국은 날마다 내 텐트에 가까워진다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "hard-16",
+      "packId": "hard",
+      "category": "극악의 밸런스",
+      "question": "평생 약속을 잡을 때마다?",
+      "optionA": "항상 1시간 일찍 도착",
+      "optionB": "항상 10분 늦고 이유 설명 불가",
+      "twist": "일찍 오면 아무것도 안 하고 서 있어야 한다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "hard-17",
+      "packId": "hard",
+      "category": "극악의 밸런스",
+      "question": "모든 앱의 잠금 해제 방식을 바꾼다면?",
+      "optionA": "사람들 앞에서만 열리는 얼굴 인식",
+      "optionB": "매번 고음으로 불러야 열리는 노래 인식",
+      "twist": "결제할 때마다 필요하다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "hard-18",
+      "packId": "hard",
+      "category": "극악의 밸런스",
+      "question": "하루가 반복된다면 어느 날이 나아?",
+      "optionA": "제일 창피했던 날을 10번, 행동 변경 가능",
+      "optionB": "제일 지루했던 날을 50번, 행동 변경 불가",
+      "twist": "창피했던 날은 주변 사람도 반복을 기억한다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "hard-19",
+      "packId": "hard",
+      "category": "극악의 밸런스",
+      "question": "평생 한 가지 계절만 견뎌야 한다면?",
+      "optionA": "습도 높은 한여름에 매일 정장",
+      "optionB": "칼바람 부는 겨울에 장갑과 주머니 금지",
+      "twist": "야외 활동은 하루 한 시간이라면?",
+      "adultOnly": false
+    },
+    {
+      "id": "hard-20",
+      "packId": "hard",
+      "category": "극악의 밸런스",
+      "question": "오늘부터 내 일상이 중계된다면?",
+      "optionA": "직장 동료에게 내 혼잣말만 생중계",
+      "optionB": "가족에게 내가 결제한 가게 이름 전부 전송",
+      "twist": "어느 쪽이든 해명할 기회가 없다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "hard-21",
+      "packId": "hard",
+      "category": "극악의 밸런스",
+      "question": "노트북에 걸린 저주는?",
+      "optionA": "작업 끝날 때마다 마지막 10분 사라짐",
+      "optionB": "켤 때마다 업데이트 25분",
+      "twist": "노트북을 하루에 세 번 켜야 한다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "hard-22",
+      "packId": "hard",
+      "category": "극악의 밸런스",
+      "question": "좋아하는 사람 앞에서 반드시 하나를 한다면?",
+      "optionA": "첫 문장을 세 번 더듬기",
+      "optionB": "마지막 말에 무조건 사랑해 붙이기",
+      "twist": "좋아하는 사람의 범위에 존경하는 상사도 들어간다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "hard-23",
+      "packId": "hard",
+      "category": "극악의 밸런스",
+      "question": "모든 여행에서 딱 하나가 사라진다면?",
+      "optionA": "여행 중 맛을 느끼는 능력",
+      "optionB": "여행 후 풍경을 떠올리는 능력",
+      "twist": "여행 중 찍은 사진은 남는다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "hard-24",
+      "packId": "hard",
+      "category": "극악의 밸런스",
+      "question": "오늘부터 1년 동안 잠자리는?",
+      "optionA": "완벽하게 어둡지만 매일 새벽 5시에 자동 점등",
+      "optionB": "종일 환하지만 원하는 만큼 숙면 가능",
+      "twist": "빛을 가리면 알람이 울린다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "hard-25",
+      "packId": "hard",
+      "category": "극악의 밸런스",
+      "question": "평생 식탁 위 반찬에 생긴 일은?",
+      "optionA": "같은 반찬을 두 번 연속 집으면 사라짐",
+      "optionB": "한 번 집은 반찬만 그 끼니 내내 먹을 수 있음",
+      "twist": "뷔페에서도 같은 규칙이 적용된다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "hard-26",
+      "packId": "hard",
+      "category": "극악의 밸런스",
+      "question": "퇴근 후 3시간이 사라진다면?",
+      "optionA": "매일 기억 없이 방 청소를 함",
+      "optionB": "매일 깨어서 같은 광고를 보지만 돈을 받음",
+      "twist": "광고 시청료가 시간당 5만 원이라면?",
+      "adultOnly": false
+    },
+    {
+      "id": "hard-27",
+      "packId": "hard",
+      "category": "극악의 밸런스",
+      "question": "모든 택배에 생기는 문제는?",
+      "optionA": "상자에 내용물이 큰 글씨로 인쇄됨",
+      "optionB": "이웃집에 가서 직접 받아와야 함",
+      "twist": "이웃이 내 직속 상사라면?",
+      "adultOnly": false
+    },
+    {
+      "id": "hard-28",
+      "packId": "hard",
+      "category": "극악의 밸런스",
+      "question": "평생 대화에 금지어가 생긴다면?",
+      "optionA": "아니, 근데, 진짜 금지",
+      "optionB": "사람 이름과 대명사 금지",
+      "twist": "어기면 방금 한 문장이 단체방에 올라간다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "hard-29",
+      "packId": "hard",
+      "category": "극악의 밸런스",
+      "question": "공포 영화 속 집에서 하룻밤을 보낸다면?",
+      "optionA": "불은 켜져 있지만 절대 뒤돌아보면 안 됨",
+      "optionB": "캄캄하지만 친구와 손잡고 이동 가능",
+      "twist": "뒤에서 친구가 내 이름을 부른다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "hard-30",
+      "packId": "hard",
+      "category": "극악의 밸런스",
+      "question": "친구에게 들켜야 한다면?",
+      "optionA": "나 혼자 수상 소감 연습한 영상 10분",
+      "optionB": "내가 말싸움에서 이기는 상상으로 쓴 대본 30쪽",
+      "twist": "논쟁 상대가 그 친구라면?",
+      "adultOnly": false
+    }
+  ]
+}

@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 1,
+  "game": "PickSide",
+  "locale": "ko-KR",
+  "playerRange": [
+    2,
+    4
+  ],
+  "cardCount": 30,
+  "rules": {
+    "twistReveal": "after_first_vote_results",
+    "adultPolicy": "off_by_default_require_all_adults_and_unanimous_opt_in",
+    "passAllowed": true,
+    "noRepeatWithinSession": true,
+    "seatOrder": "clockwise_skip_empty_seats",
+    "whenTwoPlayers": "left_and_right_both_mean_the_other_player"
+  },
+  "packs": [
+    {
+      "id": "power",
+      "name": "상상·초능력",
+      "adultOnly": false,
+      "count": 30
+    }
+  ],
+  "cards": [
+    {
+      "id": "power-01",
+      "packId": "power",
+      "category": "상상·초능력",
+      "question": "순간이동에 제한이 있다면?",
+      "optionA": "가 본 곳으로 하루 세 번",
+      "optionB": "사진 속 어디든 매달 한 번",
+      "twist": "이동할 때마다 출발지에 신발이 남는다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "power-02",
+      "packId": "power",
+      "category": "상상·초능력",
+      "question": "시간을 조금씩 훔칠 수 있다면?",
+      "optionA": "하루 한 번 10분 정지",
+      "optionB": "하루 세 번 30초 되감기",
+      "twist": "쓸 때마다 옆 사람이 무슨 일이 있었는지 기억한다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "power-03",
+      "packId": "power",
+      "category": "상상·초능력",
+      "question": "동물과 대화할 수 있다면?",
+      "optionA": "모든 고양이에게 질문 가능",
+      "optionB": "모든 비둘기에게 심부름 가능",
+      "twist": "고양이는 가끔 거짓말하고 비둘기는 수수료를 받는다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "power-04",
+      "packId": "power",
+      "category": "상상·초능력",
+      "question": "꿈속에서 돈을 번다면?",
+      "optionA": "아침마다 꿈속 재산의 1% 받기",
+      "optionB": "일 년에 한 번 꿈속 물건 하나 꺼내기",
+      "twist": "악몽에서만 작동한다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "power-05",
+      "packId": "power",
+      "category": "상상·초능력",
+      "question": "나를 한 명 더 만들 수 있다면?",
+      "optionA": "기억을 공유하지만 마음대로 사는 복제인간",
+      "optionB": "내 말대로 움직이지만 매일 기억이 초기화되는 분신",
+      "twist": "둘 다 내 월급의 절반을 요구한다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "power-06",
+      "packId": "power",
+      "category": "상상·초능력",
+      "question": "도시 위를 날 수 있다면?",
+      "optionA": "지상 2m 높이에서 시속 100km로 날기",
+      "optionB": "걷는 속도로 구름 위까지",
+      "twist": "내 옆에 한 사람을 태울 수 있다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "power-07",
+      "packId": "power",
+      "category": "상상·초능력",
+      "question": "문 하나를 마법으로 바꾼다면?",
+      "optionA": "열 때마다 무작위 나라의 아침 시장",
+      "optionB": "언제든 어린 시절 내 방으로 가는 문",
+      "twist": "물건은 하나만 갖고 나올 수 있다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "power-08",
+      "packId": "power",
+      "category": "상상·초능력",
+      "question": "세이브 기능이 생긴다면?",
+      "optionA": "인생 전체에서 저장 지점 하나, 무한 재시도",
+      "optionB": "매일 아침 자동 저장, 하루 한 번 재시도",
+      "twist": "다시 시작할 때마다 절친도 이전 상황을 기억한다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "power-09",
+      "packId": "power",
+      "category": "상상·초능력",
+      "question": "거짓말 관련 능력은?",
+      "optionA": "거짓말을 들으면 상대 머리 위에 자막",
+      "optionB": "내가 진실을 말하면 누구나 믿음",
+      "twist": "첫 능력은 선의의 거짓말도 표시한다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "power-10",
+      "packId": "power",
+      "category": "상상·초능력",
+      "question": "소원 배송 방식은?",
+      "optionA": "1년 뒤 정확히 이뤄지는 소원 한 개",
+      "optionB": "오늘 이뤄지지만 친구가 해석한 소원 세 개",
+      "twist": "친구는 문장을 딱 다섯 글자만 읽을 수 있다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "power-11",
+      "packId": "power",
+      "category": "상상·초능력",
+      "question": "공간을 늘릴 수 있다면?",
+      "optionA": "주머니 안에 창고 하나",
+      "optionB": "집 안에 원하는 계절의 정원 하나",
+      "twist": "나만 그 공간에 들어갈 수 있다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "power-12",
+      "packId": "power",
+      "category": "상상·초능력",
+      "question": "다른 세계에서 가져올 물건은?",
+      "optionA": "열면 지금 필요한 물건이 나오는 상자",
+      "optionB": "한 줄 쓰면 그날의 운이 바뀌는 노트",
+      "twist": "상자는 하루, 노트는 일주일에 한 번 쓴다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "power-13",
+      "packId": "power",
+      "category": "상상·초능력",
+      "question": "외계인이 지구 대표로 나를 고른다면?",
+      "optionA": "모든 언어를 이해하고 협상하러 가기",
+      "optionB": "지구에 남아 인류의 답변을 혼자 작성하기",
+      "twist": "외계인이 유머를 가장 높이 평가한다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "power-14",
+      "packId": "power",
+      "category": "상상·초능력",
+      "question": "돈 대신 기억으로 결제하는 가게에서 산다면?",
+      "optionA": "길 찾는 감각을 팔고 모든 언어 배우기",
+      "optionB": "노래 100곡의 기억을 팔고 악기 하나 마스터",
+      "twist": "팔린 기억은 다시 배울 수 없다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "power-15",
+      "packId": "power",
+      "category": "상상·초능력",
+      "question": "게임 속 내 캐릭터의 특성은?",
+      "optionA": "행운이 두 배지만 중요한 순간에만 발동",
+      "optionB": "체력이 두 배지만 매일 밤 9시에 잠듦",
+      "twist": "중요한 순간은 내가 정할 수 없다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "power-16",
+      "packId": "power",
+      "category": "상상·초능력",
+      "question": "매일 아침 능력이 갱신된다면?",
+      "optionA": "전날 가장 부러워한 사람의 재능",
+      "optionB": "전날 가장 오래 본 영상 속 기술",
+      "twist": "시청 기록에 광고도 포함된다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "power-17",
+      "packId": "power",
+      "category": "상상·초능력",
+      "question": "눈에 보이는 숫자를 고른다면?",
+      "optionA": "상대와 나 사이에 남은 만남 횟수",
+      "optionB": "지금 결정으로 1년 뒤 행복이 변하는 정도",
+      "twist": "숫자는 결정을 바꿀 때마다 즉시 변한다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "power-18",
+      "packId": "power",
+      "category": "상상·초능력",
+      "question": "투명해질 때 한 가지 문제가 있다면?",
+      "optionA": "몸은 투명하지만 발소리가 북소리",
+      "optionB": "몸은 보이지만 돌아서면 모두 나를 잊음",
+      "twist": "친구에게는 효과가 없다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "power-19",
+      "packId": "power",
+      "category": "상상·초능력",
+      "question": "한 가지를 손으로 고친다면?",
+      "optionA": "망가진 물건을 새것으로 복구",
+      "optionB": "어긋난 인간관계를 하루 전으로 복구",
+      "twist": "한 대상에게 한 번만 쓸 수 있다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "power-20",
+      "packId": "power",
+      "category": "상상·초능력",
+      "question": "내 그림이 현실이 된다면?",
+      "optionA": "하루 한 장, 그린 모양 그대로 실물화",
+      "optionB": "한 달 한 장, 머릿속 의도대로 실물화",
+      "twist": "내가 그린 물건은 일주일 뒤 사라진다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "power-21",
+      "packId": "power",
+      "category": "상상·초능력",
+      "question": "시간 여행 기념품은?",
+      "optionA": "100년 뒤 내 이름을 검색한 결과",
+      "optionB": "100년 전 우리 집 앞에서 찍은 영상",
+      "twist": "영상에 지금 내 얼굴과 똑같은 사람이 있다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "power-22",
+      "packId": "power",
+      "category": "상상·초능력",
+      "question": "내 몸에 버튼을 하나 단다면?",
+      "optionA": "누르면 피로가 내일로 넘어감",
+      "optionB": "누르면 20분 만에 세 시간 잔 효과",
+      "twist": "두 번째 버튼은 바닥에 누워야 작동한다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "power-23",
+      "packId": "power",
+      "category": "상상·초능력",
+      "question": "하루 한 번 누군가와 바꿀 수 있다면?",
+      "optionA": "서로의 위치를 10분간 교환",
+      "optionB": "서로의 실력을 한 시간 교환",
+      "twist": "상대도 교환할 능력을 하나 고른다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "power-24",
+      "packId": "power",
+      "category": "상상·초능력",
+      "question": "전생의 흔적을 찾는다면?",
+      "optionA": "전생에 가장 사랑한 사람이 지금 누구인지",
+      "optionB": "전생에 내가 숨겨둔 물건의 위치",
+      "twist": "그 물건을 찾으면 전생의 기억이 돌아온다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "power-25",
+      "packId": "power",
+      "category": "상상·초능력",
+      "question": "날씨를 고르는 힘은?",
+      "optionA": "내 주변 5m만 매일 원하는 날씨",
+      "optionB": "한 도시에 1년에 한 번 완벽한 하루",
+      "twist": "도시 전체가 내 이름을 알게 된다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "power-26",
+      "packId": "power",
+      "category": "상상·초능력",
+      "question": "미래를 훔쳐보는 화면은?",
+      "optionA": "내일 뉴스의 제목 세 개",
+      "optionB": "다음 달 내 휴대폰 사진 세 장",
+      "twist": "딱 한 번 확대해서 읽을 수 있다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "power-27",
+      "packId": "power",
+      "category": "상상·초능력",
+      "question": "학교에 다시 간다면 어떤 마법 수업을 들을래?",
+      "optionA": "음식 한 입으로 조리법 완벽 복사",
+      "optionB": "책 한 번 만지고 내용으로 토론 가능",
+      "twist": "배운 내용이 다음 날 절반씩 사라진다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "power-28",
+      "packId": "power",
+      "category": "상상·초능력",
+      "question": "능력 사용료를 고른다면?",
+      "optionA": "한 살 어려질 때마다 최근 한 달 기억 삭제",
+      "optionB": "한 살 어려질 때마다 키 1cm 감소",
+      "twist": "다섯 번 이상 써야 효과가 시작된다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "power-29",
+      "packId": "power",
+      "category": "상상·초능력",
+      "question": "평행세계의 나를 만난다면?",
+      "optionA": "성공한 나에게 질문 세 개",
+      "optionB": "실패를 겪은 나에게 하루 종일 조언 듣기",
+      "twist": "둘 중 하나는 지금의 나를 부러워한다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "power-30",
+      "packId": "power",
+      "category": "상상·초능력",
+      "question": "우주에서 작은 별을 받는다면?",
+      "optionA": "중력을 마음대로 바꾸는 무인 행성",
+      "optionB": "지구에서 사라진 생물이 다 사는 행성",
+      "twist": "친구들이 1년에 한 번 놀러 올 수 있다면?",
+      "adultOnly": false
+    }
+  ]
+}
