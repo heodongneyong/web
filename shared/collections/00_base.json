@@ -1,6 +1,6 @@
 [
   {
-    "id": "mild-01",
+    "id": "base-mild-01",
     "packId": "mild",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "평생 여름만 산다면",
@@ -9,7 +9,7 @@
     "difficulty": 1
   },
   {
-    "id": "mild-02",
+    "id": "base-mild-02",
     "packId": "mild",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "아침형 인간이 된다면",
@@ -18,7 +18,7 @@
     "difficulty": 1
   },
   {
-    "id": "mild-03",
+    "id": "base-mild-03",
     "packId": "mild",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "평생 바다만 본다면",
@@ -27,7 +27,7 @@
     "difficulty": 1
   },
   {
-    "id": "mild-04",
+    "id": "base-mild-04",
     "packId": "mild",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "매일 같은 메뉴만 먹는다면",
@@ -36,7 +36,7 @@
     "difficulty": 1
   },
   {
-    "id": "mild-05",
+    "id": "base-mild-05",
     "packId": "mild",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "초능력을 숨기고 평범하게 산다면",
@@ -45,7 +45,7 @@
     "difficulty": 1
   },
   {
-    "id": "mild-06",
+    "id": "base-mild-06",
     "packId": "mild",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "말이 아주 빠른 사람이 된다면",
@@ -54,7 +54,7 @@
     "difficulty": 1
   },
   {
-    "id": "mild-07",
+    "id": "base-mild-07",
     "packId": "mild",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "평생 엘리베이터만 탄다면",
@@ -63,7 +63,7 @@
     "difficulty": 1
   },
   {
-    "id": "mild-08",
+    "id": "base-mild-08",
     "packId": "mild",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "비 오는 날만 기분이 좋다면",
@@ -72,7 +72,7 @@
     "difficulty": 1
   },
   {
-    "id": "mild-09",
+    "id": "base-mild-09",
     "packId": "mild",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "책을 읽으면 바로 잠든다면",
@@ -81,7 +81,7 @@
     "difficulty": 1
   },
   {
-    "id": "mild-10",
+    "id": "base-mild-10",
     "packId": "mild",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "평생 같은 머리 스타일이라면",
@@ -90,7 +90,7 @@
     "difficulty": 1
   },
   {
-    "id": "mild-11",
+    "id": "base-mild-11",
     "packId": "mild",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "음악을 들으며 걷는다면",
@@ -99,7 +99,7 @@
     "difficulty": 1
   },
   {
-    "id": "mild-12",
+    "id": "base-mild-12",
     "packId": "mild",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "창가 자리에만 앉는다면",
@@ -108,7 +108,7 @@
     "difficulty": 1
   },
   {
-    "id": "mild-13",
+    "id": "base-mild-13",
     "packId": "mild",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "평생 고양이와 산다면",
@@ -117,7 +117,7 @@
     "difficulty": 1
   },
   {
-    "id": "mild-14",
+    "id": "base-mild-14",
     "packId": "mild",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "요리를 아주 잘하게 된다면",
@@ -126,7 +126,7 @@
     "difficulty": 1
   },
   {
-    "id": "mild-15",
+    "id": "base-mild-15",
     "packId": "mild",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "길을 절대 안 잃는다면",
@@ -135,7 +135,7 @@
     "difficulty": 1
   },
   {
-    "id": "mild-16",
+    "id": "base-mild-16",
     "packId": "mild",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "사진을 아주 잘 찍게 된다면",
@@ -144,7 +144,7 @@
     "difficulty": 1
   },
   {
-    "id": "mild-17",
+    "id": "base-mild-17",
     "packId": "mild",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "평생 따뜻한 음료만 마신다면",
@@ -153,7 +153,7 @@
     "difficulty": 1
   },
   {
-    "id": "mild-18",
+    "id": "base-mild-18",
     "packId": "mild",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "항상 조금 일찍 도착한다면",
@@ -162,7 +162,7 @@
     "difficulty": 1
   },
   {
-    "id": "mild-19",
+    "id": "base-mild-19",
     "packId": "mild",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "방에서 식물을 키운다면",
@@ -171,7 +171,7 @@
     "difficulty": 1
   },
   {
-    "id": "mild-20",
+    "id": "base-mild-20",
     "packId": "mild",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "평생 같은 동네에 산다면",
@@ -180,7 +180,7 @@
     "difficulty": 1
   },
   {
-    "id": "mild-21",
+    "id": "base-mild-21",
     "packId": "mild",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "메모를 항상 손으로 쓴다면",
@@ -189,7 +189,7 @@
     "difficulty": 1
   },
   {
-    "id": "mild-22",
+    "id": "base-mild-22",
     "packId": "mild",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "비 오는 소리만 듣고 잔다면",
@@ -198,7 +198,7 @@
     "difficulty": 1
   },
   {
-    "id": "mild-23",
+    "id": "base-mild-23",
     "packId": "mild",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "평생 창문을 열고 산다면",
@@ -207,7 +207,7 @@
     "difficulty": 1
   },
   {
-    "id": "mild-24",
+    "id": "base-mild-24",
     "packId": "mild",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "친구에게 먼저 연락하는 쪽이라면",
@@ -216,7 +216,7 @@
     "difficulty": 1
   },
   {
-    "id": "mild-25",
+    "id": "base-mild-25",
     "packId": "mild",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "하루 한 시간 낮잠을 잔다면",
@@ -225,7 +225,7 @@
     "difficulty": 1
   },
   {
-    "id": "mild-26",
+    "id": "base-mild-26",
     "packId": "mild",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "새로운 카페를 매주 간다면",
@@ -234,7 +234,7 @@
     "difficulty": 1
   },
   {
-    "id": "mild-27",
+    "id": "base-mild-27",
     "packId": "mild",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "옷을 전부 비슷한 색으로만 입는다면",
@@ -243,7 +243,7 @@
     "difficulty": 1
   },
   {
-    "id": "mild-28",
+    "id": "base-mild-28",
     "packId": "mild",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "퍼즐을 오래 맞춘다면",
@@ -252,7 +252,7 @@
     "difficulty": 1
   },
   {
-    "id": "mild-29",
+    "id": "base-mild-29",
     "packId": "mild",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "일기예보를 항상 믿는다면",
@@ -261,7 +261,7 @@
     "difficulty": 1
   },
   {
-    "id": "mild-30",
+    "id": "base-mild-30",
     "packId": "mild",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "평생 같은 향수만 쓴다면",
@@ -270,7 +270,7 @@
     "difficulty": 1
   },
   {
-    "id": "mild-31",
+    "id": "base-mild-31",
     "packId": "mild",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "주말마다 집을 나선다면",
@@ -279,7 +279,7 @@
     "difficulty": 1
   },
   {
-    "id": "romance-01",
+    "id": "base-romance-01",
     "packId": "romance",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "매일 짧은 통화를 한다면",
@@ -288,7 +288,7 @@
     "difficulty": 1
   },
   {
-    "id": "romance-02",
+    "id": "base-romance-02",
     "packId": "romance",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "기념일을 크게 챙긴다면",
@@ -297,7 +297,7 @@
     "difficulty": 1
   },
   {
-    "id": "romance-03",
+    "id": "base-romance-03",
     "packId": "romance",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "싸운 날 바로 이야기한다면",
@@ -306,7 +306,7 @@
     "difficulty": 2
   },
   {
-    "id": "romance-04",
+    "id": "base-romance-04",
     "packId": "romance",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "연애 사실을 주변에 바로 알린다면",
@@ -315,7 +315,7 @@
     "difficulty": 1
   },
   {
-    "id": "romance-05",
+    "id": "base-romance-05",
     "packId": "romance",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "데이트는 계획형이 좋다면",
@@ -324,7 +324,7 @@
     "difficulty": 1
   },
   {
-    "id": "romance-06",
+    "id": "base-romance-06",
     "packId": "romance",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "애정 표현을 말로 자주 한다면",
@@ -333,7 +333,7 @@
     "difficulty": 1
   },
   {
-    "id": "romance-07",
+    "id": "base-romance-07",
     "packId": "romance",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "연락이 빠른 연애가 좋다면",
@@ -342,7 +342,7 @@
     "difficulty": 2
   },
   {
-    "id": "romance-08",
+    "id": "base-romance-08",
     "packId": "romance",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "질투를 솔직히 말한다면",
@@ -351,7 +351,7 @@
     "difficulty": 2
   },
   {
-    "id": "romance-09",
+    "id": "base-romance-09",
     "packId": "romance",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "여행을 자주 같이 간다면",
@@ -360,7 +360,7 @@
     "difficulty": 1
   },
   {
-    "id": "romance-10",
+    "id": "base-romance-10",
     "packId": "romance",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "선물을 실용적으로 한다면",
@@ -369,7 +369,7 @@
     "difficulty": 1
   },
   {
-    "id": "romance-11",
+    "id": "base-romance-11",
     "packId": "romance",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "친구들과의 약속을 연애보다 앞에 둔다면",
@@ -378,7 +378,7 @@
     "difficulty": 2
   },
   {
-    "id": "romance-12",
+    "id": "base-romance-12",
     "packId": "romance",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "상대의 취미를 같이 즐긴다면",
@@ -387,7 +387,7 @@
     "difficulty": 1
   },
   {
-    "id": "romance-13",
+    "id": "base-romance-13",
     "packId": "romance",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "먼저 고백하는 쪽이 된다면",
@@ -396,7 +396,7 @@
     "difficulty": 1
   },
   {
-    "id": "romance-14",
+    "id": "base-romance-14",
     "packId": "romance",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "연애 초반에 미래를 이야기한다면",
@@ -405,7 +405,7 @@
     "difficulty": 2
   },
   {
-    "id": "romance-15",
+    "id": "base-romance-15",
     "packId": "romance",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "다툼 후 먼저 사과한다면",
@@ -414,7 +414,7 @@
     "difficulty": 2
   },
   {
-    "id": "romance-16",
+    "id": "base-romance-16",
     "packId": "romance",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "매일 옷을 맞춰 입고 나간다면",
@@ -423,7 +423,7 @@
     "difficulty": 1
   },
   {
-    "id": "romance-17",
+    "id": "base-romance-17",
     "packId": "romance",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "상대 가족을 빨리 만난다면",
@@ -432,7 +432,7 @@
     "difficulty": 2
   },
   {
-    "id": "romance-18",
+    "id": "base-romance-18",
     "packId": "romance",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "사랑한다는 말을 자주 듣는다면",
@@ -441,7 +441,7 @@
     "difficulty": 1
   },
   {
-    "id": "romance-19",
+    "id": "base-romance-19",
     "packId": "romance",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "장거리 연애를 1년 한다면",
@@ -450,7 +450,7 @@
     "difficulty": 3
   },
   {
-    "id": "romance-20",
+    "id": "base-romance-20",
     "packId": "romance",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "연인과 같은 취미 모임을 한다면",
@@ -459,7 +459,7 @@
     "difficulty": 1
   },
   {
-    "id": "romance-21",
+    "id": "base-romance-21",
     "packId": "romance",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "서프라이즈를 자주 한다면",
@@ -468,7 +468,7 @@
     "difficulty": 1
   },
   {
-    "id": "romance-22",
+    "id": "base-romance-22",
     "packId": "romance",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "연애 중에도 혼자 여행을 간다면",
@@ -477,7 +477,7 @@
     "difficulty": 2
   },
   {
-    "id": "romance-23",
+    "id": "base-romance-23",
     "packId": "romance",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "상대의 단점을 바로 말한다면",
@@ -486,7 +486,7 @@
     "difficulty": 2
   },
   {
-    "id": "romance-24",
+    "id": "base-romance-24",
     "packId": "romance",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "공개 석상에서 애정 표현을 한다면",
@@ -495,7 +495,7 @@
     "difficulty": 1
   },
   {
-    "id": "romance-25",
+    "id": "base-romance-25",
     "packId": "romance",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "싸운 뒤 편지로 마음을 전한다면",
@@ -504,7 +504,7 @@
     "difficulty": 1
   },
   {
-    "id": "romance-26",
+    "id": "base-romance-26",
     "packId": "romance",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "경제적 이야기를 초반에 나눈다면",
@@ -513,7 +513,7 @@
     "difficulty": 2
   },
   {
-    "id": "romance-27",
+    "id": "base-romance-27",
     "packId": "romance",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "연인과 같은 동네에 산다면",
@@ -522,7 +522,7 @@
     "difficulty": 1
   },
   {
-    "id": "romance-28",
+    "id": "base-romance-28",
     "packId": "romance",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "기념일보다 상대의 힘든 날을 더 챙긴다면",
@@ -531,7 +531,7 @@
     "difficulty": 1
   },
   {
-    "id": "romance-29",
+    "id": "base-romance-29",
     "packId": "romance",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "상대 친구와 금방 친해진다면",
@@ -540,7 +540,7 @@
     "difficulty": 1
   },
   {
-    "id": "romance-30",
+    "id": "base-romance-30",
     "packId": "romance",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "헤어진 뒤에도 예의를 지킨다면",
@@ -549,7 +549,7 @@
     "difficulty": 2
   },
   {
-    "id": "romance-31",
+    "id": "base-romance-31",
     "packId": "romance",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "연애할 때 일기를 공유한다면",
@@ -558,7 +558,7 @@
     "difficulty": 2
   },
   {
-    "id": "friends-01",
+    "id": "base-friends-01",
     "packId": "friends",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "친구가 갑자기 여행을 제안하면 바로 간다면",
@@ -567,7 +567,7 @@
     "difficulty": 1
   },
   {
-    "id": "friends-02",
+    "id": "base-friends-02",
     "packId": "friends",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "모임에서 분위기를 띄운다면",
@@ -576,7 +576,7 @@
     "difficulty": 1
   },
   {
-    "id": "friends-03",
+    "id": "base-friends-03",
     "packId": "friends",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "친구가 고민을 말하면 해결책을 준다면",
@@ -585,7 +585,7 @@
     "difficulty": 1
   },
   {
-    "id": "friends-04",
+    "id": "base-friends-04",
     "packId": "friends",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "술자리에서 먼저 계산한다면",
@@ -594,7 +594,7 @@
     "difficulty": 1
   },
   {
-    "id": "friends-05",
+    "id": "base-friends-05",
     "packId": "friends",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "오래된 친구를 더 자주 만난다면",
@@ -603,7 +603,7 @@
     "difficulty": 2
   },
   {
-    "id": "friends-06",
+    "id": "base-friends-06",
     "packId": "friends",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "친구가 잘못했을 때 바로 말한다면",
@@ -612,7 +612,7 @@
     "difficulty": 2
   },
   {
-    "id": "friends-07",
+    "id": "base-friends-07",
     "packId": "friends",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "단체 채팅에 항상 답한다면",
@@ -621,7 +621,7 @@
     "difficulty": 1
   },
   {
-    "id": "friends-08",
+    "id": "base-friends-08",
     "packId": "friends",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "친구 생일을 서프라이즈로 챙긴다면",
@@ -630,7 +630,7 @@
     "difficulty": 1
   },
   {
-    "id": "friends-09",
+    "id": "base-friends-09",
     "packId": "friends",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "비밀을 끝까지 지킨다면",
@@ -639,7 +639,7 @@
     "difficulty": 3
   },
   {
-    "id": "friends-10",
+    "id": "base-friends-10",
     "packId": "friends",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "친구와 사업을 같이 한다면",
@@ -648,7 +648,7 @@
     "difficulty": 3
   },
   {
-    "id": "friends-11",
+    "id": "base-friends-11",
     "packId": "friends",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "모임에 늦더라도 간다면",
@@ -657,7 +657,7 @@
     "difficulty": 1
   },
   {
-    "id": "friends-12",
+    "id": "base-friends-12",
     "packId": "friends",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "친구가 이사를 부탁하면 하루를 비운다면",
@@ -666,7 +666,7 @@
     "difficulty": 1
   },
   {
-    "id": "friends-13",
+    "id": "base-friends-13",
     "packId": "friends",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "솔직한 피드백을 원한다면",
@@ -675,7 +675,7 @@
     "difficulty": 2
   },
   {
-    "id": "friends-14",
+    "id": "base-friends-14",
     "packId": "friends",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "친구와 취향이 많이 달라도 가깝다면",
@@ -684,7 +684,7 @@
     "difficulty": 1
   },
   {
-    "id": "friends-15",
+    "id": "base-friends-15",
     "packId": "friends",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "술자리에서 먼저 자리를 파한다면",
@@ -693,7 +693,7 @@
     "difficulty": 1
   },
   {
-    "id": "friends-16",
+    "id": "base-friends-16",
     "packId": "friends",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "친구가 연애 상담을 하면 편을 든다면",
@@ -702,7 +702,7 @@
     "difficulty": 2
   },
   {
-    "id": "friends-17",
+    "id": "base-friends-17",
     "packId": "friends",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "오래된 농담을 계속 한다면",
@@ -711,7 +711,7 @@
     "difficulty": 1
   },
   {
-    "id": "friends-18",
+    "id": "base-friends-18",
     "packId": "friends",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "친구가 돈을 빌려 달라고 하면 빌려준다면",
@@ -720,7 +720,7 @@
     "difficulty": 3
   },
   {
-    "id": "friends-19",
+    "id": "base-friends-19",
     "packId": "friends",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "소규모 모임을 선호한다면",
@@ -729,7 +729,7 @@
     "difficulty": 1
   },
   {
-    "id": "friends-20",
+    "id": "base-friends-20",
     "packId": "friends",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "친구가 성공하면 크게 축하한다면",
@@ -738,7 +738,7 @@
     "difficulty": 1
   },
   {
-    "id": "friends-21",
+    "id": "base-friends-21",
     "packId": "friends",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "연락이 뜸해도 만나면 그대로인 사이라면",
@@ -747,7 +747,7 @@
     "difficulty": 1
   },
   {
-    "id": "friends-22",
+    "id": "base-friends-22",
     "packId": "friends",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "친구의 실수를 대신 수습해 준다면",
@@ -756,7 +756,7 @@
     "difficulty": 2
   },
   {
-    "id": "friends-23",
+    "id": "base-friends-23",
     "packId": "friends",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "여행에서 계획을 짠다면",
@@ -765,7 +765,7 @@
     "difficulty": 1
   },
   {
-    "id": "friends-24",
+    "id": "base-friends-24",
     "packId": "friends",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "친구 앞에서 약한 모습을 보인다면",
@@ -774,7 +774,7 @@
     "difficulty": 2
   },
   {
-    "id": "friends-25",
+    "id": "base-friends-25",
     "packId": "friends",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "약속 시간을 칼같이 지킨다면",
@@ -783,7 +783,7 @@
     "difficulty": 1
   },
   {
-    "id": "friends-26",
+    "id": "base-friends-26",
     "packId": "friends",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "친구가 추천한 것을 일단 믿는다면",
@@ -792,7 +792,7 @@
     "difficulty": 1
   },
   {
-    "id": "friends-27",
+    "id": "base-friends-27",
     "packId": "friends",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "모임 사진을 바로 올린다면",
@@ -801,7 +801,7 @@
     "difficulty": 1
   },
   {
-    "id": "friends-28",
+    "id": "base-friends-28",
     "packId": "friends",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "친구가 멀어지면 먼저 다가간다면",
@@ -810,7 +810,7 @@
     "difficulty": 2
   },
   {
-    "id": "friends-29",
+    "id": "base-friends-29",
     "packId": "friends",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "술보다 대화가 중심인 자리가 좋다면",
@@ -819,7 +819,7 @@
     "difficulty": 1
   },
   {
-    "id": "friends-30",
+    "id": "base-friends-30",
     "packId": "friends",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "친구의 새 연인을 빨리 반긴다면",
@@ -828,7 +828,7 @@
     "difficulty": 2
   },
   {
-    "id": "friends-31",
+    "id": "base-friends-31",
     "packId": "friends",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "힘든 날 친구 집에 찾아간다면",
@@ -837,7 +837,7 @@
     "difficulty": 2
   },
   {
-    "id": "money-01",
+    "id": "base-money-01",
     "packId": "money",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "연봉은 높지만 야근이 많다면",
@@ -846,7 +846,7 @@
     "difficulty": 2
   },
   {
-    "id": "money-02",
+    "id": "base-money-02",
     "packId": "money",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "하고 싶은 일을 하며 조금 덜 번다면",
@@ -855,7 +855,7 @@
     "difficulty": 2
   },
   {
-    "id": "money-03",
+    "id": "base-money-03",
     "packId": "money",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "지금 바로 이직한다면",
@@ -864,7 +864,7 @@
     "difficulty": 2
   },
   {
-    "id": "money-04",
+    "id": "base-money-04",
     "packId": "money",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "저축을 먼저 한다면",
@@ -873,7 +873,7 @@
     "difficulty": 2
   },
   {
-    "id": "money-05",
+    "id": "base-money-05",
     "packId": "money",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "상사가 유능하지만 차갑다면",
@@ -882,7 +882,7 @@
     "difficulty": 2
   },
   {
-    "id": "money-06",
+    "id": "base-money-06",
     "packId": "money",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "재택근무가 기본이라면",
@@ -891,7 +891,7 @@
     "difficulty": 1
   },
   {
-    "id": "money-07",
+    "id": "base-money-07",
     "packId": "money",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "작은 회사의 넓은 역할이라면",
@@ -900,7 +900,7 @@
     "difficulty": 2
   },
   {
-    "id": "money-08",
+    "id": "base-money-08",
     "packId": "money",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "보너스가 큰 성과급이라면",
@@ -909,7 +909,7 @@
     "difficulty": 2
   },
   {
-    "id": "money-09",
+    "id": "base-money-09",
     "packId": "money",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "취미에 돈을 쓴다면",
@@ -918,7 +918,7 @@
     "difficulty": 2
   },
   {
-    "id": "money-10",
+    "id": "base-money-10",
     "packId": "money",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "동료와 친한 직장이라면",
@@ -927,7 +927,7 @@
     "difficulty": 1
   },
   {
-    "id": "money-11",
+    "id": "base-money-11",
     "packId": "money",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "지금 집을 산다면",
@@ -936,7 +936,7 @@
     "difficulty": 3
   },
   {
-    "id": "money-12",
+    "id": "base-money-12",
     "packId": "money",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "부업을 해서 수입을 늘린다면",
@@ -945,7 +945,7 @@
     "difficulty": 2
   },
   {
-    "id": "money-13",
+    "id": "base-money-13",
     "packId": "money",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "인정받는 팀이라면",
@@ -954,7 +954,7 @@
     "difficulty": 2
   },
   {
-    "id": "money-14",
+    "id": "base-money-14",
     "packId": "money",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "비싼 물건을 오래 쓴다면",
@@ -963,7 +963,7 @@
     "difficulty": 1
   },
   {
-    "id": "money-15",
+    "id": "base-money-15",
     "packId": "money",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "회의가 적은 직장이라면",
@@ -972,7 +972,7 @@
     "difficulty": 1
   },
   {
-    "id": "money-16",
+    "id": "base-money-16",
     "packId": "money",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "친구와 동업한다면",
@@ -981,7 +981,7 @@
     "difficulty": 3
   },
   {
-    "id": "money-17",
+    "id": "base-money-17",
     "packId": "money",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "연봉 협상을 강하게 한다면",
@@ -990,7 +990,7 @@
     "difficulty": 2
   },
   {
-    "id": "money-18",
+    "id": "base-money-18",
     "packId": "money",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "해외 근무 기회가 온다면",
@@ -999,7 +999,7 @@
     "difficulty": 2
   },
   {
-    "id": "money-19",
+    "id": "base-money-19",
     "packId": "money",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "돈을 빌려달라는 가족에게 돕는다면",
@@ -1008,7 +1008,7 @@
     "difficulty": 3
   },
   {
-    "id": "money-20",
+    "id": "base-money-20",
     "packId": "money",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "지금 자격증에 투자한다면",
@@ -1017,7 +1017,7 @@
     "difficulty": 2
   },
   {
-    "id": "money-21",
+    "id": "base-money-21",
     "packId": "money",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "점심을 아끼고 저녁을 풍성히 한다면",
@@ -1026,7 +1026,7 @@
     "difficulty": 1
   },
   {
-    "id": "money-22",
+    "id": "base-money-22",
     "packId": "money",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "실수해도 다시 기회를 주는 회사라면",
@@ -1035,7 +1035,7 @@
     "difficulty": 2
   },
   {
-    "id": "money-23",
+    "id": "base-money-23",
     "packId": "money",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "월급의 일부를 부모님께 드린다면",
@@ -1044,7 +1044,7 @@
     "difficulty": 2
   },
   {
-    "id": "money-24",
+    "id": "base-money-24",
     "packId": "money",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "유행하는 재테크를 따라간다면",
@@ -1053,7 +1053,7 @@
     "difficulty": 2
   },
   {
-    "id": "money-25",
+    "id": "base-money-25",
     "packId": "money",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "출퇴근이 긴 좋은 직장이라면",
@@ -1062,7 +1062,7 @@
     "difficulty": 2
   },
   {
-    "id": "money-26",
+    "id": "base-money-26",
     "packId": "money",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "팀 성과를 위해 내 공을 양보한다면",
@@ -1071,7 +1071,7 @@
     "difficulty": 2
   },
   {
-    "id": "money-27",
+    "id": "base-money-27",
     "packId": "money",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "지금 사고 싶은 것을 산다면",
@@ -1080,7 +1080,7 @@
     "difficulty": 1
   },
   {
-    "id": "money-28",
+    "id": "base-money-28",
     "packId": "money",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "야근 수당이 확실한 직장이라면",
@@ -1089,7 +1089,7 @@
     "difficulty": 2
   },
   {
-    "id": "money-29",
+    "id": "base-money-29",
     "packId": "money",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "프리랜서로 수입이 들쭉날쭉하다면",
@@ -1098,7 +1098,7 @@
     "difficulty": 2
   },
   {
-    "id": "money-30",
+    "id": "base-money-30",
     "packId": "money",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "돈을 모아 1년 쉬는 계획을 세운다면",
@@ -1107,7 +1107,7 @@
     "difficulty": 2
   },
   {
-    "id": "money-31",
+    "id": "base-money-31",
     "packId": "money",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "동료의 부탁을 자주 들어준다면",
@@ -1116,7 +1116,7 @@
     "difficulty": 2
   },
   {
-    "id": "imagination-01",
+    "id": "base-imagination-01",
     "packId": "imagination",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "하늘을 날 수 있다면",
@@ -1125,7 +1125,7 @@
     "difficulty": 1
   },
   {
-    "id": "imagination-02",
+    "id": "base-imagination-02",
     "packId": "imagination",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "시간을 멈출 수 있다면",
@@ -1134,7 +1134,7 @@
     "difficulty": 2
   },
   {
-    "id": "imagination-03",
+    "id": "base-imagination-03",
     "packId": "imagination",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "동물과 대화할 수 있다면",
@@ -1143,7 +1143,7 @@
     "difficulty": 2
   },
   {
-    "id": "imagination-04",
+    "id": "base-imagination-04",
     "packId": "imagination",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "순간이동을 할 수 있다면",
@@ -1152,7 +1152,7 @@
     "difficulty": 1
   },
   {
-    "id": "imagination-05",
+    "id": "base-imagination-05",
     "packId": "imagination",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "꿈을 조종할 수 있다면",
@@ -1161,7 +1161,7 @@
     "difficulty": 1
   },
   {
-    "id": "imagination-06",
+    "id": "base-imagination-06",
     "packId": "imagination",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "하루 동안 투명인간이 된다면",
@@ -1170,7 +1170,7 @@
     "difficulty": 2
   },
   {
-    "id": "imagination-07",
+    "id": "base-imagination-07",
     "packId": "imagination",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "모든 언어를 이해한다면",
@@ -1179,7 +1179,7 @@
     "difficulty": 1
   },
   {
-    "id": "imagination-08",
+    "id": "base-imagination-08",
     "packId": "imagination",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "미래를 하루만 본다면",
@@ -1188,7 +1188,7 @@
     "difficulty": 2
   },
   {
-    "id": "imagination-09",
+    "id": "base-imagination-09",
     "packId": "imagination",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "날씨를 내 기분에 맞춘다면",
@@ -1197,7 +1197,7 @@
     "difficulty": 2
   },
   {
-    "id": "imagination-10",
+    "id": "base-imagination-10",
     "packId": "imagination",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "책 속 세상에 들어갈 수 있다면",
@@ -1206,7 +1206,7 @@
     "difficulty": 1
   },
   {
-    "id": "imagination-11",
+    "id": "base-imagination-11",
     "packId": "imagination",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "상처를 바로 낫게 한다면",
@@ -1215,7 +1215,7 @@
     "difficulty": 2
   },
   {
-    "id": "imagination-12",
+    "id": "base-imagination-12",
     "packId": "imagination",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "기억을 지울 수 있다면",
@@ -1224,7 +1224,7 @@
     "difficulty": 3
   },
   {
-    "id": "imagination-13",
+    "id": "base-imagination-13",
     "packId": "imagination",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "동물의 하루를 살아 본다면",
@@ -1233,7 +1233,7 @@
     "difficulty": 2
   },
   {
-    "id": "imagination-14",
+    "id": "base-imagination-14",
     "packId": "imagination",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "원하는 나이로 하루를 산다면",
@@ -1242,7 +1242,7 @@
     "difficulty": 1
   },
   {
-    "id": "imagination-15",
+    "id": "base-imagination-15",
     "packId": "imagination",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "식물을 빨리 자라게 한다면",
@@ -1251,7 +1251,7 @@
     "difficulty": 1
   },
   {
-    "id": "imagination-16",
+    "id": "base-imagination-16",
     "packId": "imagination",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "꿈을 녹화해 다시 본다면",
@@ -1260,7 +1260,7 @@
     "difficulty": 2
   },
   {
-    "id": "imagination-17",
+    "id": "base-imagination-17",
     "packId": "imagination",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "중력을 조금 약하게 만든다면",
@@ -1269,7 +1269,7 @@
     "difficulty": 1
   },
   {
-    "id": "imagination-18",
+    "id": "base-imagination-18",
     "packId": "imagination",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "모든 문을 열 수 있다면",
@@ -1278,7 +1278,7 @@
     "difficulty": 2
   },
   {
-    "id": "imagination-19",
+    "id": "base-imagination-19",
     "packId": "imagination",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "하루를 48시간으로 늘린다면",
@@ -1287,7 +1287,7 @@
     "difficulty": 2
   },
   {
-    "id": "imagination-20",
+    "id": "base-imagination-20",
     "packId": "imagination",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "상상한 요리를 바로 만든다면",
@@ -1296,7 +1296,7 @@
     "difficulty": 1
   },
   {
-    "id": "imagination-21",
+    "id": "base-imagination-21",
     "packId": "imagination",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "감정을 색으로 볼 수 있다면",
@@ -1305,7 +1305,7 @@
     "difficulty": 2
   },
   {
-    "id": "imagination-22",
+    "id": "base-imagination-22",
     "packId": "imagination",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "비 오는 날을 소환한다면",
@@ -1314,7 +1314,7 @@
     "difficulty": 1
   },
   {
-    "id": "imagination-23",
+    "id": "base-imagination-23",
     "packId": "imagination",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "잃어버린 물건을 찾아 준다면",
@@ -1323,7 +1323,7 @@
     "difficulty": 2
   },
   {
-    "id": "imagination-24",
+    "id": "base-imagination-24",
     "packId": "imagination",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "그림 속 인물과 대화한다면",
@@ -1332,7 +1332,7 @@
     "difficulty": 1
   },
   {
-    "id": "imagination-25",
+    "id": "base-imagination-25",
     "packId": "imagination",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "미래의 나에게 편지를 보낸다면",
@@ -1341,7 +1341,7 @@
     "difficulty": 2
   },
   {
-    "id": "imagination-26",
+    "id": "base-imagination-26",
     "packId": "imagination",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "모든 시험을 미리 안다면",
@@ -1350,7 +1350,7 @@
     "difficulty": 1
   },
   {
-    "id": "imagination-27",
+    "id": "base-imagination-27",
     "packId": "imagination",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "그림자를 친구처럼 움직인다면",
@@ -1359,7 +1359,7 @@
     "difficulty": 1
   },
   {
-    "id": "imagination-28",
+    "id": "base-imagination-28",
     "packId": "imagination",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "원하는 꿈을 예약한다면",
@@ -1368,7 +1368,7 @@
     "difficulty": 1
   },
   {
-    "id": "imagination-29",
+    "id": "base-imagination-29",
     "packId": "imagination",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "먼 곳의 소리를 듣는다면",
@@ -1377,7 +1377,7 @@
     "difficulty": 2
   },
   {
-    "id": "imagination-30",
+    "id": "base-imagination-30",
     "packId": "imagination",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "하루 동안 모든 동물의 친구가 된다면",
@@ -1386,7 +1386,7 @@
     "difficulty": 1
   },
   {
-    "id": "imagination-31",
+    "id": "base-imagination-31",
     "packId": "imagination",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "내가 만든 이야기의 주인공이 된다면",
@@ -1395,7 +1395,7 @@
     "difficulty": 2
   },
   {
-    "id": "extreme-01",
+    "id": "base-extreme-01",
     "packId": "extreme",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "평생 휴대폰 없이 산다면",
@@ -1404,7 +1404,7 @@
     "difficulty": 3
   },
   {
-    "id": "extreme-02",
+    "id": "base-extreme-02",
     "packId": "extreme",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "1년 동안 말을 못 한다면",
@@ -1413,7 +1413,7 @@
     "difficulty": 3
   },
   {
-    "id": "extreme-03",
+    "id": "base-extreme-03",
     "packId": "extreme",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "모든 사람이 내 생각을 듣는다면",
@@ -1422,7 +1422,7 @@
     "difficulty": 3
   },
   {
-    "id": "extreme-04",
+    "id": "base-extreme-04",
     "packId": "extreme",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "좋아하는 음식을 영원히 못 먹는다면",
@@ -1431,7 +1431,7 @@
     "difficulty": 2
   },
   {
-    "id": "extreme-05",
+    "id": "base-extreme-05",
     "packId": "extreme",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "매일 같은 옷을 입는다면",
@@ -1440,7 +1440,7 @@
     "difficulty": 2
   },
   {
-    "id": "extreme-06",
+    "id": "base-extreme-06",
     "packId": "extreme",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "10억을 받고 1년을 무인도에서 지낸다면",
@@ -1449,7 +1449,7 @@
     "difficulty": 3
   },
   {
-    "id": "extreme-07",
+    "id": "base-extreme-07",
     "packId": "extreme",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "평생 여름 휴가 없이 일한다면",
@@ -1458,7 +1458,7 @@
     "difficulty": 2
   },
   {
-    "id": "extreme-08",
+    "id": "base-extreme-08",
     "packId": "extreme",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "가장 친한 친구와 경쟁 관계가 된다면",
@@ -1467,7 +1467,7 @@
     "difficulty": 3
   },
   {
-    "id": "extreme-09",
+    "id": "base-extreme-09",
     "packId": "extreme",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "모든 약속에 늦는 사람이 된다면",
@@ -1476,7 +1476,7 @@
     "difficulty": 2
   },
   {
-    "id": "extreme-10",
+    "id": "base-extreme-10",
     "packId": "extreme",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "칭찬만 듣고 신뢰를 잃는다면",
@@ -1485,7 +1485,7 @@
     "difficulty": 3
   },
   {
-    "id": "extreme-11",
+    "id": "base-extreme-11",
     "packId": "extreme",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "평생 실내에서만 산다면",
@@ -1494,7 +1494,7 @@
     "difficulty": 2
   },
   {
-    "id": "extreme-12",
+    "id": "base-extreme-12",
     "packId": "extreme",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "좋아하는 일을 아무도 몰라준다면",
@@ -1503,7 +1503,7 @@
     "difficulty": 3
   },
   {
-    "id": "extreme-13",
+    "id": "base-extreme-13",
     "packId": "extreme",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "1년 동안 인터넷이 없다면",
@@ -1512,7 +1512,7 @@
     "difficulty": 2
   },
   {
-    "id": "extreme-14",
+    "id": "base-extreme-14",
     "packId": "extreme",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "매일 같은 하루를 반복한다면",
@@ -1521,7 +1521,7 @@
     "difficulty": 3
   },
   {
-    "id": "extreme-15",
+    "id": "base-extreme-15",
     "packId": "extreme",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "가장 큰 비밀이 가족에게 알려지면",
@@ -1530,7 +1530,7 @@
     "difficulty": 3
   },
   {
-    "id": "extreme-16",
+    "id": "base-extreme-16",
     "packId": "extreme",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "평생 단 음식을 못 먹는다면",
@@ -1539,7 +1539,7 @@
     "difficulty": 2
   },
   {
-    "id": "extreme-17",
+    "id": "base-extreme-17",
     "packId": "extreme",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "모든 사진을 공개해야 한다면",
@@ -1548,7 +1548,7 @@
     "difficulty": 2
   },
   {
-    "id": "extreme-18",
+    "id": "base-extreme-18",
     "packId": "extreme",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "친구의 성공을 계속 가까이서 본다면",
@@ -1557,7 +1557,7 @@
     "difficulty": 3
   },
   {
-    "id": "extreme-19",
+    "id": "base-extreme-19",
     "packId": "extreme",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "평생 한 도시만 여행한다면",
@@ -1566,7 +1566,7 @@
     "difficulty": 3
   },
   {
-    "id": "extreme-20",
+    "id": "base-extreme-20",
     "packId": "extreme",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "매일 한 시간씩 어색한 침묵을 견딘다면",
@@ -1575,7 +1575,7 @@
     "difficulty": 2
   },
   {
-    "id": "extreme-21",
+    "id": "base-extreme-21",
     "packId": "extreme",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "하고 싶은 말을 항상 참는다면",
@@ -1584,7 +1584,7 @@
     "difficulty": 3
   },
   {
-    "id": "extreme-22",
+    "id": "base-extreme-22",
     "packId": "extreme",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "10년 뒤의 나를 지금 만난다면",
@@ -1593,7 +1593,7 @@
     "difficulty": 2
   },
   {
-    "id": "extreme-23",
+    "id": "base-extreme-23",
     "packId": "extreme",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "모든 선택이 동전 던지기로 정해진다면",
@@ -1602,7 +1602,7 @@
     "difficulty": 3
   },
   {
-    "id": "extreme-24",
+    "id": "base-extreme-24",
     "packId": "extreme",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "좋아하는 계절이 사라진다면",
@@ -1611,7 +1611,7 @@
     "difficulty": 2
   },
   {
-    "id": "extreme-25",
+    "id": "base-extreme-25",
     "packId": "extreme",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "평생 칭찬을 기록으로 남긴다면",
@@ -1620,7 +1620,7 @@
     "difficulty": 3
   },
   {
-    "id": "extreme-26",
+    "id": "base-extreme-26",
     "packId": "extreme",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "친구에게 늘 신세 지는 쪽이라면",
@@ -1629,7 +1629,7 @@
     "difficulty": 2
   },
   {
-    "id": "extreme-27",
+    "id": "base-extreme-27",
     "packId": "extreme",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "꿈을 이루지만 인정받지 못한다면",
@@ -1638,7 +1638,7 @@
     "difficulty": 3
   },
   {
-    "id": "extreme-28",
+    "id": "base-extreme-28",
     "packId": "extreme",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "매일 아침 어제의 실수가 떠오른다면",
@@ -1647,7 +1647,7 @@
     "difficulty": 2
   },
   {
-    "id": "extreme-29",
+    "id": "base-extreme-29",
     "packId": "extreme",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "모든 사람이 나를 어려워한다면",
@@ -1656,7 +1656,7 @@
     "difficulty": 3
   },
   {
-    "id": "extreme-30",
+    "id": "base-extreme-30",
     "packId": "extreme",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "1년 동안 웃지 못한다면",
@@ -1665,7 +1665,7 @@
     "difficulty": 3
   },
   {
-    "id": "extreme-31",
+    "id": "base-extreme-31",
     "packId": "extreme",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "가장 소중한 물건을 잃는다면",
@@ -1674,7 +1674,7 @@
     "difficulty": 3
   },
   {
-    "id": "moral-01",
+    "id": "base-moral-01",
     "packId": "moral",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "규칙을 지켜 손해를 본다면",
@@ -1683,7 +1683,7 @@
     "difficulty": 3
   },
   {
-    "id": "moral-02",
+    "id": "base-moral-02",
     "packId": "moral",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "친구의 잘못을 덮어 준다면",
@@ -1692,7 +1692,7 @@
     "difficulty": 3
   },
   {
-    "id": "moral-03",
+    "id": "base-moral-03",
     "packId": "moral",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "약속을 지켜 기회를 놓친다면",
@@ -1701,7 +1701,7 @@
     "difficulty": 2
   },
   {
-    "id": "moral-04",
+    "id": "base-moral-04",
     "packId": "moral",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "약한 편을 들어 관계가 깨진다면",
@@ -1710,7 +1710,7 @@
     "difficulty": 3
   },
   {
-    "id": "moral-05",
+    "id": "base-moral-05",
     "packId": "moral",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "기부를 적게 하고 가족을 먼저 챙긴다면",
@@ -1719,7 +1719,7 @@
     "difficulty": 2
   },
   {
-    "id": "moral-06",
+    "id": "base-moral-06",
     "packId": "moral",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "정직한 말로 상대가 상처받는다면",
@@ -1728,7 +1728,7 @@
     "difficulty": 2
   },
   {
-    "id": "moral-07",
+    "id": "base-moral-07",
     "packId": "moral",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "부당한 이익을 거절한다면",
@@ -1737,7 +1737,7 @@
     "difficulty": 3
   },
   {
-    "id": "moral-08",
+    "id": "base-moral-08",
     "packId": "moral",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "동료의 실수를 대신 책임진다면",
@@ -1746,7 +1746,7 @@
     "difficulty": 2
   },
   {
-    "id": "moral-09",
+    "id": "base-moral-09",
     "packId": "moral",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "길에서 곤란한 사람을 돕는다면",
@@ -1755,7 +1755,7 @@
     "difficulty": 2
   },
   {
-    "id": "moral-10",
+    "id": "base-moral-10",
     "packId": "moral",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "다수결을 따르고 소수를 아쉽게 한다면",
@@ -1764,7 +1764,7 @@
     "difficulty": 2
   },
   {
-    "id": "moral-11",
+    "id": "base-moral-11",
     "packId": "moral",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "비밀을 지켜 오해가 커진다면",
@@ -1773,7 +1773,7 @@
     "difficulty": 3
   },
   {
-    "id": "moral-12",
+    "id": "base-moral-12",
     "packId": "moral",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "공정한 기회를 위해 내 특혜를 내려놓는다면",
@@ -1782,7 +1782,7 @@
     "difficulty": 2
   },
   {
-    "id": "moral-13",
+    "id": "base-moral-13",
     "packId": "moral",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "잘못을 먼저 인정하고 신뢰를 회복한다면",
@@ -1791,7 +1791,7 @@
     "difficulty": 2
   },
   {
-    "id": "moral-14",
+    "id": "base-moral-14",
     "packId": "moral",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "동물의 권리를 위해 편의를 줄인다면",
@@ -1800,7 +1800,7 @@
     "difficulty": 2
   },
   {
-    "id": "moral-15",
+    "id": "base-moral-15",
     "packId": "moral",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "친구가 부정행위를 하면 말린다면",
@@ -1809,7 +1809,7 @@
     "difficulty": 3
   },
   {
-    "id": "moral-16",
+    "id": "base-moral-16",
     "packId": "moral",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "환경을 위해 소비를 줄인다면",
@@ -1818,7 +1818,7 @@
     "difficulty": 2
   },
   {
-    "id": "moral-17",
+    "id": "base-moral-17",
     "packId": "moral",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "약한 농담이라도 상처가 되면 멈춘다면",
@@ -1827,7 +1827,7 @@
     "difficulty": 2
   },
   {
-    "id": "moral-18",
+    "id": "base-moral-18",
     "packId": "moral",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "내부 고발을 해서 조직을 바로잡는다면",
@@ -1836,7 +1836,7 @@
     "difficulty": 3
   },
   {
-    "id": "moral-19",
+    "id": "base-moral-19",
     "packId": "moral",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "타인의 성공을 위해 내 공을 숨긴다면",
@@ -1845,7 +1845,7 @@
     "difficulty": 2
   },
   {
-    "id": "moral-20",
+    "id": "base-moral-20",
     "packId": "moral",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "약속을 어긴 사람을 한 번 더 믿는다면",
@@ -1854,7 +1854,7 @@
     "difficulty": 2
   },
   {
-    "id": "moral-21",
+    "id": "base-moral-21",
     "packId": "moral",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "규칙을 모르는 사람을 먼저 알려 준다면",
@@ -1863,7 +1863,7 @@
     "difficulty": 2
   },
   {
-    "id": "moral-22",
+    "id": "base-moral-22",
     "packId": "moral",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "가족이 부탁한 거짓말을 해 준다면",
@@ -1872,7 +1872,7 @@
     "difficulty": 3
   },
   {
-    "id": "moral-23",
+    "id": "base-moral-23",
     "packId": "moral",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "손해를 보더라도 새치기를 지적한다면",
@@ -1881,7 +1881,7 @@
     "difficulty": 1
   },
   {
-    "id": "moral-24",
+    "id": "base-moral-24",
     "packId": "moral",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "도움이 필요한 낯선 이에게 시간을 쓴다면",
@@ -1890,7 +1890,7 @@
     "difficulty": 2
   },
   {
-    "id": "moral-25",
+    "id": "base-moral-25",
     "packId": "moral",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "결과가 좋아도 과정이 불공정하면 문제 삼는다면",
@@ -1899,7 +1899,7 @@
     "difficulty": 3
   },
   {
-    "id": "moral-26",
+    "id": "base-moral-26",
     "packId": "moral",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "내 실수로 생긴 손해를 바로 보상한다면",
@@ -1908,7 +1908,7 @@
     "difficulty": 2
   },
   {
-    "id": "moral-27",
+    "id": "base-moral-27",
     "packId": "moral",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "다수에게 이로운 결정을 따른다면",
@@ -1917,7 +1917,7 @@
     "difficulty": 3
   },
   {
-    "id": "moral-28",
+    "id": "base-moral-28",
     "packId": "moral",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "친구의 험담 자리에 남아서 말린다면",
@@ -1926,7 +1926,7 @@
     "difficulty": 2
   },
   {
-    "id": "moral-29",
+    "id": "base-moral-29",
     "packId": "moral",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "규칙을 만든 사람도 똑같이 지킨다면",
@@ -1935,7 +1935,7 @@
     "difficulty": 2
   },
   {
-    "id": "moral-30",
+    "id": "base-moral-30",
     "packId": "moral",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "실수를 공개해 같은 일을 막는다면",
@@ -1944,7 +1944,7 @@
     "difficulty": 3
   },
   {
-    "id": "moral-31",
+    "id": "base-moral-31",
     "packId": "moral",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "공정한 경쟁에서 지더라도 받아들이는다면",
@@ -1953,7 +1953,7 @@
     "difficulty": 3
   },
   {
-    "id": "adult-01",
+    "id": "base-adult-01",
     "packId": "adult",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "연인과 생활 습관 차이를 초반에 맞춘다면",
@@ -1962,7 +1962,7 @@
     "difficulty": 2
   },
   {
-    "id": "adult-02",
+    "id": "base-adult-02",
     "packId": "adult",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "전 연인과의 우정을 유지한다면",
@@ -1971,7 +1971,7 @@
     "difficulty": 3
   },
   {
-    "id": "adult-03",
+    "id": "base-adult-03",
     "packId": "adult",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "경제적 독립을 지킨 채 함께 산다면",
@@ -1980,7 +1980,7 @@
     "difficulty": 2
   },
   {
-    "id": "adult-04",
+    "id": "base-adult-04",
     "packId": "adult",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "서로의 혼자 시간을 법처럼 지킨다면",
@@ -1989,7 +1989,7 @@
     "difficulty": 2
   },
   {
-    "id": "adult-05",
+    "id": "base-adult-05",
     "packId": "adult",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "결혼 전에 가치관 차이를 모두 확인한다면",
@@ -1998,7 +1998,7 @@
     "difficulty": 3
   },
   {
-    "id": "adult-06",
+    "id": "base-adult-06",
     "packId": "adult",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "질투가 나면 바로 대화한다면",
@@ -2007,7 +2007,7 @@
     "difficulty": 2
   },
   {
-    "id": "adult-07",
+    "id": "base-adult-07",
     "packId": "adult",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "상대의 친구 관계를 존중하며 선을 둔다면",
@@ -2016,7 +2016,7 @@
     "difficulty": 2
   },
   {
-    "id": "adult-08",
+    "id": "base-adult-08",
     "packId": "adult",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "권태가 오면 새로운 경험을 같이 만든다면",
@@ -2025,7 +2025,7 @@
     "difficulty": 2
   },
   {
-    "id": "adult-09",
+    "id": "base-adult-09",
     "packId": "adult",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "갈등 후 스킨십으로 먼저 화해한다면",
@@ -2034,7 +2034,7 @@
     "difficulty": 2
   },
   {
-    "id": "adult-10",
+    "id": "base-adult-10",
     "packId": "adult",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "서로의 과거 연애를 자세히 안다면",
@@ -2043,7 +2043,7 @@
     "difficulty": 2
   },
   {
-    "id": "adult-11",
+    "id": "base-adult-11",
     "packId": "adult",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "장거리에서도 매일 안부를 지킨다면",
@@ -2052,7 +2052,7 @@
     "difficulty": 2
   },
   {
-    "id": "adult-12",
+    "id": "base-adult-12",
     "packId": "adult",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "결혼보다 동반자 관계를 먼저 탄탄히 한다면",
@@ -2061,7 +2061,7 @@
     "difficulty": 2
   },
   {
-    "id": "adult-13",
+    "id": "base-adult-13",
     "packId": "adult",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "상대의 커리어를 위해 내가 이동한다면",
@@ -2070,7 +2070,7 @@
     "difficulty": 3
   },
   {
-    "id": "adult-14",
+    "id": "base-adult-14",
     "packId": "adult",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "가족 행사에 연인을 빨리 소개한다면",
@@ -2079,7 +2079,7 @@
     "difficulty": 2
   },
   {
-    "id": "adult-15",
+    "id": "base-adult-15",
     "packId": "adult",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "서로의 소비 기준을 문서로 맞춘다면",
@@ -2088,7 +2088,7 @@
     "difficulty": 2
   },
   {
-    "id": "adult-16",
+    "id": "base-adult-16",
     "packId": "adult",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "싸운 날에도 같은 공간에서 잔다면",
@@ -2097,7 +2097,7 @@
     "difficulty": 2
   },
   {
-    "id": "adult-17",
+    "id": "base-adult-17",
     "packId": "adult",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "연애 중 개인 일기를 서로 존중한다면",
@@ -2106,7 +2106,7 @@
     "difficulty": 2
   },
   {
-    "id": "adult-18",
+    "id": "base-adult-18",
     "packId": "adult",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "상대가 원할 때 혼자 여행을 보내 준다면",
@@ -2115,7 +2115,7 @@
     "difficulty": 2
   },
   {
-    "id": "adult-19",
+    "id": "base-adult-19",
     "packId": "adult",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "공개적인 애정 표현을 상대 기준에 맞춘다면",
@@ -2124,16 +2124,16 @@
     "difficulty": 1
   },
   {
-    "id": "adult-20",
+    "id": "base-adult-20",
     "packId": "adult",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "미래 계획을 숫자와 일정으로 세운다면",
-    "optionB": "큰 방향만 맞추고 세부는 열어 둔다면",
+    "optionB": "큰 방향만 맞추고 세부은 열어 둔다면",
     "extra": "둘 다 앞을 본다",
     "difficulty": 2
   },
   {
-    "id": "adult-21",
+    "id": "base-adult-21",
     "packId": "adult",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "상대의 단점을 유머로 넘긴다면",
@@ -2142,7 +2142,7 @@
     "difficulty": 2
   },
   {
-    "id": "adult-22",
+    "id": "base-adult-22",
     "packId": "adult",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "헤어진 뒤에도 공동 친구 관계를 지킨다면",
@@ -2151,7 +2151,7 @@
     "difficulty": 2
   },
   {
-    "id": "adult-23",
+    "id": "base-adult-23",
     "packId": "adult",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "서로의 친구에게 고민을 털어놓는다면",
@@ -2160,7 +2160,7 @@
     "difficulty": 2
   },
   {
-    "id": "adult-24",
+    "id": "base-adult-24",
     "packId": "adult",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "기념일보다 힘든 시기의 돌봄을 더 중시한다면",
@@ -2169,7 +2169,7 @@
     "difficulty": 1
   },
   {
-    "id": "adult-25",
+    "id": "base-adult-25",
     "packId": "adult",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "상대의 가족 문제에도 함께 나선다면",
@@ -2178,7 +2178,7 @@
     "difficulty": 2
   },
   {
-    "id": "adult-26",
+    "id": "base-adult-26",
     "packId": "adult",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "동거 전에 역할을 분명히 나눈다면",
@@ -2187,7 +2187,7 @@
     "difficulty": 2
   },
   {
-    "id": "adult-27",
+    "id": "base-adult-27",
     "packId": "adult",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "연인이 이성 친구와 단둘이 만나는 것을 허용한다면",
@@ -2196,7 +2196,7 @@
     "difficulty": 3
   },
   {
-    "id": "adult-28",
+    "id": "base-adult-28",
     "packId": "adult",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "관계의 속도를 상대에게 맞춘다면",
@@ -2205,7 +2205,7 @@
     "difficulty": 2
   },
   {
-    "id": "adult-29",
+    "id": "base-adult-29",
     "packId": "adult",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "서로의 꿈이 충돌하면 한 명이 양보한다면",
@@ -2214,7 +2214,7 @@
     "difficulty": 3
   },
   {
-    "id": "adult-30",
+    "id": "base-adult-30",
     "packId": "adult",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "화해의 방식을 미리 정해 둔다면",
@@ -2223,7 +2223,7 @@
     "difficulty": 2
   },
   {
-    "id": "adult-31",
+    "id": "base-adult-31",
     "packId": "adult",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "상대가 변하기를 기다리며 곁에 남는다면",
@@ -2232,7 +2232,7 @@
     "difficulty": 3
   },
   {
-    "id": "absurd-01",
+    "id": "base-absurd-01",
     "packId": "absurd",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "양말이 매일 한 짝씩 사라진다면",
@@ -2241,7 +2241,7 @@
     "difficulty": 1
   },
   {
-    "id": "absurd-02",
+    "id": "base-absurd-02",
     "packId": "absurd",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "말할 때마다 운율이 맞는다면",
@@ -2250,7 +2250,7 @@
     "difficulty": 1
   },
   {
-    "id": "absurd-03",
+    "id": "base-absurd-03",
     "packId": "absurd",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "평생 비둘기와 협상해야 한다면",
@@ -2259,7 +2259,7 @@
     "difficulty": 1
   },
   {
-    "id": "absurd-04",
+    "id": "base-absurd-04",
     "packId": "absurd",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "김치찌개가 항상 미지근하다면",
@@ -2268,7 +2268,7 @@
     "difficulty": 1
   },
   {
-    "id": "absurd-05",
+    "id": "base-absurd-05",
     "packId": "absurd",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "내 그림자가 딴짓을 한다면",
@@ -2277,7 +2277,7 @@
     "difficulty": 1
   },
   {
-    "id": "absurd-06",
+    "id": "base-absurd-06",
     "packId": "absurd",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "모든 문이 박수로만 열린다면",
@@ -2286,7 +2286,7 @@
     "difficulty": 1
   },
   {
-    "id": "absurd-07",
+    "id": "base-absurd-07",
     "packId": "absurd",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "비가 오면 머리카락이 파래진다면",
@@ -2295,7 +2295,7 @@
     "difficulty": 1
   },
   {
-    "id": "absurd-08",
+    "id": "base-absurd-08",
     "packId": "absurd",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "휴대폰 배터리가 칭찬을 들어야 찬다면",
@@ -2304,7 +2304,7 @@
     "difficulty": 1
   },
   {
-    "id": "absurd-09",
+    "id": "base-absurd-09",
     "packId": "absurd",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "엘리베이터에서만 진실만 말하게 된다면",
@@ -2313,7 +2313,7 @@
     "difficulty": 1
   },
   {
-    "id": "absurd-10",
+    "id": "base-absurd-10",
     "packId": "absurd",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "바나나가 매일 아침 안부를 묻는다면",
@@ -2322,7 +2322,7 @@
     "difficulty": 1
   },
   {
-    "id": "absurd-11",
+    "id": "base-absurd-11",
     "packId": "absurd",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "내 이름이 매일 한 글자씩 바뀐다면",
@@ -2331,7 +2331,7 @@
     "difficulty": 1
   },
   {
-    "id": "absurd-12",
+    "id": "base-absurd-12",
     "packId": "absurd",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "고양이가 회의를 주재한다면",
@@ -2340,7 +2340,7 @@
     "difficulty": 1
   },
   {
-    "id": "absurd-13",
+    "id": "base-absurd-13",
     "packId": "absurd",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "웃음이 터질 때마다 풍선이 생긴다면",
@@ -2349,7 +2349,7 @@
     "difficulty": 1
   },
   {
-    "id": "absurd-14",
+    "id": "base-absurd-14",
     "packId": "absurd",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "모든 계단이 미끄럼틀이 된다면",
@@ -2358,7 +2358,7 @@
     "difficulty": 1
   },
   {
-    "id": "absurd-15",
+    "id": "base-absurd-15",
     "packId": "absurd",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "거울 속 내가 3초 늦게 움직인다면",
@@ -2367,7 +2367,7 @@
     "difficulty": 1
   },
   {
-    "id": "absurd-16",
+    "id": "base-absurd-16",
     "packId": "absurd",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "커피가 식으면 인생 조언을 한다면",
@@ -2376,7 +2376,7 @@
     "difficulty": 1
   },
   {
-    "id": "absurd-17",
+    "id": "base-absurd-17",
     "packId": "absurd",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "내가 앉으면 의자가 박수를 친다면",
@@ -2385,7 +2385,7 @@
     "difficulty": 1
   },
   {
-    "id": "absurd-18",
+    "id": "base-absurd-18",
     "packId": "absurd",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "모든 신호가 가위바위보로 바뀐다면",
@@ -2394,7 +2394,7 @@
     "difficulty": 1
   },
   {
-    "id": "absurd-19",
+    "id": "base-absurd-19",
     "packId": "absurd",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "내 양심이 작은 오리로 보인다면",
@@ -2403,7 +2403,7 @@
     "difficulty": 1
   },
   {
-    "id": "absurd-20",
+    "id": "base-absurd-20",
     "packId": "absurd",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "라면 물이 항상 넘친다면",
@@ -2412,7 +2412,7 @@
     "difficulty": 1
   },
   {
-    "id": "absurd-21",
+    "id": "base-absurd-21",
     "packId": "absurd",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "길을 물을 때마다 시로 대답해야 한다면",
@@ -2421,7 +2421,7 @@
     "difficulty": 1
   },
   {
-    "id": "absurd-22",
+    "id": "base-absurd-22",
     "packId": "absurd",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "내 책가방이 가끔 도망간다면",
@@ -2430,7 +2430,7 @@
     "difficulty": 1
   },
   {
-    "id": "absurd-23",
+    "id": "base-absurd-23",
     "packId": "absurd",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "모든 과자가 나를 응원한다면",
@@ -2439,7 +2439,7 @@
     "difficulty": 1
   },
   {
-    "id": "absurd-24",
+    "id": "base-absurd-24",
     "packId": "absurd",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "비가 그치면 신발이 박수를 친다면",
@@ -2448,7 +2448,7 @@
     "difficulty": 1
   },
   {
-    "id": "absurd-25",
+    "id": "base-absurd-25",
     "packId": "absurd",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "내 별명이 공식 이름이 된다면",
@@ -2457,7 +2457,7 @@
     "difficulty": 1
   },
   {
-    "id": "absurd-26",
+    "id": "base-absurd-26",
     "packId": "absurd",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "문이 닫힐 때마다 효과음이 과장된다면",
@@ -2466,7 +2466,7 @@
     "difficulty": 1
   },
   {
-    "id": "absurd-27",
+    "id": "base-absurd-27",
     "packId": "absurd",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "모든 시계가 5분씩 다르게 간다면",
@@ -2475,7 +2475,7 @@
     "difficulty": 1
   },
   {
-    "id": "absurd-28",
+    "id": "base-absurd-28",
     "packId": "absurd",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "내가 한숨 쉴 때마다 낙엽이 생긴다면",
@@ -2484,7 +2484,7 @@
     "difficulty": 1
   },
   {
-    "id": "absurd-29",
+    "id": "base-absurd-29",
     "packId": "absurd",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "피자가 항상 한 조각 모자라다면",
@@ -2493,7 +2493,7 @@
     "difficulty": 1
   },
   {
-    "id": "absurd-30",
+    "id": "base-absurd-30",
     "packId": "absurd",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "내 그림이 가끔 말을 건다면",
@@ -2502,7 +2502,7 @@
     "difficulty": 1
   },
   {
-    "id": "absurd-31",
+    "id": "base-absurd-31",
     "packId": "absurd",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "모든 자판기가 수수께끼를 낸다면",
@@ -2511,7 +2511,7 @@
     "difficulty": 1
   },
   {
-    "id": "philosophy-01",
+    "id": "base-philosophy-01",
     "packId": "philosophy",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "행복한 평범한 삶이라면",
@@ -2520,7 +2520,7 @@
     "difficulty": 2
   },
   {
-    "id": "philosophy-02",
+    "id": "base-philosophy-02",
     "packId": "philosophy",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "자유를 위해 안정을 포기한다면",
@@ -2529,7 +2529,7 @@
     "difficulty": 2
   },
   {
-    "id": "philosophy-03",
+    "id": "base-philosophy-03",
     "packId": "philosophy",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "진실을 알고 흔들린다면",
@@ -2538,7 +2538,7 @@
     "difficulty": 3
   },
   {
-    "id": "philosophy-04",
+    "id": "base-philosophy-04",
     "packId": "philosophy",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "많은 사람에게 얕게 사랑받는다면",
@@ -2547,7 +2547,7 @@
     "difficulty": 2
   },
   {
-    "id": "philosophy-05",
+    "id": "base-philosophy-05",
     "packId": "philosophy",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "지금 이 순간을 오래 누린다면",
@@ -2556,7 +2556,7 @@
     "difficulty": 2
   },
   {
-    "id": "philosophy-06",
+    "id": "base-philosophy-06",
     "packId": "philosophy",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "실패해도 시도한 삶을 고른다면",
@@ -2565,7 +2565,7 @@
     "difficulty": 2
   },
   {
-    "id": "philosophy-07",
+    "id": "base-philosophy-07",
     "packId": "philosophy",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "변화를 두려워하지 않는 사람이 된다면",
@@ -2574,7 +2574,7 @@
     "difficulty": 2
   },
   {
-    "id": "philosophy-08",
+    "id": "base-philosophy-08",
     "packId": "philosophy",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "혼자만의 시간을 삶의 중심으로 둔다면",
@@ -2583,7 +2583,7 @@
     "difficulty": 2
   },
   {
-    "id": "philosophy-09",
+    "id": "base-philosophy-09",
     "packId": "philosophy",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "옳다고 믿는 길을 외롭게 간다면",
@@ -2592,7 +2592,7 @@
     "difficulty": 3
   },
   {
-    "id": "philosophy-10",
+    "id": "base-philosophy-10",
     "packId": "philosophy",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "기억이 많아 풍요롭다면",
@@ -2601,7 +2601,7 @@
     "difficulty": 2
   },
   {
-    "id": "philosophy-11",
+    "id": "base-philosophy-11",
     "packId": "philosophy",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "완벽을 추구해 늦게 도착한다면",
@@ -2610,7 +2610,7 @@
     "difficulty": 2
   },
   {
-    "id": "philosophy-12",
+    "id": "base-philosophy-12",
     "packId": "philosophy",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "운명을 믿는 편이 마음이 편하다면",
@@ -2619,7 +2619,7 @@
     "difficulty": 2
   },
   {
-    "id": "philosophy-13",
+    "id": "base-philosophy-13",
     "packId": "philosophy",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "아름다운 것에 시간을 쓴다면",
@@ -2628,7 +2628,7 @@
     "difficulty": 2
   },
   {
-    "id": "philosophy-14",
+    "id": "base-philosophy-14",
     "packId": "philosophy",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "낯선 곳에서 새로 시작한다면",
@@ -2637,7 +2637,7 @@
     "difficulty": 2
   },
   {
-    "id": "philosophy-15",
+    "id": "base-philosophy-15",
     "packId": "philosophy",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "많은 것을 알고 겸손해진다면",
@@ -2646,7 +2646,7 @@
     "difficulty": 2
   },
   {
-    "id": "philosophy-16",
+    "id": "base-philosophy-16",
     "packId": "philosophy",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "고통이 적어도 성장도 적은 삶이라면",
@@ -2655,7 +2655,7 @@
     "difficulty": 3
   },
   {
-    "id": "philosophy-17",
+    "id": "base-philosophy-17",
     "packId": "philosophy",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "나의 기준을 지키는 삶이라면",
@@ -2664,7 +2664,7 @@
     "difficulty": 2
   },
   {
-    "id": "philosophy-18",
+    "id": "base-philosophy-18",
     "packId": "philosophy",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "죽음이 가깝다고 느끼며 치열하게 산다면",
@@ -2673,7 +2673,7 @@
     "difficulty": 3
   },
   {
-    "id": "philosophy-19",
+    "id": "base-philosophy-19",
     "packId": "philosophy",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "작은 친절이 많은 세상이 좋다면",
@@ -2682,7 +2682,7 @@
     "difficulty": 2
   },
   {
-    "id": "philosophy-20",
+    "id": "base-philosophy-20",
     "packId": "philosophy",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "성공을 늦게 알아주는 삶이라면",
@@ -2691,7 +2691,7 @@
     "difficulty": 2
   },
   {
-    "id": "philosophy-21",
+    "id": "base-philosophy-21",
     "packId": "philosophy",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "고요한 만족을 고른다면",
@@ -2700,7 +2700,7 @@
     "difficulty": 2
   },
   {
-    "id": "philosophy-22",
+    "id": "base-philosophy-22",
     "packId": "philosophy",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "과거를 끌어안고 산다면",
@@ -2709,7 +2709,7 @@
     "difficulty": 2
   },
   {
-    "id": "philosophy-23",
+    "id": "base-philosophy-23",
     "packId": "philosophy",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "질문이 많은 사람이 된다면",
@@ -2718,7 +2718,7 @@
     "difficulty": 1
   },
   {
-    "id": "philosophy-24",
+    "id": "base-philosophy-24",
     "packId": "philosophy",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "자연 속에서 작아지는 경험이 필요하다면",
@@ -2727,7 +2727,7 @@
     "difficulty": 2
   },
   {
-    "id": "philosophy-25",
+    "id": "base-philosophy-25",
     "packId": "philosophy",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "나의 한계를 인정하고 평화를 얻는다면",
@@ -2736,7 +2736,7 @@
     "difficulty": 2
   },
   {
-    "id": "philosophy-26",
+    "id": "base-philosophy-26",
     "packId": "philosophy",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "우연을 삶의 일부로 받아들인다면",
@@ -2745,7 +2745,7 @@
     "difficulty": 2
   },
   {
-    "id": "philosophy-27",
+    "id": "base-philosophy-27",
     "packId": "philosophy",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "사랑받기보다 이해받기를 고른다면",
@@ -2754,7 +2754,7 @@
     "difficulty": 2
   },
   {
-    "id": "philosophy-28",
+    "id": "base-philosophy-28",
     "packId": "philosophy",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "평범한 하루를 감사히 산다면",
@@ -2763,7 +2763,7 @@
     "difficulty": 1
   },
   {
-    "id": "philosophy-29",
+    "id": "base-philosophy-29",
     "packId": "philosophy",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "혼자 옳은 것보다 함께 나아지기를 고른다면",
@@ -2772,7 +2772,7 @@
     "difficulty": 2
   },
   {
-    "id": "philosophy-30",
+    "id": "base-philosophy-30",
     "packId": "philosophy",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "삶의 의미를 스스로 만든다면",
@@ -2781,7 +2781,7 @@
     "difficulty": 2
   },
   {
-    "id": "philosophy-31",
+    "id": "base-philosophy-31",
     "packId": "philosophy",
     "title": "둘 중 하나만 고른다면?",
     "optionA": "마지막에 후회가 적은 선택을 한다면",

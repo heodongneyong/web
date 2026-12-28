@@ -26,6 +26,7 @@ import {
   moveObject,
   nextRound,
   noteReaction,
+  packInfo,
   poseObject,
   publicRoom,
   releaseObject,
@@ -45,8 +46,8 @@ import {
   tickRoom,
   uid,
   type InternalRoom,
-} from '../../shared/index.ts';
-import type { AvatarLook, CreateRoomPayload, GameMode, JoinRoomPayload, PackId, VoteChoice } from '../../shared/types.ts';
+} from '../../shared/server.ts';
+import type { AvatarLook, CreateRoomPayload, GameMode, JoinRoomPayload, PackId, VoteChoice, VotePick } from '../../shared/types.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 3001);
@@ -374,6 +375,10 @@ io.on('connection', (socket) => {
     emitRoom(room);
   }));
 
+  socket.on('pack_info', (packId: PackId, ack?: (v: unknown) => void) => withRoom((room) => {
+    ack?.(packInfo(room, packId));
+  }));
+
   socket.on('adult_confirm', (confirmed: boolean) => withRoom((room, playerId) => {
     confirmAdult(room, playerId, Boolean(confirmed));
     emitRoom(room);
@@ -402,7 +407,7 @@ io.on('connection', (socket) => {
     emitRoom(room);
   }));
 
-  socket.on('vote', (payload: { choice: VoteChoice; final?: boolean }) => withRoom((room, playerId) => {
+  socket.on('vote', (payload: { choice: VotePick; final?: boolean }) => withRoom((room, playerId) => {
     const err = castVote(room, playerId, payload.choice, Boolean(payload.final));
     if (err) error(socket, err);
     emitRoom(room);

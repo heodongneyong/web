@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { MODE_LABEL, PACKS, PACK_BY_ID, PHASE_LABEL, REACTIONS, sampleQuestions } from '@pickside/shared';
+import { MODE_LABEL, PACKS, PACK_BY_ID, PHASE_LABEL, REACTIONS, neighborsOf, type PackInfo, type RoomPublic, type VotePick } from '@pickside/shared';
 import { socket } from '../net/socket';
 import { applyLocalThrow } from '../scene/bodies';
 import { useLocal } from '../store/local';
@@ -21,17 +21,80 @@ import {
   voiceFailed,
 } from '../voice/rtc';
 
+const pickLabel = (pick: VotePick) => (pick === 'pass' ? '패스' : pick);
+
+function usePackInfo(packId: string | undefined, room: RoomPublic | null) {
+  const [info, setInfo] = useState<PackInfo | null>(null);
+  const consentKey = room ? JSON.stringify([room.players.map((p) => p.id), room.adultConfirmed, room.adultConsent]) : '';
+  useEffect(() => {
+    if (!packId) return;
+    let alive = true;
+    socket.emit('pack_info', packId, (next: PackInfo | null) => {
+      if (alive) setInfo(next);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [packId, consentKey]);
+  return info && info.packId === packId ? info : null;
+}
+
+function SeatHint({ room, playerId }: { room: RoomPublic; playerId: string }) {
+  const card = room.currentCard;
+  const text = card?.revealed ? [card.title, card.optionA, card.optionB, card.twist].join(' ') : '';
+  if (!/(왼쪽|오른쪽) 사람/.test(text)) return null;
+  const sides = neighborsOf(room.players, playerId);
+  if (!sides) return null;
+  return (
+    <div className="mt-2 max-w-[220px] border-t border-white/15 pt-2 text-xs font-bold text-[#d4b15a]" data-testid="seat-hint">
+      {sides.left.id === sides.right.id
+        ? `왼쪽·오른쪽 사람은 모두 ${sides.left.nickname}`
+        : `내 왼쪽 ${sides.left.nickname} · 내 오른쪽 ${sides.right.nickname}`}
+    </div>
+  );
+}
+
+function TwistNote({ text }: { text?: string }) {
+  if (!text) return null;
+  return (
+    <motion.div
+      initial={{ opacity: 0, scale: 0.92 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ delay: 0.5 }}
+      className="mt-3 rounded-xl border border-[#d4b15a] bg-[#d4b15a]/20 p-3 text-center"
+      data-testid="twist-panel"
+    >
+      <div className="text-xs font-bold text-[#d4b15a]">반전</div>
+      <div className="mt-1 text-base font-bold leading-snug [overflow-wrap:anywhere] [word-break:keep-all]" data-testid="twist-text">{text}</div>
+    </motion.div>
+  );
+}
+
+const luminance = (hex: string) =>
+  [0.2126, 0.7152, 0.0722].reduce((sum, weight, i) => {
+    const c = parseInt(hex.slice(1 + i * 2, 3 + i * 2), 16) / 255;
+    return sum + weight * (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+  }, 0);
+
+/** 팩 색 위에서 어두운 글자와 밝은 글자 중 대비가 큰 쪽을 고른다. */
+function usesDarkInk(background: string) {
+  const bg = luminance(background) + 0.05;
+  return bg / (luminance('#1b1d27') + 0.05) > (luminance('#f6efe2') + 0.05) / bg;
+}
+
 export function PackDetail() {
   const detail = useLocal((s) => s.detail);
   const close = useLocal((s) => s.closeDetail);
   const room = useRoom((s) => s.room);
   const setAdultAsk = useLocal((s) => s.setAdultAsk);
-  if (!detail || detail.kind !== 'pack' || !room) return null;
-  const obj = room.objects.find((o) => o.id === detail.objectId);
+  const obj = detail?.kind === 'pack' ? room?.objects.find((o) => o.id === detail.objectId) : undefined;
   const pack = obj?.packId ? PACK_BY_ID[obj.packId] : undefined;
-  if (!pack) return null;
+  const info = usePackInfo(pack?.id, room);
+  if (!detail || !room || !pack) return null;
   const selected = room.selectedPacks.includes(pack.id);
-  const samples = sampleQuestions(pack.id, 3);
+  const dark = usesDarkInk(pack.color);
+  const panel = dark ? 'bg-white/45' : 'bg-black/20';
+  const side = dark ? 'bg-white/30' : 'bg-black/25';
   const idx = PACKS.findIndex((p) => p.id === pack.id);
 
   const toggle = () => {
@@ -52,30 +115,34 @@ export function PackDetail() {
       <motion.div
         initial={{ opacity: 0, y: 24, scale: 0.92 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
-        className="w-[min(560px,90vw)] rounded-[28px] p-6 text-[#f6efe2]"
+        className={`max-h-[92vh] w-[min(560px,90vw)] overflow-y-auto rounded-[28px] p-6 ${dark ? 'text-[#1b1d27]' : 'text-[#f6efe2]'}`}
+        data-pack={pack.id}
         style={{ background: pack.color }}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="text-4xl">{pack.icon}</div>
         <h2 className="mt-2 text-2xl font-bold">{pack.name}</h2>
-        <p className="mt-2 text-sm leading-relaxed opacity-90">{pack.description}</p>
-        <p className="mt-3 text-sm">카드 수 {pack.id === 'random' ? '혼합' : sampleQuestions(pack.id, 99).length} · 수위 {pack.heat}</p>
+        <p className="mt-2 text-sm leading-relaxed">{pack.description}</p>
+        <p className="mt-3 text-sm">카드 수 <span data-testid="pack-count">{info ? info.count : '…'}</span> · 수위 {pack.heat}</p>
         <div className="mt-4 space-y-2 text-sm">
-          {samples.map((q) => (
-            <div key={q.id} className="rounded-xl bg-black/20 p-3">
+          {info?.samples.map((q) => (
+            <div key={q.id} className={`rounded-xl p-3 [word-break:keep-all] ${panel}`} data-testid="pack-sample">
+              <div className="font-bold">{q.title}</div>
               {q.optionA} vs {q.optionB}
             </div>
           ))}
+          {info?.locked ? (
+            <div className={`rounded-xl p-3 ${panel}`} data-testid="pack-locked">예시 질문은 전원이 성인 확인과 동의를 마친 뒤에 볼 수 있습니다.</div>
+          ) : null}
         </div>
         <div className="mt-5 flex flex-wrap gap-2">
           <button className="pick-btn bg-[#f6efe2] text-[#1b1d27]" onClick={toggle} data-testid="pack-toggle">
             {selected ? '선택 해제' : '선택'}
           </button>
-          <button className="pick-btn bg-black/25" onClick={() => move(-1)}>이전 팩</button>
-          <button className="pick-btn bg-black/25" onClick={() => move(1)}>다음 팩</button>
-          <button className="pick-btn bg-black/40" onClick={close}>닫기</button>
+          <button className={`pick-btn ${side}`} onClick={() => move(-1)}>이전 팩</button>
+          <button className={`pick-btn ${side}`} onClick={() => move(1)}>다음 팩</button>
+          <button className={`pick-btn ${dark ? 'bg-white/50' : 'bg-black/40'}`} onClick={close}>닫기</button>
         </div>
-        {pack.id === 'random' ? <p className="mt-3 text-xs">랜덤은 다른 팩과 함께 골라야 합니다.</p> : null}
       </motion.div>
     </div>
   );
@@ -236,7 +303,8 @@ export function Hud() {
     await navigator.clipboard.writeText(`${room.code} ${link}`);
   };
 
-  const phaseLabel = room.mode === 'persuade' && room.phase === 'discuss' ? '설득' : PHASE_LABEL[room.phase];
+  const twist = room.currentCard?.twist;
+  const phaseLabel = twist && room.phase === 'final_vote' ? '재투표' : room.mode === 'persuade' && room.phase === 'discuss' ? '설득' : PHASE_LABEL[room.phase];
 
   return (
     <>
@@ -248,8 +316,9 @@ export function Hud() {
           <div data-testid="mode-label">모드 {MODE_LABEL[room.mode]}</div>
           {room.solo ? <div className="text-[#f2a0b8]">혼자 연습 · 연습 상대와 진행</div> : null}
           <button className="mt-1 text-xs underline" onClick={copyCode}>초대 링크 복사</button>
+          <SeatHint room={room} playerId={me.id} />
         </div>
-        <div className="glass rounded-2xl px-4 py-3 text-center text-sm">
+        <div className="glass max-w-[36vw] rounded-2xl px-4 py-3 text-center text-sm">
           <div>{room.round ? `${room.round}라운드` : '대기 중'}</div>
           <div className="font-bold">{phaseLabel}</div>
           <div>{remain !== null ? `남은 시간 ${remain}초` : packNames || '카드팩을 골라 주세요'}</div>
@@ -325,6 +394,7 @@ export function Hud() {
           <>
             <button className="pick-btn bg-[#4f7fe0] text-white" data-testid="vote-a" onClick={() => socket.emit('vote', { choice: 'A', final: room.phase === 'final_vote' })}>A</button>
             <button className="pick-btn bg-[#e06b5c] text-white" data-testid="vote-b" onClick={() => socket.emit('vote', { choice: 'B', final: room.phase === 'final_vote' })}>B</button>
+            <button className="pick-btn bg-white/15" data-testid="vote-pass" onClick={() => socket.emit('vote', { choice: 'pass', final: room.phase === 'final_vote' })}>패스</button>
           </>
         )}
         {room.phase === 'reveal' && <div className="glass rounded-full px-4 py-2">공개까지 {remain ?? 3}</div>}
@@ -377,28 +447,32 @@ export function Hud() {
         ) : null}
       </div>
 
-      {room.reveal && room.phase !== 'vote' && room.phase !== 'draw' && room.phase !== 'predict' ? (
-        <div className="glass absolute left-1/2 top-24 z-10 w-[min(420px,80vw)] -translate-x-1/2 rounded-2xl p-4 text-sm" data-testid="reveal-panel">
+      {room.reveal && (room.phase === 'discuss' || room.phase === 'final_vote') ? (
+        <div className="glass absolute left-1/2 top-32 z-10 w-[min(420px,80vw)] -translate-x-1/2 rounded-2xl p-4 text-sm" data-testid="reveal-panel">
           <div className="font-bold">투표 결과 · A {room.reveal.counts.A} / B {room.reveal.counts.B}</div>
           {room.reveal.unanimous ? <div>만장일치</div> : null}
           {room.reveal.minority ? <div>소수 의견 {room.reveal.minority}</div> : null}
-          {room.reveal.votes.map((v) => (
-            <div key={v.playerId} style={{ color: v.color }}>{v.nickname} · {v.choice}</div>
-          ))}
+          <div className="flex flex-wrap gap-x-4">
+            {room.reveal.votes.map((v) => (
+              <div key={v.playerId} style={{ color: v.color }}>{v.nickname} · {pickLabel(v.choice)}</div>
+            ))}
+          </div>
           {room.reveal.predictions?.map((p) => (
             <div key={p.playerId}>{p.nickname} → {p.targetName} 예측 {p.guess} · {p.correct ? '적중' : '빗나감'}</div>
           ))}
+          <TwistNote text={twist} />
         </div>
       ) : null}
 
       {room.finalReveal && room.phase === 'round_end' ? (
-        <div className="glass absolute left-1/2 top-24 z-10 w-[min(420px,80vw)] -translate-x-1/2 rounded-2xl p-4 text-sm" data-testid="final-panel">
-          <div className="font-bold">최종 투표 · A {room.finalReveal.counts.A} / B {room.finalReveal.counts.B}</div>
+        <div className="glass absolute left-1/2 top-32 z-10 w-[min(420px,80vw)] -translate-x-1/2 rounded-2xl p-4 text-sm" data-testid="final-panel">
+          <div className="font-bold">{twist ? '재투표' : '최종 투표'} · A {room.finalReveal.counts.A} / B {room.finalReveal.counts.B}</div>
           <div>의견 변경 {room.finalReveal.changedCount}명</div>
+          {twist && room.mode !== 'condition' ? <div className="text-[#d4b15a]">반전 · {twist}</div> : null}
           {room.finalReveal.modeNote ? <div data-testid="mode-note">{room.finalReveal.modeNote}</div> : null}
           {room.finalReveal.votes.map((v) => (
             <div key={v.playerId} style={{ color: v.color }}>
-              {v.nickname} · {v.first} → {v.final}{v.changed ? ' · 변경' : ''}
+              {v.nickname} · {pickLabel(v.first)} → {pickLabel(v.final)}{v.changed ? ' · 마음이 바뀜' : ''}
             </div>
           ))}
         </div>
@@ -459,26 +533,19 @@ export function AdultModals() {
   const session = useSession();
   const adultAsk = useLocal((s) => s.adultAsk);
   const setAdultAsk = useLocal((s) => s.setAdultAsk);
-  const adultConsentAsk = useLocal((s) => s.adultConsentAsk);
-  const setAdultConsentAsk = useLocal((s) => s.setAdultConsentAsk);
-
-  useEffect(() => {
-    if (!room) return;
-    if (room.selectedPacks.includes('adult') && room.adultConsent[session.playerId] === undefined) {
-      setAdultConsentAsk(true);
-    }
-  }, [room, session.playerId, setAdultConsentAsk]);
+  const needsConsent = Boolean(room?.selectedPacks.includes('adult') && room.adultConsent[session.playerId] === undefined);
 
   return (
     <>
       {adultAsk ? (
-        <div className="absolute inset-0 z-40 flex items-center justify-center bg-black/60">
+        <div className="fixed inset-0 z-[100002] flex items-center justify-center bg-black/60">
           <div className="glass w-[min(420px,90vw)] rounded-2xl p-5">
             <h3 className="text-lg font-bold">성인 확인</h3>
             <p className="mt-2 text-sm leading-relaxed">19금 팩은 만 19세 이상만 고를 수 있습니다. 내용은 성인 연애와 관계의 딜레마이며, 노골적인 성적 묘사는 없습니다.</p>
             <div className="mt-4 flex gap-2">
               <button
                 className="pick-btn bg-[#d4b15a] text-[#1b1d27]"
+                data-testid="adult-confirm"
                 onClick={() => {
                   socket.emit('adult_confirm', true);
                   socket.emit('select_pack', { packId: 'adult', selected: true });
@@ -492,14 +559,14 @@ export function AdultModals() {
           </div>
         </div>
       ) : null}
-      {adultConsentAsk && room?.selectedPacks.includes('adult') ? (
-        <div className="absolute inset-0 z-40 flex items-center justify-center bg-black/60">
+      {needsConsent ? (
+        <div className="fixed inset-0 z-[100002] flex items-center justify-center bg-black/60">
           <div className="glass w-[min(420px,90vw)] rounded-2xl p-5">
             <h3 className="text-lg font-bold">19금 팩 동의</h3>
-            <p className="mt-2 text-sm">테이블의 모든 플레이어가 동의해야 이 팩으로 시작할 수 있습니다.</p>
+            <p className="mt-2 text-sm">만 19세 이상만 동의할 수 있습니다. 테이블의 모든 플레이어가 확인하고 동의해야 이 팩으로 시작할 수 있습니다.</p>
             <div className="mt-4 flex gap-2">
-              <button className="pick-btn bg-[#d4b15a] text-[#1b1d27]" onClick={() => { socket.emit('adult_consent', true); setAdultConsentAsk(false); }}>동의합니다</button>
-              <button className="pick-btn bg-white/10" onClick={() => { socket.emit('adult_consent', false); setAdultConsentAsk(false); }}>동의하지 않습니다</button>
+              <button className="pick-btn break-keep bg-[#d4b15a] text-[#1b1d27]" data-testid="adult-agree" onClick={() => { socket.emit('adult_confirm', true); socket.emit('adult_consent', true); }}>만 19세 이상이며 동의합니다</button>
+              <button className="pick-btn break-keep bg-white/10" data-testid="adult-decline" onClick={() => { socket.emit('adult_consent', false); }}>동의하지 않습니다</button>
             </div>
           </div>
         </div>

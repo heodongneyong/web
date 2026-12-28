@@ -9,6 +9,8 @@ export type PackId =
   | 'adult'
   | 'absurd'
   | 'philosophy'
+  | 'table'
+  | 'classic'
   | 'random';
 
 export type GamePhase =
@@ -34,6 +36,8 @@ export type GameMode =
   | 'condition';
 
 export type VoteChoice = 'A' | 'B';
+
+export type VotePick = VoteChoice | 'pass';
 
 export type ObjectKind = 'pack' | 'card' | 'deck' | 'discard' | 'chip' | 'votechip' | 'dice' | 'prop';
 
@@ -65,7 +69,24 @@ export interface Question {
   optionA: string;
   optionB: string;
   extra?: string;
-  difficulty: 1 | 2 | 3;
+  /** 첫 투표 결과가 공개된 뒤에만 클라이언트로 보낸다. */
+  twist?: string;
+  adultOnly: boolean;
+  difficulty?: 1 | 2 | 3;
+}
+
+export interface CardFace {
+  packId: PackId;
+  title: string;
+  optionA: string;
+  optionB: string;
+}
+
+export interface PackInfo {
+  packId: PackId;
+  count: number;
+  locked: boolean;
+  samples: (CardFace & { id: string })[];
 }
 
 export interface PackMeta {
@@ -87,6 +108,7 @@ export interface TableObject {
   kind: ObjectKind;
   packId?: PackId;
   cardId?: string;
+  face?: CardFace;
   position: Vec3;
   rotation: Quat;
   faceUp: boolean;
@@ -138,13 +160,14 @@ export interface PublicCard {
   optionA?: string;
   optionB?: string;
   extra?: string;
+  twist?: string;
   difficulty?: number;
   index?: number;
   packName?: string;
 }
 
 export interface VoteReveal {
-  votes: { playerId: string; nickname: string; color: string; choice: VoteChoice }[];
+  votes: { playerId: string; nickname: string; color: string; choice: VotePick }[];
   counts: { A: number; B: number };
   unanimous: boolean;
   minority: VoteChoice | null;
@@ -164,8 +187,8 @@ export interface FinalReveal {
     playerId: string;
     nickname: string;
     color: string;
-    first: VoteChoice;
-    final: VoteChoice;
+    first: VotePick;
+    final: VotePick;
     changed: boolean;
   }[];
   counts: { A: number; B: number };
@@ -291,7 +314,7 @@ export const MODE_HELP: Record<GameMode, string> = {
   predict: '투표 전에 다음 자리 친구가 고를 쪽을 맞힙니다.',
   forced: '토론 중에 모두가 한 마디 이상 변론해야 합니다.',
   unanimous: '최종 투표가 갈리면 다시 토론합니다. 모두 같아질 때까지 이어집니다.',
-  condition: '질문에 추가 조건이 붙습니다. AI 키가 없으면 기본 조건 목록을 씁니다.',
+  condition: '질문에 추가 조건이 붙습니다. 반전이 있는 카드는 첫 투표 공개 뒤 반전이 추가 조건이 됩니다.',
 };
 
 export const REACTIONS = [

@@ -346,7 +346,7 @@ for (const [packId, rows] of Object.entries(RAW)) {
   rows.forEach((row, i) => {
     const [optionA, optionB, extra, difficulty, title] = row;
     out.push({
-      id: `${packId}-${String(i + 1).padStart(2, '0')}`,
+      id: `base-${packId}-${String(i + 1).padStart(2, '0')}`,
       packId,
       title: title || '둘 중 하나만 고른다면?',
       optionA,
@@ -357,6 +357,6 @@ for (const [packId, rows] of Object.entries(RAW)) {
   });
 }
 
-const dest = path.join(__dirname, '../shared/questions-data.json');
+const dest = path.join(__dirname, '../shared/collections/00_base.json');
 fs.writeFileSync(dest, JSON.stringify(out, null, 2));
 console.log(`wrote ${out.length} questions to ${dest}`);

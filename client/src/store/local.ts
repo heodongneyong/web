@@ -17,7 +17,6 @@ interface LocalState {
   chatScale: number;
   menuOpen: boolean;
   adultAsk: boolean;
-  adultConsentAsk: boolean;
   altZoom: boolean;
   openDetail: (detail: DetailTarget) => void;
   closeDetail: () => void;
@@ -29,7 +28,6 @@ interface LocalState {
   setChatScale: (v: number) => void;
   setMenuOpen: (v: boolean) => void;
   setAdultAsk: (v: boolean) => void;
-  setAdultConsentAsk: (v: boolean) => void;
   setAltZoom: (v: boolean) => void;
 }
 
@@ -44,7 +42,6 @@ export const useLocal = create<LocalState>((set, get) => ({
   chatScale: 1,
   menuOpen: false,
   adultAsk: false,
-  adultConsentAsk: false,
   altZoom: false,
   openDetail: (detail) => set({ detail }),
   closeDetail: () => set({ detail: null }),
@@ -59,6 +56,5 @@ export const useLocal = create<LocalState>((set, get) => ({
   setChatScale: (chatScale) => set({ chatScale }),
   setMenuOpen: (menuOpen) => set({ menuOpen }),
   setAdultAsk: (adultAsk) => set({ adultAsk }),
-  setAdultConsentAsk: (adultConsentAsk) => set({ adultConsentAsk }),
   setAltZoom: (altZoom) => set({ altZoom }),
 }));

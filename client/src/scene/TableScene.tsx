@@ -9,11 +9,11 @@ import {
   CARD_Y,
   HAIR_COLORS,
   PACK_BY_ID,
+  PACK_SIZE,
   SKIN_COLORS,
   TABLE_RADIUS,
   TABLE_TOP_Y,
   normalizeAvatar,
-  questionById,
   seatWorld,
   type AvatarLook,
   type TableObject,
@@ -74,13 +74,14 @@ function PackMesh({ obj }: { obj: TableObject }) {
   const group = useObjectPose(obj);
   const hovered = useLocal((s) => s.hoveredId === obj.id);
   const inspecting = useLocal((s) => Boolean(s.detail) || s.altZoom);
+  const crowded = useRoom((s) => (s.room?.selectedPacks.length || 0) > 3);
   const pack = obj.packId ? PACK_BY_ID[obj.packId] : null;
   const tex = pack ? packTexture(pack, Boolean(obj.selected)) : null;
   if (!pack || !tex) return null;
   return (
     <group ref={group} userData={{ objectId: obj.id }}>
       <mesh castShadow position={[0, hovered ? 0.06 : 0.03, 0]} userData={{ objectId: obj.id }}>
-        <boxGeometry args={[0.38, 0.06, 0.5]} />
+        <boxGeometry args={[PACK_SIZE.w, PACK_SIZE.h, PACK_SIZE.d]} />
         <meshStandardMaterial attach="material-0" color={pack.color} roughness={0.5} />
         <meshStandardMaterial attach="material-1" color={pack.color} roughness={0.5} />
         <meshStandardMaterial attach="material-2" map={tex} roughness={0.42} />
@@ -88,7 +89,7 @@ function PackMesh({ obj }: { obj: TableObject }) {
         <meshStandardMaterial attach="material-4" color={pack.color} roughness={0.5} />
         <meshStandardMaterial attach="material-5" color={pack.color} roughness={0.5} />
       </mesh>
-      {!inspecting ? (
+      {!inspecting && (hovered || !(obj.selected && crowded)) ? (
         <Html position={[0, 0.14, 0]} center distanceFactor={3.4} zIndexRange={[1, 0]} style={{ pointerEvents: 'none' }}>
           <div
             className="rounded-md px-2 py-0.5 text-[15px] font-bold leading-tight"
@@ -107,9 +108,8 @@ function CardVisual({ obj }: { obj: TableObject }) {
   const current = room?.currentCard;
   const isQuestion = Boolean(current && current.objectId === obj.id);
   const revealed = Boolean(isQuestion && current?.revealed);
-  const q = obj.cardId ? questionById(obj.cardId) : undefined;
-  const canShowFront = Boolean(obj.faceUp && (revealed || (!isQuestion && q && !obj.locked)));
-  const face = canShowFront ? cardFrontTexture(revealed && current ? current : q!) : cardBackTexture();
+  const shown = revealed ? current : !isQuestion && !obj.locked ? obj.face : undefined;
+  const face = obj.faceUp && shown ? cardFrontTexture(shown) : cardBackTexture();
   return (
     <mesh castShadow userData={{ objectId: obj.id }}>
       <boxGeometry args={isQuestion ? [0.38, 0.016, 0.54] : [0.2, 0.012, 0.28]} />

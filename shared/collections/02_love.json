@@ -1,0 +1,328 @@
+{
+  "schemaVersion": 1,
+  "game": "PickSide",
+  "locale": "ko-KR",
+  "playerRange": [
+    2,
+    4
+  ],
+  "cardCount": 30,
+  "rules": {
+    "twistReveal": "after_first_vote_results",
+    "adultPolicy": "off_by_default_require_all_adults_and_unanimous_opt_in",
+    "passAllowed": true,
+    "noRepeatWithinSession": true,
+    "seatOrder": "clockwise_skip_empty_seats",
+    "whenTwoPlayers": "left_and_right_both_mean_the_other_player"
+  },
+  "packs": [
+    {
+      "id": "love",
+      "name": "연애·커플",
+      "adultOnly": false,
+      "count": 30
+    }
+  ],
+  "cards": [
+    {
+      "id": "love-01",
+      "packId": "love",
+      "category": "연애·커플",
+      "question": "연인이 내 친구에게 한 행동, 뭐가 더 신경 쓰여?",
+      "optionA": "말없이 새우 다섯 마리 까주기",
+      "optionB": "친구가 좋아하는 디저트 기억해 사 오기",
+      "twist": "정작 내 취향은 자꾸 틀린다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "love-02",
+      "packId": "love",
+      "category": "연애·커플",
+      "question": "한쪽만 완벽하게 통한다면?",
+      "optionA": "개그 코드가 맞아 매일 웃는 연애",
+      "optionB": "생활 패턴이 맞아 싸울 일 없는 연애",
+      "twist": "둘이 한 집에서 일한다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "love-03",
+      "packId": "love",
+      "category": "연애·커플",
+      "question": "연인의 전 애인과 얽혀야 한다면?",
+      "optionA": "같은 회사에서 매일 스쳐 지나감",
+      "optionB": "매년 친구 여행에 함께 감",
+      "twist": "전 애인이 먼저 헤어지자고 했었다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "love-04",
+      "packId": "love",
+      "category": "연애·커플",
+      "question": "고백 직전, 하나만 알 수 있다면?",
+      "optionA": "지금 상대가 나를 좋아하는 정도",
+      "optionB": "사귀면 처음 싸우게 될 이유",
+      "twist": "둘 중 한 정보는 1년 뒤 공개된다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "love-05",
+      "packId": "love",
+      "category": "연애·커플",
+      "question": "첫 데이트에 누가 더 끌려?",
+      "optionA": "어색해도 내 말 하나하나 기억하는 사람",
+      "optionB": "시간 가는 줄 모르지만 자기 얘기만 하는 사람",
+      "twist": "다음 날 두 사람 모두 장문의 연락을 보낸다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "love-06",
+      "packId": "love",
+      "category": "연애·커플",
+      "question": "싸운 뒤 더 힘든 상황은?",
+      "optionA": "화는 풀렸지만 사흘 동안 존댓말",
+      "optionB": "평소처럼 다정한데 밤마다 재토론",
+      "twist": "여행 첫날 벌어진 일이라면?",
+      "adultOnly": false
+    },
+    {
+      "id": "love-07",
+      "packId": "love",
+      "category": "연애·커플",
+      "question": "어떤 장거리 연애를 할래?",
+      "optionA": "매주 만나지만 왕복 8시간을 내가 이동",
+      "optionB": "세 달에 한 번 만나고 일주일 같이 살기",
+      "twist": "이동 비용을 회사에서 내준다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "love-08",
+      "packId": "love",
+      "category": "연애·커플",
+      "question": "연인과 공유할 달력은?",
+      "optionA": "약속의 시간과 장소만 전부 공개",
+      "optionB": "만나는 사람만 공개하고 나머지는 비밀",
+      "twist": "나도 똑같이 공개해야 한다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "love-09",
+      "packId": "love",
+      "category": "연애·커플",
+      "question": "연애 예능에 함께 나간다면?",
+      "optionA": "서로의 첫인상 평가 영상 공개",
+      "optionB": "두 사람 친구들의 연애 상담 기록 재연",
+      "twist": "출연료가 둘이 합쳐 1천만 원이라면?",
+      "adultOnly": false
+    },
+    {
+      "id": "love-10",
+      "packId": "love",
+      "category": "연애·커플",
+      "question": "결혼식에 한 번만 투자한다면?",
+      "optionA": "하객들이 10년간 기억할 식사",
+      "optionB": "둘만 평생 다시 볼 영화 같은 영상",
+      "twist": "하객 절반이 해외에서 온다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "love-11",
+      "packId": "love",
+      "category": "연애·커플",
+      "question": "연인과 같이 가게를 연다면?",
+      "optionA": "내가 사장이고 연인이 직원",
+      "optionB": "연인이 사장이고 내가 직원",
+      "twist": "월급은 직원이 두 배 더 받는다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "love-12",
+      "packId": "love",
+      "category": "연애·커플",
+      "question": "연인이 나를 부르는 방식은?",
+      "optionA": "밖에서는 꼭 오글거리는 애칭",
+      "optionB": "둘만 있을 때도 성까지 붙인 본명",
+      "twist": "우리 부모님 앞에서도 똑같다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "love-13",
+      "packId": "love",
+      "category": "연애·커플",
+      "question": "더 서운한 기념일은?",
+      "optionA": "날짜는 틀렸는데 선물은 완벽함",
+      "optionB": "날짜는 맞췄는데 작년과 같은 선물",
+      "twist": "작년 선물이 내가 가장 아끼는 물건이라면?",
+      "adultOnly": false
+    },
+    {
+      "id": "love-14",
+      "packId": "love",
+      "category": "연애·커플",
+      "question": "연인의 취미를 하나 고른다면?",
+      "optionA": "매주 토요일 통째로 혼자 등산",
+      "optionB": "평일 밤마다 친구들과 두 시간 게임",
+      "twist": "같이하면 내 장비를 전부 사준다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "love-15",
+      "packId": "love",
+      "category": "연애·커플",
+      "question": "더 민망한 우연은?",
+      "optionA": "첫 데이트 식당 옆자리가 우리 부모님",
+      "optionB": "첫 데이트 카페 사장님이 내 전 애인",
+      "twist": "상대는 이미 그 사실을 알고 있었다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "love-16",
+      "packId": "love",
+      "category": "연애·커플",
+      "question": "누구에게 내 연애를 맡길래?",
+      "optionA": "내 이상형을 외운 절친의 소개팅",
+      "optionB": "내 생활 습관을 다 아는 형제의 소개팅",
+      "twist": "소개한 사람이 첫 만남에 30분 동석한다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "love-17",
+      "packId": "love",
+      "category": "연애·커플",
+      "question": "연인이 나를 주인공으로 작품을 만든다면?",
+      "optionA": "좋은 순간만 담은 공개 웹툰",
+      "optionB": "다툼까지 솔직하게 담은 비공개 소설",
+      "twist": "소설의 마지막 장은 연인의 미래 계획이라면?",
+      "adultOnly": false
+    },
+    {
+      "id": "love-18",
+      "packId": "love",
+      "category": "연애·커플",
+      "question": "연인에게 어떤 능력이 생겼으면 해?",
+      "optionA": "내 화를 정확히 풀어주는 능력",
+      "optionB": "내가 애써 괜찮은 척할 때 알아채는 능력",
+      "twist": "서로 그 능력을 동시에 얻는다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "love-19",
+      "packId": "love",
+      "category": "연애·커플",
+      "question": "우리 둘 중 한 명만 기억한다면?",
+      "optionA": "내가 사소한 추억까지 전부 기억",
+      "optionB": "상대가 기억하고 매년 나에게 들려줌",
+      "twist": "상대에게는 다툰 기억도 남는다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "love-20",
+      "packId": "love",
+      "category": "연애·커플",
+      "question": "연인의 깜짝 이벤트는?",
+      "optionA": "번화가 전광판에 우리 사진 10초",
+      "optionB": "친구 20명이 숨어 있는 집들이",
+      "twist": "오늘 내가 입고 나온 옷이 잠옷이라면?",
+      "adultOnly": false
+    },
+    {
+      "id": "love-21",
+      "packId": "love",
+      "category": "연애·커플",
+      "question": "한 가지 단점과 살아야 한다면?",
+      "optionA": "매번 맛집 앞에서 메뉴를 바꾸는 연인",
+      "optionB": "맛있었던 세 집만 평생 돌려 가는 연인",
+      "twist": "외식비는 전부 연인이 낸다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "love-22",
+      "packId": "love",
+      "category": "연애·커플",
+      "question": "연인이 늦을 때 더 나은 쪽은?",
+      "optionA": "매번 15분 늦고 정확히 미리 알려줌",
+      "optionB": "열 번 중 한 번 두 시간 늦고 연락 두절",
+      "twist": "약속이 대부분 영화나 공연이라면?",
+      "adultOnly": false
+    },
+    {
+      "id": "love-23",
+      "packId": "love",
+      "category": "연애·커플",
+      "question": "연인과 첫 해외여행 중 길을 잃었다면?",
+      "optionA": "내가 지도 담당, 상대는 계속 의심",
+      "optionB": "상대가 지도 담당, 나는 말없이 따르기",
+      "twist": "상대가 원래 길치지만 현지어에 능하다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "love-24",
+      "packId": "love",
+      "category": "연애·커플",
+      "question": "내 연애의 한 장면을 다시 본다면?",
+      "optionA": "처음 나를 좋아하게 된 순간",
+      "optionB": "헤어질 뻔했지만 마음을 돌린 순간",
+      "twist": "상대방 눈으로 봐야 한다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "love-25",
+      "packId": "love",
+      "category": "연애·커플",
+      "question": "커플 사진의 운명은?",
+      "optionA": "내가 잘 나온 사진은 연인이 늘 눈 감음",
+      "optionB": "둘 다 잘 나오지만 뒤에 꼭 전 애인 닮은 사람",
+      "twist": "사진을 자르거나 보정할 수 없다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "love-26",
+      "packId": "love",
+      "category": "연애·커플",
+      "question": "어떤 사과가 더 와닿아?",
+      "optionA": "말은 서툴러도 다음 날 바로 행동을 바꿈",
+      "optionB": "내 감정을 완벽히 이해하고 한 달에 걸쳐 바꿈",
+      "twist": "같은 일로 이미 두 번 다퉜다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "love-27",
+      "packId": "love",
+      "category": "연애·커플",
+      "question": "연인이 매주 편지를 써준다면?",
+      "optionA": "맞춤법은 엉망이어도 직접 쓴 세 줄",
+      "optionB": "실제 추억을 AI로 다듬은 완벽한 한 장",
+      "twist": "직접 쓴 세 줄이 매주 똑같다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "love-28",
+      "packId": "love",
+      "category": "연애·커플",
+      "question": "어떤 소문을 먼저 정정할래?",
+      "optionA": "내가 연인에게 매달려 겨우 사귄다는 소문",
+      "optionB": "연인이 내 돈만 보고 만난다는 소문",
+      "twist": "둘 중 하나는 연인도 믿고 있다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "love-29",
+      "packId": "love",
+      "category": "연애·커플",
+      "question": "연인이 하루만 내 마음을 읽는다면?",
+      "optionA": "썸 타던 시절 가장 설렜던 하루",
+      "optionB": "사귀면서 가장 크게 싸웠던 하루",
+      "twist": "나도 같은 날 상대의 속마음을 읽는다면?",
+      "adultOnly": false
+    },
+    {
+      "id": "love-30",
+      "packId": "love",
+      "category": "연애·커플",
+      "question": "둘에게 시간이 선물로 주어진다면?",
+      "optionA": "처음 만난 하루를 그대로 한 번 더",
+      "optionB": "10년 뒤 둘이 사는 평범한 하루 미리 보기",
+      "twist": "미래에서 돌아온 뒤 그날을 바꿀 수 있다면?",
+      "adultOnly": false
+    }
+  ]
+}
