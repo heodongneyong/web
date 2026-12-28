@@ -2,7 +2,7 @@
   "name": "pickside",
   "private": true,
   "version": "0.1.0",
-  "description": "PickSide — 3D 멀티플레이 밸런스 게임 (1차)",
+  "description": "PickSide — 3D 멀티플레이 밸런스 게임 (2차)",
   "workspaces": [
     "shared",
     "server",

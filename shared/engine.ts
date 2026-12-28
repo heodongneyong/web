@@ -1,32 +1,46 @@
 import { PACK_BY_ID, SELECTABLE_PACK_IDS } from './packs';
 import { questionsForPacks, questionById } from './questions';
+import { pickCondition } from './conditions';
 import {
+  BALLOT_HOME,
   CARD_Y,
   CENTER,
   DECK_HOME,
   DISCARD_HOME,
+  DICE_HOME,
   IDENTITY_QUAT,
   PACK_SELECT_RADIUS,
+  SIDE_A_HOME,
+  SIDE_B_HOME,
+  TABLE_RADIUS,
   clampToTable,
   dist2,
   packHomeById,
   personalArea,
   vec3,
+  voteChipHome,
   yawQuat,
 } from './layout';
 import { PACKS } from './packs';
-import type {
-  ChatMessage,
-  FinalReveal,
-  GamePhase,
-  PackId,
-  PlayerPublic,
-  PublicCard,
-  Question,
-  RoomPublic,
-  TableObject,
-  VoteChoice,
-  VoteReveal,
+import {
+  DEFAULT_AVATAR,
+  isGameMode,
+  normalizeAvatar,
+  type AvatarLook,
+  type ChatMessage,
+  type DiceResult,
+  type FinalReveal,
+  type GameMode,
+  type GamePhase,
+  type PackId,
+  type PlayerPublic,
+  type PublicCard,
+  type Question,
+  type RoomPublic,
+  type TableObject,
+  type Vec3,
+  type VoteChoice,
+  type VoteReveal,
 } from './types';
 
 export interface InternalPlayer extends PlayerPublic {
@@ -60,10 +74,18 @@ export interface InternalRoom {
   discard: string[];
   firstVotes: Record<string, VoteChoice>;
   finalVotes: Record<string, VoteChoice>;
-  mode: 'normal';
+  predictions: Record<string, VoteChoice>;
+  debateSpoke: Record<string, boolean>;
+  mode: GameMode;
   theme: 'cafe';
   solo: boolean;
   nextId: number;
+  voiceEnabled: boolean;
+  pranksEnabled: boolean;
+  dice: DiceResult | null;
+  condition: string | null;
+  unanimousTries: number;
+  lastReactionAt: Record<string, number>;
 }
 
 let msgSeq = 1;
@@ -93,6 +115,17 @@ function systemChat(room: InternalRoom, text: string) {
   if (room.chat.length > 200) room.chat.splice(0, room.chat.length - 200);
 }
 
+function cloneObject(o: TableObject): TableObject {
+  return {
+    ...o,
+    position: { ...o.position },
+    rotation: { ...o.rotation },
+    home: { ...o.home },
+    linvel: o.linvel ? { ...o.linvel } : undefined,
+    angvel: o.angvel ? { ...o.angvel } : undefined,
+  };
+}
+
 export function createLobbyObjects(): TableObject[] {
   const objects: TableObject[] = PACKS.map((pack) => {
     const home = packHomeById(pack.id);
@@ -112,12 +145,13 @@ export function createLobbyObjects(): TableObject[] {
   objects.push({
     id: 'dice-1',
     kind: 'dice',
-    position: { x: -0.62, y: CARD_Y + 0.04, z: 0.38 },
+    position: { ...DICE_HOME },
     rotation: { ...IDENTITY_QUAT },
     faceUp: true,
     ownerId: null,
-    locked: true,
-    home: { x: -0.62, y: CARD_Y + 0.04, z: 0.38 },
+    locked: false,
+    home: { ...DICE_HOME },
+    diceValue: 1,
   });
   objects.push({
     id: 'prop-candle',
@@ -153,12 +187,13 @@ export function createLobbyObjects(): TableObject[] {
     objects.push({
       id: `chip-${i}`,
       kind: 'chip',
-      position: { x: -0.78 + (i % 3) * 0.08, y: CARD_Y + 0.01 * Math.floor(i / 3), z: -0.28 },
+      position: { x: -0.78 + (i % 3) * 0.08, y: CARD_Y + 0.02 + 0.014 * Math.floor(i / 3), z: -0.28 },
       rotation: { ...IDENTITY_QUAT },
       faceUp: true,
       ownerId: null,
-      locked: true,
-      home: { x: -0.78 + (i % 3) * 0.08, y: CARD_Y + 0.01 * Math.floor(i / 3), z: -0.28 },
+      locked: false,
+      home: { x: -0.78 + (i % 3) * 0.08, y: CARD_Y + 0.02, z: -0.28 },
+      chipSide: i % 2 === 0 ? 'A' : 'B',
     });
   }
   return objects;
@@ -174,7 +209,11 @@ export function createRoom(opts: {
   host: InternalPlayer;
   code: string;
   solo?: boolean;
+  mode?: GameMode;
+  voiceEnabled?: boolean;
+  pranksEnabled?: boolean;
 }): InternalRoom {
+  const mode = isGameMode(opts.mode) ? opts.mode : 'normal';
   const room: InternalRoom = {
     id: uid('room'),
     name: opts.name.slice(0, 24) || '새 테이블',
@@ -202,13 +241,47 @@ export function createRoom(opts: {
     discard: [],
     firstVotes: {},
     finalVotes: {},
-    mode: 'normal',
+    predictions: {},
+    debateSpoke: {},
+    mode,
     theme: 'cafe',
     solo: Boolean(opts.solo),
     nextId: 1,
+    voiceEnabled: opts.voiceEnabled !== false,
+    pranksEnabled: opts.pranksEnabled !== false,
+    dice: null,
+    condition: null,
+    unanimousTries: 0,
+    lastReactionAt: {},
   };
   systemChat(room, `${opts.host.nickname} 님이 방을 만들었습니다.`);
+  if (mode !== 'normal') systemChat(room, `게임 모드: ${modeLabel(mode)}`);
   return room;
+}
+
+function modeLabel(mode: GameMode): string {
+  const labels: Record<GameMode, string> = {
+    normal: '일반',
+    persuade: '설득',
+    minority: '소수결',
+    majority: '다수결',
+    predict: '친구 예측',
+    forced: '강제 변론',
+    unanimous: '만장일치',
+    condition: '조건 추가',
+  };
+  return labels[mode];
+}
+
+function publicVoteChip(obj: TableObject, room: InternalRoom): TableObject {
+  const cloned = cloneObject(obj);
+  if (obj.kind !== 'votechip') return cloned;
+  const revealed = room.phase === 'reveal' || room.phase === 'discuss' || room.phase === 'final_vote' || room.phase === 'round_end';
+  if (!revealed) {
+    cloned.chipSide = null;
+    cloned.faceUp = false;
+  }
+  return cloned;
 }
 
 export function publicRoom(room: InternalRoom): RoomPublic {
@@ -248,11 +321,13 @@ export function publicRoom(room: InternalRoom): RoomPublic {
       ready: p.ready,
       connected: p.connected,
       voted: p.voted,
-      avatar: p.avatar,
+      avatar: normalizeAvatar(p.avatar),
       isHost: p.id === room.hostId,
       practice: p.practice,
+      muted: p.muted !== false,
+      speaking: Boolean(p.speaking) && p.muted === false,
     })),
-    objects: room.objects.map((o) => ({ ...o, position: { ...o.position }, rotation: { ...o.rotation }, home: { ...o.home } })),
+    objects: room.objects.map((o) => publicVoteChip(o, room)),
     currentCard: current,
     voteTimeLimit: room.voteTimeLimit,
     discussTimeLimit: room.discussTimeLimit,
@@ -263,9 +338,15 @@ export function publicRoom(room: InternalRoom): RoomPublic {
     chat: room.chat.slice(-80),
     deckCount: room.deck.length,
     discardCount: room.discard.length,
-    mode: 'normal',
+    mode: room.mode,
     theme: 'cafe',
     solo: room.solo,
+    voiceEnabled: room.voiceEnabled,
+    pranksEnabled: room.pranksEnabled,
+    dice: room.dice,
+    condition: room.currentCard?.revealed ? room.condition : null,
+    debateReady: { ...room.debateSpoke },
+    unanimousTries: room.unanimousTries,
   };
 }
 
@@ -286,6 +367,8 @@ export function addPlayer(room: InternalRoom, player: InternalPlayer): string | 
   const seat = player.seat >= 0 && !room.players.some((p) => p.seat === player.seat) ? player.seat : nextSeat(room);
   if (seat < 0) return '빈 좌석이 없습니다.';
   player.seat = seat;
+  player.muted = true;
+  player.speaking = false;
   room.players.push(player);
   systemChat(room, `${player.nickname} 님이 입장했습니다.`);
   return null;
@@ -305,6 +388,7 @@ export function removePlayer(room: InternalRoom, playerId: string) {
   if (!player) return;
   room.players = room.players.filter((p) => p.id !== playerId);
   for (const obj of room.objects) if (obj.ownerId === playerId) obj.ownerId = null;
+  room.objects = room.objects.filter((o) => o.voteOwnerId !== playerId);
   systemChat(room, `${player.nickname} 님이 나갔습니다.`);
   if (room.hostId === playerId) transferHost(room);
 }
@@ -325,6 +409,34 @@ export function sit(room: InternalRoom, playerId: string, seat: number) {
   return null;
 }
 
+export function setAvatar(room: InternalRoom, playerId: string, avatar: AvatarLook | number) {
+  const p = findPlayer(room, playerId);
+  if (!p) return;
+  p.avatar = normalizeAvatar(avatar);
+}
+
+export function setVoiceState(room: InternalRoom, playerId: string, muted: boolean, speaking: boolean) {
+  const p = findPlayer(room, playerId);
+  if (!p) return;
+  p.muted = muted;
+  p.speaking = speaking && !muted;
+}
+
+export function setRoomFlags(room: InternalRoom, playerId: string, flags: { voiceEnabled?: boolean; pranksEnabled?: boolean; mode?: GameMode }) {
+  if (playerId !== room.hostId) return '방장만 바꿀 수 있습니다.';
+  if (room.phase !== 'lobby') return '대기실에서만 바꿀 수 있습니다.';
+  if (typeof flags.voiceEnabled === 'boolean') room.voiceEnabled = flags.voiceEnabled;
+  if (typeof flags.pranksEnabled === 'boolean') {
+    room.pranksEnabled = flags.pranksEnabled;
+    systemChat(room, flags.pranksEnabled ? '장난이 허용되었습니다.' : '방장이 장난을 껐습니다.');
+  }
+  if (flags.mode && isGameMode(flags.mode)) {
+    room.mode = flags.mode;
+    systemChat(room, `게임 모드를 ${modeLabel(flags.mode)}(으)로 바꿨습니다.`);
+  }
+  return null;
+}
+
 export function addChat(room: InternalRoom, playerId: string, text: string) {
   const p = findPlayer(room, playerId);
   const clean = text.replace(/\s+/g, ' ').trim().slice(0, 160);
@@ -338,40 +450,129 @@ export function addChat(room: InternalRoom, playerId: string, text: string) {
     at: Date.now(),
   });
   if (room.chat.length > 200) room.chat.splice(0, room.chat.length - 200);
+  if (room.phase === 'discuss') room.debateSpoke[playerId] = true;
+}
+
+function isProtected(room: InternalRoom, obj: TableObject) {
+  if (obj.kind === 'deck' || obj.kind === 'discard' || obj.kind === 'prop') return true;
+  if (room.currentCard && obj.id === room.currentCard.objectId) return true;
+  if (obj.used) return true;
+  if (obj.kind === 'votechip' && (room.phase === 'vote' || room.phase === 'final_vote' || room.phase === 'predict')) {
+    return false;
+  }
+  return obj.locked && obj.kind !== 'pack';
 }
 
 export function grabObject(room: InternalRoom, playerId: string, objectId: string): string | null {
   const obj = room.objects.find((o) => o.id === objectId);
   if (!obj) return '물건이 없습니다.';
-  if (obj.locked) return '이 물건은 지금은 옮길 수 없습니다.';
-  if (obj.ownerId && obj.ownerId !== playerId) return '다른 플레이어가 잡고 있습니다.';
-  if (room.currentCard && obj.id === room.currentCard.objectId && room.phase !== 'draw') {
+  if (obj.kind === 'votechip') {
+    if (obj.voteOwnerId !== playerId) return '다른 사람의 투표 칩입니다.';
+    if (room.phase !== 'vote' && room.phase !== 'final_vote') return '지금은 투표 칩을 들 수 없습니다.';
+  } else if (isProtected(room, obj) && obj.kind !== 'pack') {
+    return '이 물건은 지금은 옮길 수 없습니다.';
+  }
+  if (obj.locked && obj.kind !== 'pack' && obj.kind !== 'votechip' && obj.id !== room.currentCard?.objectId) {
+    return '이 물건은 지금은 옮길 수 없습니다.';
+  }
+  if (room.currentCard && obj.id === room.currentCard.objectId) {
     return '진행 중인 질문 카드는 보호됩니다.';
   }
+  if (obj.ownerId && obj.ownerId !== playerId) return '다른 플레이어가 잡고 있습니다.';
   obj.ownerId = playerId;
   return null;
 }
 
-export function moveObject(room: InternalRoom, playerId: string, objectId: string, position: { x: number; y: number; z: number }, rotation?: TableObject['rotation']) {
-  const obj = room.objects.find((o) => o.id === objectId);
-  if (!obj || obj.ownerId !== playerId) return;
-  obj.position = clampToTable(position, Math.max(CARD_Y, position.y));
+function applyPose(obj: TableObject, position: Vec3, rotation?: TableObject['rotation'], linvel?: Vec3, angvel?: Vec3) {
+  const y = Math.max(CARD_Y, position.y);
+  obj.position = { x: position.x, y, z: position.z };
   if (rotation) obj.rotation = rotation;
+  if (linvel) obj.linvel = linvel;
+  if (angvel) obj.angvel = angvel;
 }
 
-export function releaseObject(room: InternalRoom, playerId: string, objectId: string, position?: { x: number; y: number; z: number }) {
+export function moveObject(
+  room: InternalRoom,
+  playerId: string,
+  objectId: string,
+  position: { x: number; y: number; z: number },
+  rotation?: TableObject['rotation'],
+  linvel?: Vec3,
+  angvel?: Vec3,
+) {
   const obj = room.objects.find((o) => o.id === objectId);
   if (!obj || obj.ownerId !== playerId) return;
-  if (position) obj.position = clampToTable(position, CARD_Y);
+  applyPose(obj, position, rotation, linvel, angvel);
+}
+
+export function poseObject(
+  room: InternalRoom,
+  playerId: string,
+  objectId: string,
+  position: { x: number; y: number; z: number },
+  rotation?: TableObject['rotation'],
+  linvel?: Vec3,
+  angvel?: Vec3,
+) {
+  const obj = room.objects.find((o) => o.id === objectId);
+  if (!obj) return;
+  if (obj.ownerId && obj.ownerId !== playerId) return;
+  if (obj.simBy && obj.simBy !== playerId) return;
+  if (!obj.simBy && room.hostId !== playerId) return;
+  if (isProtected(room, obj) && obj.kind !== 'votechip') return;
+  applyPose(obj, position, rotation, linvel, angvel);
+}
+
+function returnIfOffTable(obj: TableObject) {
+  const r = Math.hypot(obj.position.x, obj.position.z);
+  if (r > TABLE_RADIUS + 0.08 || obj.position.y < CARD_Y - 0.35) {
+    obj.position = { ...obj.home };
+    obj.rotation = obj.kind === 'card' ? yawQuat(0, obj.faceUp) : { ...IDENTITY_QUAT };
+    obj.linvel = { x: 0, y: 0, z: 0 };
+    obj.angvel = { x: 0, y: 0, z: 0 };
+    obj.simBy = null;
+    return true;
+  }
+  return false;
+}
+
+export function releaseObject(
+  room: InternalRoom,
+  playerId: string,
+  objectId: string,
+  position?: { x: number; y: number; z: number },
+  rotation?: TableObject['rotation'],
+  linvel?: Vec3,
+  angvel?: Vec3,
+) {
+  const obj = room.objects.find((o) => o.id === objectId);
+  if (!obj || obj.ownerId !== playerId) return;
+  if (position) applyPose(obj, position, rotation, linvel, angvel);
   obj.ownerId = null;
+  obj.simBy = obj.kind === 'votechip' ? null : playerId;
   if (obj.kind === 'pack' && obj.packId) {
     const selected = dist2(obj.position, CENTER) <= PACK_SELECT_RADIUS * PACK_SELECT_RADIUS;
     setPackSelected(room, obj.packId, selected, playerId);
+    obj.position = clampToTable(obj.position, obj.position.y);
   }
-  if (Math.hypot(obj.position.x, obj.position.z) > 1.5) {
-    obj.position = { ...obj.home };
+  if (obj.kind === 'votechip') {
+    settleVoteChip(room, playerId, obj);
   }
-  if (obj.kind === 'card') separateCards(room, obj.id);
+  returnIfOffTable(obj);
+}
+
+function settleVoteChip(room: InternalRoom, playerId: string, obj: TableObject) {
+  const choice = room.phase === 'final_vote' ? room.finalVotes[playerId] : room.firstVotes[playerId];
+  if (choice && dist2(obj.position, BALLOT_HOME) < 0.22 * 0.22) {
+    obj.position = { ...BALLOT_HOME, y: CARD_Y + 0.03 };
+    obj.chipSide = choice;
+    obj.faceUp = false;
+    return;
+  }
+  const p = findPlayer(room, playerId);
+  obj.position = voteChipHome(p?.seat ?? 0, room.maxPlayers);
+  obj.chipSide = choice || null;
+  obj.faceUp = false;
 }
 
 function separateCards(room: InternalRoom, movedId: string) {
@@ -382,6 +583,8 @@ function separateCards(room: InternalRoom, movedId: string) {
     const dx = moved.position.x - other.position.x;
     const dz = moved.position.z - other.position.z;
     const dist = Math.hypot(dx, dz);
+    const stacked = Math.abs(moved.position.y - other.position.y) > 0.01;
+    if (stacked) continue;
     if (dist > 0 && dist < 0.2) {
       const push = (0.2 - dist) / 2;
       const nx = dx / dist;
@@ -401,6 +604,7 @@ export function flipObject(room: InternalRoom, playerId: string, objectId: strin
   if (obj.locked && obj.id !== room.currentCard?.objectId) return '지금은 뒤집을 수 없습니다.';
   obj.faceUp = !obj.faceUp;
   obj.rotation = yawQuat(0, obj.faceUp);
+  obj.position = { ...obj.position, y: Math.max(obj.position.y, CARD_Y + 0.04) };
   if (room.currentCard && obj.id === room.currentCard.objectId && obj.faceUp && !room.currentCard.revealed) {
     revealCurrentCard(room);
   }
@@ -409,8 +613,10 @@ export function flipObject(room: InternalRoom, playerId: string, objectId: strin
 
 export function rotateObject(room: InternalRoom, playerId: string, objectId: string, delta: number) {
   const obj = room.objects.find((o) => o.id === objectId);
-  if (!obj || obj.locked) return;
+  if (!obj) return;
+  if (obj.locked && obj.kind !== 'pack' && obj.id !== room.currentCard?.objectId) return;
   if (obj.ownerId && obj.ownerId !== playerId) return;
+  if (room.currentCard && obj.id === room.currentCard.objectId) return;
   const yaw = Math.atan2(2 * (obj.rotation.w * obj.rotation.y + obj.rotation.x * obj.rotation.z), 1 - 2 * (obj.rotation.y ** 2 + obj.rotation.z ** 2));
   obj.rotation = yawQuat(yaw + delta, obj.faceUp);
 }
@@ -485,7 +691,7 @@ function shuffle<T>(arr: T[]): T[] {
 }
 
 function spawnPlayCards(room: InternalRoom) {
-  room.objects = room.objects.filter((o) => o.kind !== 'card');
+  room.objects = room.objects.filter((o) => o.kind !== 'card' || (room.currentCard && o.id === room.currentCard.objectId) || o.used);
   const extras = room.deck.slice(0, 6);
   extras.forEach((cardId, i) => {
     room.objects.push({
@@ -493,14 +699,58 @@ function spawnPlayCards(room: InternalRoom) {
       kind: 'card',
       cardId,
       packId: questionById(cardId)?.packId,
-      position: vec3(-0.35 + i * 0.12, CARD_Y + 0.01 * i, 0.42),
+      position: vec3(-0.35 + i * 0.12, CARD_Y + 0.03 + 0.014 * i, 0.42),
       rotation: yawQuat(0, false),
       faceUp: false,
       ownerId: null,
       locked: false,
-      home: vec3(-0.35 + i * 0.12, CARD_Y, 0.42),
+      home: vec3(-0.35 + i * 0.12, CARD_Y + 0.02, 0.42),
     });
   });
+}
+
+function spawnVoteChips(room: InternalRoom) {
+  room.objects = room.objects.filter((o) => o.kind !== 'votechip');
+  for (const p of room.players) {
+    const home = voteChipHome(p.seat, room.maxPlayers);
+    room.objects.push({
+      id: `votechip-${p.id}`,
+      kind: 'votechip',
+      position: { ...home },
+      rotation: { ...IDENTITY_QUAT },
+      faceUp: false,
+      ownerId: null,
+      locked: false,
+      home: { ...home },
+      chipSide: null,
+      voteOwnerId: p.id,
+    });
+  }
+}
+
+function hideVoteChips(room: InternalRoom) {
+  for (const obj of room.objects) {
+    if (obj.kind !== 'votechip') continue;
+    obj.chipSide = null;
+    obj.faceUp = false;
+    obj.position = { ...obj.home };
+    obj.ownerId = null;
+  }
+}
+
+function revealVoteChips(room: InternalRoom, votes: Record<string, VoteChoice>) {
+  for (const obj of room.objects) {
+    if (obj.kind !== 'votechip' || !obj.voteOwnerId) continue;
+    const choice = votes[obj.voteOwnerId];
+    obj.chipSide = choice || null;
+    obj.faceUp = Boolean(choice);
+    if (choice) {
+      const side = choice === 'A' ? SIDE_A_HOME : SIDE_B_HOME;
+      const owner = findPlayer(room, obj.voteOwnerId);
+      const offset = ((owner?.seat ?? 0) - 1.5) * 0.06;
+      obj.position = { x: side.x + offset, y: CARD_Y + 0.03, z: side.z };
+    }
+  }
 }
 
 export function startGame(room: InternalRoom, playerId: string): string | null {
@@ -517,10 +767,12 @@ export function startGame(room: InternalRoom, playerId: string): string | null {
   room.round = 0;
   room.phase = 'shuffle';
   room.phaseEndsAt = Date.now() + 2200;
+  room.unanimousTries = 0;
   for (const obj of room.objects) {
     if (obj.kind === 'pack') {
       obj.position = { ...obj.home };
       obj.ownerId = null;
+      obj.locked = true;
     }
   }
   spawnPlayCards(room);
@@ -550,7 +802,12 @@ function beginDraw(room: InternalRoom) {
   room.finalReveal = null;
   room.firstVotes = {};
   room.finalVotes = {};
+  room.predictions = {};
+  room.debateSpoke = {};
+  room.condition = null;
+  room.unanimousTries = 0;
   for (const p of room.players) p.voted = false;
+  hideVoteChips(room);
   const seats = connectedSeats(room);
   room.drawerSeat = seats[(room.round - 1) % seats.length] ?? 0;
   const drawer = room.players.find((p) => p.seat === room.drawerSeat);
@@ -592,6 +849,26 @@ export function drawCard(room: InternalRoom, playerId: string): string | null {
   return null;
 }
 
+function beginAfterReveal(room: InternalRoom) {
+  spawnVoteChips(room);
+  if (room.mode === 'predict') {
+    room.phase = 'predict';
+    room.phaseEndsAt = Date.now() + room.voteTimeLimit * 1000;
+    for (const p of room.players) p.voted = false;
+    systemChat(room, '친구 예측: 다음 자리 친구가 고를 쪽을 비밀로 고르세요.');
+    return;
+  }
+  beginVote(room);
+}
+
+function beginVote(room: InternalRoom) {
+  room.phase = 'vote';
+  room.phaseEndsAt = Date.now() + room.voteTimeLimit * 1000;
+  for (const p of room.players) p.voted = false;
+  hideVoteChips(room);
+  systemChat(room, '질문이 공개되었습니다. 비밀 투표를 진행합니다. 투표 칩은 선택이 공개되기 전에 내용을 보여 주지 않습니다.');
+}
+
 export function revealCurrentCard(room: InternalRoom) {
   if (!room.currentCard || room.currentCard.revealed) return;
   const q = room.currentCard.question || questionById(room.currentCard.cardId);
@@ -601,7 +878,8 @@ export function revealCurrentCard(room: InternalRoom) {
   room.currentCard.title = q.title;
   room.currentCard.optionA = q.optionA;
   room.currentCard.optionB = q.optionB;
-  room.currentCard.extra = q.extra;
+  room.condition = room.mode === 'condition' ? pickCondition(q.extra) : q.extra || null;
+  room.currentCard.extra = room.condition || undefined;
   room.currentCard.difficulty = q.difficulty;
   room.currentCard.packName = pack?.name;
   room.currentCard.index = Number(q.id.split('-')[1] || 0);
@@ -610,10 +888,30 @@ export function revealCurrentCard(room: InternalRoom) {
     obj.faceUp = true;
     obj.rotation = yawQuat(0, true);
     obj.locked = true;
+    obj.position = { ...CENTER, y: CARD_Y + 0.04 };
   }
-  room.phase = 'vote';
-  room.phaseEndsAt = Date.now() + room.voteTimeLimit * 1000;
-  systemChat(room, '질문이 공개되었습니다. 비밀 투표를 진행합니다.');
+  if (room.mode === 'condition' && room.condition) {
+    systemChat(room, `추가 조건: ${room.condition}`);
+  }
+  beginAfterReveal(room);
+}
+
+function nextPredictTarget(room: InternalRoom, playerId: string) {
+  const connected = room.players.filter((p) => p.connected).sort((a, b) => a.seat - b.seat);
+  const idx = connected.findIndex((p) => p.id === playerId);
+  if (idx < 0 || connected.length < 2) return connected[0];
+  return connected[(idx + 1) % connected.length];
+}
+
+export function castPredict(room: InternalRoom, playerId: string, choice: VoteChoice): string | null {
+  const p = findPlayer(room, playerId);
+  if (!p) return '플레이어가 없습니다.';
+  if (choice !== 'A' && choice !== 'B') return '잘못된 선택입니다.';
+  if (room.phase !== 'predict') return '지금은 예측 시간이 아닙니다.';
+  room.predictions[playerId] = choice;
+  p.voted = true;
+  if (room.players.filter((x) => x.connected).every((x) => x.voted)) beginVote(room);
+  return null;
 }
 
 export function castVote(room: InternalRoom, playerId: string, choice: VoteChoice, final = false): string | null {
@@ -624,6 +922,11 @@ export function castVote(room: InternalRoom, playerId: string, choice: VoteChoic
     if (room.phase !== 'vote') return '지금은 비밀 투표 시간이 아닙니다.';
     room.firstVotes[playerId] = choice;
     p.voted = true;
+    const chip = room.objects.find((o) => o.kind === 'votechip' && o.voteOwnerId === playerId);
+    if (chip && dist2(chip.position, BALLOT_HOME) < 0.22 * 0.22) {
+      chip.chipSide = choice;
+      chip.faceUp = false;
+    }
     if (room.players.filter((x) => x.connected).every((x) => x.voted)) beginReveal(room);
     return null;
   }
@@ -640,6 +943,24 @@ function beginReveal(room: InternalRoom) {
   systemChat(room, '곧 투표를 공개합니다.');
 }
 
+function predictionReveal(room: InternalRoom, votes: Record<string, VoteChoice>) {
+  if (room.mode !== 'predict') return undefined;
+  return room.players.filter((p) => p.connected).map((p) => {
+    const target = nextPredictTarget(room, p.id);
+    const guess = room.predictions[p.id] || 'A';
+    const actual = target ? votes[target.id] || null : null;
+    return {
+      playerId: p.id,
+      nickname: p.nickname,
+      targetId: target?.id || '',
+      targetName: target?.nickname || '친구',
+      guess,
+      actual,
+      correct: Boolean(actual && guess === actual),
+    };
+  });
+}
+
 export function finishReveal(room: InternalRoom) {
   if (room.phase !== 'reveal') return;
   const connected = room.players.filter((p) => p.connected);
@@ -649,16 +970,25 @@ export function finishReveal(room: InternalRoom) {
   const counts = { A: votes.filter((v) => v.choice === 'A').length, B: votes.filter((v) => v.choice === 'B').length };
   const unanimous = votes.length > 0 && (counts.A === 0 || counts.B === 0);
   const minority: VoteChoice | null = unanimous ? null : counts.A === counts.B ? null : counts.A < counts.B ? 'A' : 'B';
-  room.reveal = { votes, counts, unanimous, minority };
+  room.reveal = { votes, counts, unanimous, minority, predictions: predictionReveal(room, room.firstVotes) };
   room.phase = 'discuss';
   room.phaseEndsAt = Date.now() + room.discussTimeLimit * 1000;
+  room.debateSpoke = {};
   for (const p of room.players) p.voted = false;
-  systemChat(room, `공개: A ${counts.A} · B ${counts.B}${unanimous ? ' · 만장일치' : ''}`);
+  revealVoteChips(room, room.firstVotes);
+  const extra = room.mode === 'persuade' ? ' · 서로를 설득해 보세요' : room.mode === 'forced' ? ' · 모두 변론해야 합니다' : '';
+  systemChat(room, `공개: A ${counts.A} · B ${counts.B}${unanimous ? ' · 만장일치' : ''}${extra}`);
+}
+
+function debateComplete(room: InternalRoom) {
+  if (room.mode !== 'forced') return true;
+  return room.players.filter((p) => p.connected).every((p) => room.debateSpoke[p.id] || p.practice);
 }
 
 export function endDiscuss(room: InternalRoom, playerId: string): string | null {
   if (room.phase !== 'discuss') return '토론 중이 아닙니다.';
   if (playerId !== room.hostId) return '방장만 토론을 끝낼 수 있습니다.';
+  if (!debateComplete(room)) return '강제 변론 모드에서는 모두가 한 마디 이상 말해야 합니다.';
   beginFinal(room);
   return null;
 }
@@ -667,7 +997,16 @@ function beginFinal(room: InternalRoom) {
   room.phase = 'final_vote';
   room.phaseEndsAt = Date.now() + room.voteTimeLimit * 1000;
   for (const p of room.players) p.voted = false;
-  systemChat(room, '최종 투표를 진행합니다. 처음과 달라져도 됩니다.');
+  hideVoteChips(room);
+  systemChat(room, room.mode === 'persuade' ? '최종 투표입니다. 설득되어 마음이 바뀌어도 됩니다.' : '최종 투표를 진행합니다. 처음과 달라져도 됩니다.');
+}
+
+function winnerOf(mode: GameMode, counts: { A: number; B: number }): VoteChoice | 'tie' | null {
+  if (mode !== 'minority' && mode !== 'majority') return null;
+  if (counts.A === counts.B) return 'tie';
+  if (mode === 'majority') return counts.A > counts.B ? 'A' : 'B';
+  if (counts.A === 0 || counts.B === 0) return null;
+  return counts.A < counts.B ? 'A' : 'B';
 }
 
 export function finishFinal(room: InternalRoom) {
@@ -679,10 +1018,36 @@ export function finishFinal(room: InternalRoom) {
     return { playerId: p.id, nickname: p.nickname, color: p.color, first, final: fin, changed: first !== fin };
   });
   const counts = { A: votes.filter((v) => v.final === 'A').length, B: votes.filter((v) => v.final === 'B').length };
-  room.finalReveal = { votes, counts, changedCount: votes.filter((v) => v.changed).length };
+  const unanimous = votes.length > 0 && (counts.A === 0 || counts.B === 0);
+  if (room.mode === 'unanimous' && !unanimous && room.unanimousTries < 2) {
+    room.unanimousTries += 1;
+    room.phase = 'discuss';
+    room.phaseEndsAt = Date.now() + room.discussTimeLimit * 1000;
+    room.debateSpoke = {};
+    for (const p of room.players) p.voted = false;
+    revealVoteChips(room, Object.fromEntries(votes.map((v) => [v.playerId, v.final])));
+    systemChat(room, `아직 만장일치가 아닙니다. 다시 토론합니다. (${room.unanimousTries}/2)`);
+    return;
+  }
+  const winner = winnerOf(room.mode, counts);
+  let modeNote = '';
+  if (room.mode === 'minority') {
+    modeNote = winner === 'tie' ? '소수결 · 동점' : winner ? `소수결 승자 ${winner}` : '소수결 · 모두 같은 쪽이라 소수 의견이 없습니다';
+  }
+  if (room.mode === 'majority') modeNote = winner === 'tie' ? '다수결 · 동점' : `다수결 승자 ${winner}`;
+  if (room.mode === 'persuade') modeNote = `설득으로 마음이 바뀐 사람 ${votes.filter((v) => v.changed).length}명`;
+  if (room.mode === 'unanimous') modeNote = unanimous ? '만장일치 성공' : '만장일치에 이르지 못했습니다';
+  if (room.mode === 'predict' && room.reveal?.predictions) {
+    const hit = room.reveal.predictions.filter((p) => p.correct).length;
+    modeNote = `친구 예측 적중 ${hit}/${room.reveal.predictions.length}`;
+  }
+  if (room.mode === 'condition' && room.condition) modeNote = `조건: ${room.condition}`;
+  if (room.mode === 'forced') modeNote = '강제 변론 라운드가 끝났습니다.';
+  room.finalReveal = { votes, counts, changedCount: votes.filter((v) => v.changed).length, winner, modeNote };
   room.phase = 'round_end';
   room.phaseEndsAt = null;
-  systemChat(room, `최종: A ${counts.A} · B ${counts.B} · 의견 변경 ${room.finalReveal.changedCount}명`);
+  revealVoteChips(room, Object.fromEntries(votes.map((v) => [v.playerId, v.final])));
+  systemChat(room, `최종: A ${counts.A} · B ${counts.B} · 의견 변경 ${room.finalReveal.changedCount}명${modeNote ? ` · ${modeNote}` : ''}`);
 }
 
 export function nextRound(room: InternalRoom, playerId: string): string | null {
@@ -709,15 +1074,22 @@ export function tidyObjects(room: InternalRoom) {
     if (obj.used) continue;
     obj.position = { ...obj.home };
     obj.rotation = obj.kind === 'card' ? yawQuat(0, obj.faceUp) : { ...IDENTITY_QUAT };
+    obj.linvel = { x: 0, y: 0, z: 0 };
+    obj.angvel = { x: 0, y: 0, z: 0 };
+    obj.simBy = null;
   }
 }
 
 export function shuffleLooseCards(room: InternalRoom, playerId: string) {
   const loose = room.objects.filter((o) => o.kind === 'card' && !o.locked && !o.used && o.id !== room.currentCard?.objectId);
-  loose.forEach((card, i) => {
-    card.position = clampToTable(vec3((Math.random() - 0.5) * 0.9, CARD_Y + 0.02, 0.35 + (Math.random() - 0.5) * 0.3));
-    card.rotation = yawQuat((Math.random() - 0.5) * 0.8, card.faceUp);
+  loose.forEach((card) => {
+    card.position = clampToTable(vec3((Math.random() - 0.5) * 0.9, CARD_Y + 0.08 + Math.random() * 0.06, 0.35 + (Math.random() - 0.5) * 0.3), CARD_Y + 0.1);
+    card.rotation = yawQuat((Math.random() - 0.5) * 0.8, Math.random() > 0.5 ? card.faceUp : !card.faceUp);
+    card.faceUp = card.rotation && Math.random() > 0.45 ? card.faceUp : !card.faceUp;
+    card.linvel = { x: (Math.random() - 0.5) * 1.4, y: 0.6 + Math.random() * 0.5, z: (Math.random() - 0.5) * 1.4 };
+    card.angvel = { x: (Math.random() - 0.5) * 8, y: (Math.random() - 0.5) * 6, z: (Math.random() - 0.5) * 8 };
     card.ownerId = null;
+    card.simBy = playerId;
   });
   const p = findPlayer(room, playerId);
   systemChat(room, `${p?.nickname ?? '누군가'} 님이 카드를 섞었습니다.`);
@@ -726,15 +1098,78 @@ export function shuffleLooseCards(room: InternalRoom, playerId: string) {
 export function gatherCards(room: InternalRoom) {
   const loose = room.objects.filter((o) => o.kind === 'card' && !o.locked && !o.used && o.id !== room.currentCard?.objectId);
   loose.forEach((card, i) => {
-    card.position = vec3(-0.2 + (i % 3) * 0.02, CARD_Y + 0.012 * i, 0.4);
+    card.position = vec3(-0.2 + (i % 3) * 0.02, CARD_Y + 0.02 + 0.014 * i, 0.4);
+    card.linvel = { x: 0, y: 0, z: 0 };
+    card.angvel = { x: 0, y: 0, z: 0 };
     card.ownerId = null;
+    card.simBy = null;
   });
 }
 
+export function rollDice(room: InternalRoom, playerId: string, value?: number): string | null {
+  const dice = room.objects.find((o) => o.kind === 'dice');
+  if (!dice) return '주사위가 없습니다.';
+  if (dice.ownerId && dice.ownerId !== playerId) return '다른 플레이어가 주사위를 들고 있습니다.';
+  const face = value && value >= 1 && value <= 6 ? Math.floor(value) : 1 + Math.floor(Math.random() * 6);
+  dice.diceValue = face;
+  dice.position = { ...dice.position, y: CARD_Y + 0.12 };
+  dice.linvel = { x: (Math.random() - 0.5) * 1.2, y: 1.4, z: (Math.random() - 0.5) * 1.2 };
+  dice.angvel = { x: 8 + Math.random() * 6, y: 6 + Math.random() * 6, z: 7 + Math.random() * 5 };
+  dice.simBy = playerId;
+  const p = findPlayer(room, playerId);
+  room.dice = { value: face, playerId, nickname: p?.nickname || '누군가', at: Date.now() };
+  systemChat(room, `${p?.nickname ?? '누군가'} 님이 주사위를 굴려 ${face}이(가) 나왔습니다.`);
+  return null;
+}
+
+export function applyPrank(room: InternalRoom, playerId: string, kind: string): string | null {
+  if (!room.pranksEnabled) return '방장이 장난을 꺼 두었습니다.';
+  const now = Date.now();
+  if ((room.lastReactionAt[playerId] || 0) + 2500 > now) return '잠시 뒤에 다시 할 수 있습니다.';
+  room.lastReactionAt[playerId] = now;
+  if (kind === 'toss') {
+    shuffleLooseCards(room, playerId);
+  } else if (kind === 'scatter') {
+    for (const obj of room.objects) {
+      if (obj.kind !== 'chip') continue;
+      obj.position = clampToTable(vec3((Math.random() - 0.5) * 1.1, CARD_Y + 0.08, (Math.random() - 0.5) * 1.1), CARD_Y + 0.08);
+      obj.linvel = { x: (Math.random() - 0.5) * 1.6, y: 0.8, z: (Math.random() - 0.5) * 1.6 };
+      obj.angvel = { x: Math.random() * 6, y: Math.random() * 4, z: Math.random() * 6 };
+      obj.simBy = playerId;
+    }
+  }
+  const p = findPlayer(room, playerId);
+  systemChat(room, `${p?.nickname ?? '누군가'} 님이 장난을 쳤습니다.`);
+  return null;
+}
+
+export function noteReaction(room: InternalRoom, playerId: string, prank: boolean): string | null {
+  const now = Date.now();
+  const wait = prank ? 2500 : 1200;
+  if ((room.lastReactionAt[playerId] || 0) + wait > now) return '잠시 뒤에 다시 할 수 있습니다.';
+  if (prank && !room.pranksEnabled) return '방장이 장난을 꺼 두었습니다.';
+  room.lastReactionAt[playerId] = now;
+  return null;
+}
+
 export function tickRoom(room: InternalRoom, now = Date.now()) {
+  for (const obj of room.objects) {
+    if (obj.ownerId) continue;
+    if (obj.kind === 'card' && room.currentCard && obj.id === room.currentCard.objectId) continue;
+    if (obj.used || obj.kind === 'pack' || obj.kind === 'deck' || obj.kind === 'discard' || obj.kind === 'prop') continue;
+    returnIfOffTable(obj);
+  }
   if (!room.phaseEndsAt || now < room.phaseEndsAt) return false;
   if (room.phase === 'shuffle') {
     finishShuffle(room);
+    return true;
+  }
+  if (room.phase === 'predict') {
+    for (const p of room.players.filter((x) => x.connected && !room.predictions[x.id])) {
+      room.predictions[p.id] = Math.random() > 0.5 ? 'A' : 'B';
+      p.voted = true;
+    }
+    beginVote(room);
     return true;
   }
   if (room.phase === 'vote') {
@@ -750,6 +1185,11 @@ export function tickRoom(room: InternalRoom, now = Date.now()) {
     return true;
   }
   if (room.phase === 'discuss') {
+    if (room.mode === 'forced') {
+      for (const p of room.players.filter((x) => x.connected && !room.debateSpoke[x.id])) {
+        addChat(room, p.id, '시간 안에 짧게 입장을 말합니다.');
+      }
+    }
     beginFinal(room);
     return true;
   }
@@ -784,6 +1224,14 @@ export function botAct(room: InternalRoom) {
       changed = true;
     }
   }
+  if (room.phase === 'predict') {
+    for (const b of bots) {
+      if (!room.predictions[b.id]) {
+        castPredict(room, b.id, Math.random() > 0.5 ? 'A' : 'B');
+        changed = true;
+      }
+    }
+  }
   if (room.phase === 'vote') {
     for (const b of bots) {
       if (!room.firstVotes[b.id]) {
@@ -813,7 +1261,14 @@ export function botAct(room: InternalRoom) {
   return changed;
 }
 
-export function makePlayer(opts: { id: string; nickname: string; color: string; avatar: number; seat?: number; practice?: boolean }): InternalPlayer {
+export function makePlayer(opts: {
+  id: string;
+  nickname: string;
+  color: string;
+  avatar: AvatarLook | number;
+  seat?: number;
+  practice?: boolean;
+}): InternalPlayer {
   return {
     id: opts.id,
     nickname: opts.nickname.slice(0, 12) || '손님',
@@ -822,12 +1277,16 @@ export function makePlayer(opts: { id: string; nickname: string; color: string; 
     ready: Boolean(opts.practice),
     connected: true,
     voted: false,
-    avatar: opts.avatar,
+    avatar: normalizeAvatar(opts.avatar ?? DEFAULT_AVATAR),
     isHost: false,
     practice: opts.practice,
+    muted: true,
+    speaking: false,
   };
 }
 
 export function personalChipHome(room: InternalRoom, seat: number) {
   return personalArea(seat, room.maxPlayers);
 }
+
+export { separateCards };
