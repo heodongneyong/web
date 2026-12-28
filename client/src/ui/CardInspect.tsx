@@ -101,7 +101,11 @@ export function CardInspect({ temporary = false }: { temporary?: boolean }) {
   const front = hidden
     ? cardFrontTexture({ title: '', optionA: '', optionB: '', packId: obj.packId || 'mild' }, true)
     : cardFrontTexture(revealed && current ? current : q || { title: '', optionA: '', optionB: '', packId: 'mild' });
-  const canVote = !temporary && Boolean(revealed && (room?.phase === 'vote' || room?.phase === 'final_vote'));
+  const canVote = !temporary && Boolean(revealed && (room?.phase === 'vote' || room?.phase === 'final_vote' || room?.phase === 'predict'));
+  const sendChoice = (choice: VoteChoice) => {
+    if (room?.phase === 'predict') socket.emit('predict', choice);
+    else socket.emit('vote', { choice, final: room?.phase === 'final_vote' });
+  };
 
   return (
     <div
@@ -145,8 +149,8 @@ export function CardInspect({ temporary = false }: { temporary?: boolean }) {
         <div className="mt-3 flex flex-wrap justify-center gap-2" onClick={(e) => e.stopPropagation()}>
           {canVote ? (
             <>
-              <button className="pick-btn bg-[#4f7fe0] text-white" data-testid="detail-vote-a" onClick={() => socket.emit('vote', { choice: 'A' as VoteChoice, final: room?.phase === 'final_vote' })}>A 선택</button>
-              <button className="pick-btn bg-[#e06b5c] text-white" data-testid="detail-vote-b" onClick={() => socket.emit('vote', { choice: 'B' as VoteChoice, final: room?.phase === 'final_vote' })}>B 선택</button>
+              <button className="pick-btn bg-[#4f7fe0] text-white" data-testid="detail-vote-a" onClick={() => sendChoice('A')}>{room?.phase === 'predict' ? 'A로 예측' : 'A 선택'}</button>
+              <button className="pick-btn bg-[#e06b5c] text-white" data-testid="detail-vote-b" onClick={() => sendChoice('B')}>{room?.phase === 'predict' ? 'B로 예측' : 'B 선택'}</button>
             </>
           ) : null}
           <button className="pick-btn bg-[#ddd3c4] text-[#1b1d27]" disabled title="즐겨찾기는 이후 단계에서 제공됩니다">즐겨찾기 · 준비 중</button>

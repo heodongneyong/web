@@ -113,6 +113,10 @@ export function CameraRig({ living }: { living: boolean }) {
       desired.current.z *= 0.35 / (r || 1);
     }
     camera.position.lerp(desired.current, 1 - Math.exp(-dt * 4.2));
+    if (useRoom.getState().shakeUntil > Date.now()) {
+      camera.position.x += Math.sin(state.clock.elapsedTime * 42) * 0.035;
+      camera.position.y += Math.cos(state.clock.elapsedTime * 37) * 0.02;
+    }
     camera.lookAt(target.current);
   });
 

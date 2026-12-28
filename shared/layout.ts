@@ -44,6 +44,14 @@ export const DECK_HOME = vec3(0.28, CARD_Y + 0.02, -0.08);
 export const DISCARD_HOME = vec3(0.72, CARD_Y, 0.22);
 export const DICE_HOME = vec3(-0.62, CARD_Y + 0.04, 0.38);
 export const CHIP_STACK = vec3(-0.78, CARD_Y, -0.28);
+export const BALLOT_HOME = vec3(0.02, CARD_Y + 0.03, -0.42);
+export const SIDE_A_HOME = vec3(-0.42, CARD_Y + 0.02, -0.02);
+export const SIDE_B_HOME = vec3(0.42, CARD_Y + 0.02, -0.02);
+
+export function voteChipHome(seat: number, maxPlayers: number): Vec3 {
+  const area = personalArea(seat, maxPlayers);
+  return vec3(area.x, CARD_Y + 0.02, area.z);
+}
 
 export const PACK_SELECT_RADIUS = 0.48;
 

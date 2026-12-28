@@ -1,104 +1,24 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { PACKS, PACK_BY_ID, PHASE_LABEL, questionById, sampleQuestions, type VoteChoice } from '@pickside/shared';
+import { MODE_LABEL, PACKS, PACK_BY_ID, PHASE_LABEL, REACTIONS, sampleQuestions } from '@pickside/shared';
 import { socket } from '../net/socket';
+import { applyLocalThrow } from '../scene/bodies';
 import { useLocal } from '../store/local';
 import { useRoom } from '../store/room';
 import { useSession } from '../store/session';
-
-export function CardDetail() {
-  return null;
-}
-
-function LegacyCardDetail() {
-  const detail = useLocal((s) => s.detail);
-  const close = useLocal((s) => s.closeDetail);
-  const room = useRoom((s) => s.room);
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
-  const [zoom, setZoom] = useState(1);
-
-  const obj = room?.objects.find((o) => o.id === detail?.objectId);
-  const current = room?.currentCard;
-  const isCurrent = Boolean(current && obj && current.objectId === obj.id);
-  const revealed = Boolean(isCurrent && current?.revealed);
-  const q = obj?.cardId ? questionById(obj.cardId) : undefined;
-  const faceDown = Boolean(obj && obj.kind === 'card' && !obj.faceUp);
-  const hidden = Boolean(isCurrent && !revealed) || faceDown;
-
-  useEffect(() => {
-    setZoom(1);
-    setTilt({ x: 0, y: 0 });
-  }, [detail?.objectId]);
-
-  useEffect(() => {
-    if (room?.phase === 'draw' || room?.phase === 'shuffle') close();
-  }, [room?.round, room?.phase, close]);
-
-  if (!detail || detail.kind !== 'card' || !obj) return null;
-
-  const pack = obj.packId ? PACK_BY_ID[obj.packId] : undefined;
-  const title = hidden ? '아직 공개되지 않은 카드' : revealed ? current?.title : q?.title;
-  const optionA = hidden ? '뒷면만 보입니다' : revealed ? current?.optionA : q?.optionA;
-  const optionB = hidden ? '내용을 볼 수 없습니다' : revealed ? current?.optionB : q?.optionB;
-  const extra = hidden ? undefined : revealed ? current?.extra : q?.extra;
-  const canVote = Boolean(revealed && (room?.phase === 'vote' || room?.phase === 'final_vote'));
-
-  const vote = (choice: VoteChoice) => {
-    socket.emit('vote', { choice, final: room?.phase === 'final_vote' });
-  };
-
-  return (
-    <div
-      className="absolute inset-0 z-40 flex items-center justify-center"
-      style={{ background: 'rgba(8,10,18,0.55)', backdropFilter: 'blur(6px)' }}
-      onClick={close}
-      data-testid="card-detail"
-    >
-      <motion.div
-        initial={{ opacity: 0, scale: 0.35, x: detail.origin.x - window.innerWidth / 2, y: detail.origin.y - window.innerHeight / 2 }}
-        animate={{ opacity: 1, scale: zoom, x: 0, y: 0, rotateX: tilt.y, rotateY: tilt.x }}
-        exit={{ opacity: 0, scale: 0.4 }}
-        transition={{ type: 'spring', stiffness: 160, damping: 20 }}
-        className="relative w-[min(520px,86vw)] rounded-[28px] bg-[#f6efe2] p-6 text-[#1b1d27] shadow-2xl"
-        style={{ height: '76vh', transformStyle: 'preserve-3d' }}
-        onClick={(e) => e.stopPropagation()}
-        onMouseMove={(e) => {
-          const r = (e.currentTarget as HTMLDivElement).getBoundingClientRect();
-          setTilt({ x: ((e.clientX - r.left) / r.width - 0.5) * 10, y: ((e.clientY - r.top) / r.height - 0.5) * -10 });
-        }}
-        onWheel={(e) => setZoom((z) => Math.min(1.25, Math.max(0.85, z - e.deltaY * 0.001)))}
-      >
-        <div className="flex items-center justify-between text-sm font-bold">
-          <span>{pack?.icon} {pack?.name || current?.packName || '카드'}</span>
-          <span>{hidden ? '' : `${current?.index || ''} · 난이도 ${current?.difficulty || q?.difficulty || '-'}`}</span>
-        </div>
-        <h2 className="mt-6 text-center text-2xl font-bold leading-snug">{title}</h2>
-        <div className="mt-8 grid gap-4">
-          <div className="rounded-2xl bg-[#4f7fe0] p-4 text-white">
-            <div className="text-xs opacity-80">선택지 A</div>
-            <div className="mt-1 text-lg font-bold leading-snug">{optionA}</div>
-          </div>
-          <div className="text-center text-sm font-bold tracking-[0.3em] text-[#6b4226]">VS</div>
-          <div className="rounded-2xl bg-[#e06b5c] p-4 text-white">
-            <div className="text-xs opacity-80">선택지 B</div>
-            <div className="mt-1 text-lg font-bold leading-snug">{optionB}</div>
-          </div>
-        </div>
-        {extra ? <p className="mt-4 text-center text-sm text-[#5a4636]">추가 조건 · {extra}</p> : null}
-        <div className="absolute inset-x-6 bottom-6 flex flex-wrap justify-center gap-2">
-          {canVote ? (
-            <>
-              <button className="pick-btn bg-[#4f7fe0] text-white" onClick={() => vote('A')} data-testid="detail-vote-a">A 선택</button>
-              <button className="pick-btn bg-[#e06b5c] text-white" onClick={() => vote('B')} data-testid="detail-vote-b">B 선택</button>
-            </>
-          ) : null}
-          <button className="pick-btn bg-[#ddd3c4]" disabled title="즐겨찾기는 이후 단계에서 제공됩니다">즐겨찾기 · 준비 중</button>
-          <button className="pick-btn bg-[#1b1d27] text-white" onClick={close} data-testid="detail-close">닫기</button>
-        </div>
-      </motion.div>
-    </div>
-  );
-}
+import {
+  getPeerMute,
+  getPeerVolume,
+  isMicMuted,
+  isPushToTalk,
+  setMicMuted,
+  setPeerMute,
+  setPeerVolume,
+  setPushToTalk,
+  setPttHeld,
+  testMic,
+  voiceFailed,
+} from '../voice/rtc';
 
 export function PackDetail() {
   const detail = useLocal((s) => s.detail);
@@ -227,12 +147,73 @@ export function ChatPanel() {
   );
 }
 
+function VoiceDock() {
+  const room = useRoom((s) => s.room);
+  const session = useSession();
+  const [, bump] = useState(0);
+  const [note, setNote] = useState('');
+  useEffect(() => {
+    const t = window.setInterval(() => bump((n) => n + 1), 400);
+    return () => window.clearInterval(t);
+  }, []);
+  if (!room) return null;
+  if (!room.voiceEnabled || room.solo) {
+    return <div className="glass rounded-xl px-3 py-2 text-xs text-white/60" data-testid="voice-off">음성 채팅 꺼짐 · 채팅은 사용 가능</div>;
+  }
+  return (
+    <div className="glass w-[220px] rounded-xl px-3 py-2 text-xs" data-testid="voice-panel">
+      <div className="mb-1 font-bold text-[#d4b15a]">음성 · 입장 시 음소거</div>
+      <div className="flex flex-wrap gap-1">
+        <button className="rounded-full bg-white/10 px-2 py-1" data-testid="mic-toggle" onClick={() => setMicMuted(!isMicMuted()).then(() => bump((n) => n + 1))}>
+          {isMicMuted() ? '마이크 켜기' : '마이크 끄기'}
+        </button>
+        <button className="rounded-full bg-white/10 px-2 py-1" data-testid="ptt-toggle" onClick={() => { setPushToTalk(!isPushToTalk()); bump((n) => n + 1); }}>
+          {isPushToTalk() ? '누르고 말하기 켜짐' : '누르고 말하기'}
+        </button>
+        <button
+          className="rounded-full bg-white/10 px-2 py-1"
+          data-testid="ptt-hold"
+          onPointerDown={() => setPttHeld(true)}
+          onPointerUp={() => setPttHeld(false)}
+        >
+          T 누르기
+        </button>
+        <button className="rounded-full bg-white/10 px-2 py-1" data-testid="mic-test-hud" onClick={async () => setNote(await testMic())}>마이크 시험</button>
+      </div>
+      {room.players.filter((p) => p.id !== session.playerId && !p.practice).map((p) => (
+        <div key={p.id} className="mt-2">
+          <div className="flex items-center justify-between">
+            <span>{p.nickname}</span>
+            <button data-testid={`mute-${p.id}`} onClick={() => { setPeerMute(p.id, !getPeerMute(p.id)); bump((n) => n + 1); }}>
+              {getPeerMute(p.id) ? '소리 켜기' : '이 사람 음소거'}
+            </button>
+          </div>
+          <input
+            data-testid={`vol-${p.id}`}
+            className="w-full"
+            type="range"
+            min={0}
+            max={1}
+            step={0.05}
+            value={getPeerVolume(p.id)}
+            onChange={(e) => { setPeerVolume(p.id, Number(e.target.value)); bump((n) => n + 1); }}
+          />
+        </div>
+      ))}
+      {note ? <p className="mt-1 text-[#d4b15a]">{note}</p> : null}
+      {voiceFailed() ? <p className="mt-1 text-[#e06b5c]">{voiceFailed()} 채팅은 됩니다.</p> : null}
+    </div>
+  );
+}
+
 export function Hud() {
   const room = useRoom((s) => s.room);
+  const shakeUntil = useRoom((s) => s.shakeUntil);
   const session = useSession();
   const local = useLocal();
   const me = room?.players.find((p) => p.id === session.playerId);
   const [now, setNow] = useState(Date.now());
+  const [reactOpen, setReactOpen] = useState(false);
   useEffect(() => {
     const t = window.setInterval(() => setNow(Date.now()), 250);
     return () => window.clearInterval(t);
@@ -246,6 +227,8 @@ export function Hud() {
     await navigator.clipboard.writeText(`${room.code} ${link}`);
   };
 
+  const phaseLabel = room.mode === 'persuade' && room.phase === 'discuss' ? '설득' : PHASE_LABEL[room.phase];
+
   return (
     <>
       <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-start justify-between p-4">
@@ -253,13 +236,16 @@ export function Hud() {
           <div className="font-bold text-[#d4b15a]">PickSide</div>
           <div>{room.name}</div>
           <div>초대 코드 {room.code} · {room.players.length}/{room.maxPlayers}</div>
+          <div data-testid="mode-label">모드 {MODE_LABEL[room.mode]}</div>
           {room.solo ? <div className="text-[#f2a0b8]">혼자 연습 · 연습 상대와 진행</div> : null}
           <button className="mt-1 text-xs underline" onClick={copyCode}>초대 링크 복사</button>
         </div>
         <div className="glass rounded-2xl px-4 py-3 text-center text-sm">
           <div>{room.round ? `${room.round}라운드` : '대기 중'}</div>
-          <div className="font-bold">{PHASE_LABEL[room.phase]}</div>
+          <div className="font-bold">{phaseLabel}</div>
           <div>{remain !== null ? `남은 시간 ${remain}초` : packNames || '카드팩을 골라 주세요'}</div>
+          {room.condition ? <div className="mt-1 text-xs text-[#d4b15a]" data-testid="condition-text">조건 · {room.condition}</div> : null}
+          {room.dice ? <div className="mt-1 text-xs" data-testid="dice-result">주사위 {room.dice.value} · {room.dice.nickname}</div> : null}
         </div>
         <div className="glass pointer-events-auto flex gap-2 rounded-2xl px-3 py-2 text-sm">
           <button onClick={() => session.setSettings(true)}>환경설정</button>
@@ -312,6 +298,12 @@ export function Hud() {
             )}
           </>
         )}
+        {room.phase === 'predict' && (
+          <>
+            <button className="pick-btn bg-[#4f7fe0] text-white" data-testid="predict-a" onClick={() => socket.emit('predict', 'A')}>A로 예측</button>
+            <button className="pick-btn bg-[#e06b5c] text-white" data-testid="predict-b" onClick={() => socket.emit('predict', 'B')}>B로 예측</button>
+          </>
+        )}
         {(room.phase === 'vote' || room.phase === 'final_vote') && (
           <>
             <button className="pick-btn bg-[#4f7fe0] text-white" data-testid="vote-a" onClick={() => socket.emit('vote', { choice: 'A', final: room.phase === 'final_vote' })}>A</button>
@@ -320,27 +312,64 @@ export function Hud() {
         )}
         {room.phase === 'reveal' && <div className="glass rounded-full px-4 py-2">공개까지 {remain ?? 3}</div>}
         {room.phase === 'discuss' && me.isHost && (
-          <button className="pick-btn bg-[#d4b15a] text-[#1b1d27]" data-testid="end-discuss" onClick={() => socket.emit('end_discuss')}>토론 종료</button>
+          <button className="pick-btn bg-[#d4b15a] text-[#1b1d27]" data-testid="end-discuss" onClick={() => socket.emit('end_discuss')}>
+            {room.mode === 'forced' ? '변론 확인 후 종료' : '토론 종료'}
+          </button>
         )}
         {room.phase === 'round_end' && me.isHost && (
           <button className="pick-btn bg-[#d4b15a] text-[#1b1d27]" data-testid="next-round" onClick={() => socket.emit('next_round')}>다음 라운드</button>
         )}
       </div>
 
-      <div className="absolute bottom-4 right-4 z-20 flex flex-col gap-2">
+      <div className="absolute bottom-4 right-4 z-20 flex max-h-[70vh] flex-col items-end gap-2 overflow-y-auto">
+        <VoiceDock />
+        <button
+          className="glass rounded-xl px-3 py-2 text-sm"
+          data-testid="roll-dice"
+          onClick={() => {
+            socket.emit('roll_dice');
+            applyLocalThrow('dice-1', { x: 0.35, y: 1.7, z: 0.25 }, { x: 11, y: 8, z: 9 });
+          }}
+        >
+          주사위 굴리기
+        </button>
         <button className="glass rounded-xl px-3 py-2 text-sm" onClick={() => local.cycleCamera()}>카메라 전환</button>
         <button className="glass rounded-xl px-3 py-2 text-sm" onClick={() => socket.emit('tidy')}>오브젝트 정리</button>
-        <div className="glass rounded-xl px-3 py-2 text-xs text-white/60">주사위·칩 · 조작 준비 중</div>
-        <div className="glass rounded-xl px-3 py-2 text-xs text-white/60">리액션 · 준비 중</div>
+        <button className="glass rounded-xl px-3 py-2 text-sm" data-testid="react-open" onClick={() => setReactOpen((v) => !v)}>리액션</button>
+        {reactOpen ? (
+          <div className="glass flex max-w-[240px] flex-wrap gap-1 rounded-xl p-2" data-testid="react-panel">
+            {REACTIONS.filter((r) => !r.prank || room.pranksEnabled).map((r) => (
+              <button
+                key={r.id}
+                data-testid={`react-${r.id}`}
+                className="rounded-full bg-white/10 px-2 py-1 text-sm"
+                onClick={() => socket.emit('react', { kind: r.id, prank: r.prank })}
+              >
+                {r.emoji} {r.label}
+              </button>
+            ))}
+            {!room.pranksEnabled ? <div className="w-full text-xs text-white/60">방장이 장난을 껐습니다</div> : null}
+          </div>
+        ) : null}
+        {room.phase === 'lobby' && me.isHost ? (
+          <div className="glass rounded-xl px-3 py-2 text-xs">
+            <button data-testid="toggle-pranks" onClick={() => socket.emit('room_flags', { pranksEnabled: !room.pranksEnabled })}>
+              {room.pranksEnabled ? '장난 끄기' : '장난 켜기'}
+            </button>
+          </div>
+        ) : null}
       </div>
 
-      {room.reveal && room.phase !== 'vote' && room.phase !== 'draw' ? (
+      {room.reveal && room.phase !== 'vote' && room.phase !== 'draw' && room.phase !== 'predict' ? (
         <div className="glass absolute left-1/2 top-24 z-10 w-[min(420px,80vw)] -translate-x-1/2 rounded-2xl p-4 text-sm" data-testid="reveal-panel">
           <div className="font-bold">투표 결과 · A {room.reveal.counts.A} / B {room.reveal.counts.B}</div>
           {room.reveal.unanimous ? <div>만장일치</div> : null}
           {room.reveal.minority ? <div>소수 의견 {room.reveal.minority}</div> : null}
           {room.reveal.votes.map((v) => (
             <div key={v.playerId} style={{ color: v.color }}>{v.nickname} · {v.choice}</div>
+          ))}
+          {room.reveal.predictions?.map((p) => (
+            <div key={p.playerId}>{p.nickname} → {p.targetName} 예측 {p.guess} · {p.correct ? '적중' : '빗나감'}</div>
           ))}
         </div>
       ) : null}
@@ -349,6 +378,7 @@ export function Hud() {
         <div className="glass absolute left-1/2 top-24 z-10 w-[min(420px,80vw)] -translate-x-1/2 rounded-2xl p-4 text-sm" data-testid="final-panel">
           <div className="font-bold">최종 투표 · A {room.finalReveal.counts.A} / B {room.finalReveal.counts.B}</div>
           <div>의견 변경 {room.finalReveal.changedCount}명</div>
+          {room.finalReveal.modeNote ? <div data-testid="mode-note">{room.finalReveal.modeNote}</div> : null}
           {room.finalReveal.votes.map((v) => (
             <div key={v.playerId} style={{ color: v.color }}>
               {v.nickname} · {v.first} → {v.final}{v.changed ? ' · 변경' : ''}
@@ -372,7 +402,35 @@ export function Hud() {
               </button>
             );
           })}
-          <p className="mt-2 max-w-[220px] text-xs text-white/70">카드팩을 클릭해 고르거나, 드래그해 중앙에 놓으면 선택됩니다.</p>
+          <p className="mt-2 max-w-[220px] text-xs text-white/70">카드팩을 클릭해 고르거나, 드래그해 중앙에 놓으면 선택됩니다. 주사위와 칩은 집어서 던질 수 있습니다.</p>
+          <div className="mt-2 flex flex-wrap gap-1">
+            {(['body', 'hair', 'hat', 'accessory', 'skin'] as const).map((key) => (
+              <button
+                key={key}
+                className="rounded-full bg-white/10 px-2 py-1 text-xs"
+                data-testid={`lobby-avatar-${key}`}
+                onClick={() => {
+                  const next = { ...session.avatar, [key]: (session.avatar[key] + 1) % (key === 'hair' ? 5 : 4) };
+                  session.setAvatar(next);
+                  socket.emit('avatar', next);
+                }}
+              >
+                {key === 'body' ? '옷' : key === 'hair' ? '머리' : key === 'hat' ? '모자' : key === 'accessory' ? '장식' : '피부'} 바꾸기
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : null}
+
+      {shakeUntil > now ? (
+        <div className="glass absolute left-1/2 top-40 z-30 -translate-x-1/2 rounded-full px-4 py-2 text-sm" data-testid="prank-shake">
+          테이블이 흔들립니다
+        </div>
+      ) : null}
+
+      {room.phase === 'vote' || room.phase === 'final_vote' ? (
+        <div className="glass absolute right-4 top-28 z-10 max-w-[220px] rounded-xl px-3 py-2 text-xs" data-testid="vote-chip-hint">
+          내 투표 칩은 내용이 보이지 않습니다. 먼저 A 또는 B를 고른 뒤 칩을 투표함에 놓을 수 있습니다.
         </div>
       ) : null}
     </>

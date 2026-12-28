@@ -7,7 +7,9 @@ import { Server } from 'socket.io';
 import {
   addChat,
   addPlayer,
+  applyPrank,
   botAct,
+  castPredict,
   castVote,
   confirmAdult,
   consentAdult,
@@ -18,17 +20,24 @@ import {
   flipObject,
   gatherCards,
   grabObject,
+  isGameMode,
   makeCode,
   makePlayer,
   moveObject,
   nextRound,
+  noteReaction,
+  poseObject,
   publicRoom,
   releaseObject,
   removePlayer,
   revealCurrentCard,
+  rollDice,
   rotateObject,
+  setAvatar,
   setPackSelected,
   setReady,
+  setRoomFlags,
+  setVoiceState,
   shuffleLooseCards,
   sit,
   startGame,
@@ -37,7 +46,7 @@ import {
   uid,
   type InternalRoom,
 } from '../../shared/index.ts';
-import type { CreateRoomPayload, JoinRoomPayload, PackId, VoteChoice } from '../../shared/types.ts';
+import type { AvatarLook, CreateRoomPayload, GameMode, JoinRoomPayload, PackId, VoteChoice } from '../../shared/types.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PORT = Number(process.env.PORT || 3001);
@@ -54,9 +63,10 @@ const rooms = new Map<string, InternalRoom>();
 const roomsByCode = new Map<string, InternalRoom>();
 const socketRoom = new Map<string, string>();
 const socketPlayer = new Map<string, string>();
+const playerSocket = new Map<string, string>();
 
 app.get('/api/health', (_req, res) => {
-  res.json({ ok: true, rooms: rooms.size, phase: 1 });
+  res.json({ ok: true, rooms: rooms.size, phase: 2 });
 });
 
 app.get('/api/rooms', (_req, res) => {
@@ -68,6 +78,7 @@ app.get('/api/rooms', (_req, res) => {
       players: r.players.length,
       maxPlayers: r.maxPlayers,
       hasPassword: Boolean(r.password),
+      mode: r.mode,
     }));
   res.json(list);
 });
@@ -99,6 +110,12 @@ function error(socket: { emit: (ev: string, payload: unknown) => void }, message
   socket.emit('error_message', message);
 }
 
+function bindSocket(socketId: string, room: InternalRoom, playerId: string) {
+  socketRoom.set(socketId, room.code);
+  socketPlayer.set(socketId, playerId);
+  playerSocket.set(playerId, socketId);
+}
+
 io.on('connection', (socket) => {
   socket.on('create_room', (payload: CreateRoomPayload, ack?: (v: unknown) => void) => {
     try {
@@ -122,20 +139,22 @@ io.on('connection', (socket) => {
         discussTimeLimit: payload.discussTimeLimit || 60,
         host: player,
         code,
+        mode: isGameMode(payload.mode) ? payload.mode : 'normal',
+        voiceEnabled: payload.voiceEnabled !== false,
+        pranksEnabled: payload.pranksEnabled !== false,
       });
       rooms.set(room.id, room);
       roomsByCode.set(room.code, room);
       socket.join(room.code);
-      socketRoom.set(socket.id, room.code);
-      socketPlayer.set(socket.id, player.id);
+      bindSocket(socket.id, room, player.id);
       ack?.({ ok: true, playerId: player.id, room: publicRoom(room) });
       emitRoom(room);
-    } catch (e) {
+    } catch {
       ack?.({ ok: false, error: '방을 만들지 못했습니다.' });
     }
   });
 
-  socket.on('create_solo', (payload: { nickname: string; color: string; avatar: number }, ack?: (v: unknown) => void) => {
+  socket.on('create_solo', (payload: { nickname: string; color: string; avatar: AvatarLook | number; mode?: GameMode }, ack?: (v: unknown) => void) => {
     const nickname = String(payload.nickname || '').trim().slice(0, 12);
     if (!nickname) return ack?.({ ok: false, error: '닉네임을 입력해 주세요.' });
     const player = makePlayer({
@@ -158,12 +177,14 @@ io.on('connection', (socket) => {
       host: player,
       code,
       solo: true,
+      mode: isGameMode(payload.mode) ? payload.mode : 'normal',
+      voiceEnabled: false,
     });
     const bot = makePlayer({
       id: uid('bot'),
       nickname: '연습 상대',
       color: '#e07a5f',
-      avatar: 1,
+      avatar: { body: 1, hair: 2, hat: 0, accessory: 1, skin: 1 },
       seat: 1,
       practice: true,
     });
@@ -172,8 +193,7 @@ io.on('connection', (socket) => {
     rooms.set(room.id, room);
     roomsByCode.set(room.code, room);
     socket.join(room.code);
-    socketRoom.set(socket.id, room.code);
-    socketPlayer.set(socket.id, player.id);
+    bindSocket(socket.id, room, player.id);
     ack?.({ ok: true, playerId: player.id, room: publicRoom(room) });
     emitRoom(room);
   });
@@ -197,8 +217,7 @@ io.on('connection', (socket) => {
     const err = addPlayer(room, player);
     if (err) return ack?.({ ok: false, error: err });
     socket.join(room.code);
-    socketRoom.set(socket.id, room.code);
-    socketPlayer.set(socket.id, player.id);
+    bindSocket(socket.id, room, player.id);
     ack?.({ ok: true, playerId: player.id, room: publicRoom(room) });
     emitRoom(room);
   });
@@ -209,8 +228,7 @@ io.on('connection', (socket) => {
     if (!room || !player) return ack?.({ ok: false, error: '재접속할 방을 찾지 못했습니다.' });
     player.connected = true;
     socket.join(room.code);
-    socketRoom.set(socket.id, room.code);
-    socketPlayer.set(socket.id, player.id);
+    bindSocket(socket.id, room, player.id);
     ack?.({ ok: true, playerId: player.id, room: publicRoom(room) });
     emitRoom(room);
   });
@@ -228,6 +246,7 @@ io.on('connection', (socket) => {
     if (room && playerId) {
       removePlayer(room, playerId);
       socket.leave(room.code);
+      playerSocket.delete(playerId);
       if (room.players.filter((p) => !p.practice).length === 0) {
         rooms.delete(room.id);
         roomsByCode.delete(room.code);
@@ -246,6 +265,17 @@ io.on('connection', (socket) => {
 
   socket.on('sit', (seat: number) => withRoom((room, playerId) => {
     const err = sit(room, playerId, Number(seat));
+    if (err) error(socket, err);
+    emitRoom(room);
+  }));
+
+  socket.on('avatar', (avatar: AvatarLook) => withRoom((room, playerId) => {
+    setAvatar(room, playerId, avatar);
+    emitRoom(room);
+  }));
+
+  socket.on('room_flags', (flags: { voiceEnabled?: boolean; pranksEnabled?: boolean; mode?: GameMode }) => withRoom((room, playerId) => {
+    const err = setRoomFlags(room, playerId, flags || {});
     if (err) error(socket, err);
     emitRoom(room);
   }));
@@ -270,21 +300,56 @@ io.on('connection', (socket) => {
     emitRoom(room);
   }));
 
-  socket.on('move', (payload: { objectId: string; position: { x: number; y: number; z: number }; rotation?: { x: number; y: number; z: number; w: number } }) => {
+  socket.on('move', (payload: {
+    objectId: string;
+    position: { x: number; y: number; z: number };
+    rotation?: { x: number; y: number; z: number; w: number };
+    linvel?: { x: number; y: number; z: number };
+    angvel?: { x: number; y: number; z: number };
+  }) => {
     const room = roomOf(socket.id);
     const playerId = socketPlayer.get(socket.id);
     if (!room || !playerId) return;
-    moveObject(room, playerId, payload.objectId, payload.position, payload.rotation);
+    moveObject(room, playerId, payload.objectId, payload.position, payload.rotation, payload.linvel, payload.angvel);
     socket.to(room.code).emit('object_patch', {
       id: payload.objectId,
       position: payload.position,
       rotation: payload.rotation,
+      linvel: payload.linvel,
+      angvel: payload.angvel,
       ownerId: playerId,
     });
   });
 
-  socket.on('release', (payload: { objectId: string; position?: { x: number; y: number; z: number } }) => withRoom((room, playerId) => {
-    releaseObject(room, playerId, payload.objectId, payload.position);
+  socket.on('pose', (payload: {
+    objectId: string;
+    position: { x: number; y: number; z: number };
+    rotation?: { x: number; y: number; z: number; w: number };
+    linvel?: { x: number; y: number; z: number };
+    angvel?: { x: number; y: number; z: number };
+  }) => {
+    const room = roomOf(socket.id);
+    const playerId = socketPlayer.get(socket.id);
+    if (!room || !playerId || !payload?.objectId || !payload.position) return;
+    poseObject(room, playerId, payload.objectId, payload.position, payload.rotation, payload.linvel, payload.angvel);
+    socket.to(room.code).emit('object_patch', {
+      id: payload.objectId,
+      position: payload.position,
+      rotation: payload.rotation,
+      linvel: payload.linvel,
+      angvel: payload.angvel,
+      ownerId: null,
+    });
+  });
+
+  socket.on('release', (payload: {
+    objectId: string;
+    position?: { x: number; y: number; z: number };
+    rotation?: { x: number; y: number; z: number; w: number };
+    linvel?: { x: number; y: number; z: number };
+    angvel?: { x: number; y: number; z: number };
+  }) => withRoom((room, playerId) => {
+    releaseObject(room, playerId, payload.objectId, payload.position, payload.rotation, payload.linvel, payload.angvel);
     emitRoom(room);
   }));
 
@@ -331,6 +396,12 @@ io.on('connection', (socket) => {
     emitRoom(room);
   }));
 
+  socket.on('predict', (choice: VoteChoice) => withRoom((room, playerId) => {
+    const err = castPredict(room, playerId, choice);
+    if (err) error(socket, err);
+    emitRoom(room);
+  }));
+
   socket.on('vote', (payload: { choice: VoteChoice; final?: boolean }) => withRoom((room, playerId) => {
     const err = castVote(room, playerId, payload.choice, Boolean(payload.final));
     if (err) error(socket, err);
@@ -364,13 +435,59 @@ io.on('connection', (socket) => {
     emitRoom(room);
   }));
 
+  socket.on('roll_dice', (value?: number) => withRoom((room, playerId) => {
+    const err = rollDice(room, playerId, typeof value === 'number' ? value : undefined);
+    if (err) error(socket, err);
+    emitRoom(room);
+  }));
+
+  socket.on('react', (payload: { kind: string; prank?: boolean; targetId?: string }) => withRoom((room, playerId) => {
+    const kind = String(payload?.kind || '');
+    const prank = Boolean(payload?.prank);
+    if (prank) {
+      const err = applyPrank(room, playerId, kind);
+      if (err) return error(socket, err);
+    } else {
+      const err = noteReaction(room, playerId, false);
+      if (err) return error(socket, err);
+    }
+    io.to(room.code).emit('reaction', {
+      id: uid('rx'),
+      playerId,
+      kind,
+      prank,
+      targetId: payload?.targetId || null,
+      at: Date.now(),
+    });
+    emitRoom(room);
+  }));
+
+  socket.on('voice_state', (payload: { muted?: boolean; speaking?: boolean }) => withRoom((room, playerId) => {
+    setVoiceState(room, playerId, payload?.muted !== false, Boolean(payload?.speaking));
+    socket.to(room.code).emit('voice_state', { playerId, muted: payload?.muted !== false, speaking: Boolean(payload?.speaking) && payload?.muted === false });
+  }));
+
+  socket.on('voice_signal', (payload: { to: string; data: unknown }) => {
+    const room = roomOf(socket.id);
+    const playerId = socketPlayer.get(socket.id);
+    if (!room || !playerId || !payload?.to) return;
+    const targetSocket = playerSocket.get(payload.to);
+    if (!targetSocket) return;
+    io.to(targetSocket).emit('voice_signal', { from: playerId, data: payload.data });
+  });
+
   socket.on('disconnect', () => {
     const room = roomOf(socket.id);
     const playerId = socketPlayer.get(socket.id);
     if (room && playerId) {
       const player = findPlayer(room, playerId);
-      if (player) player.connected = false;
+      if (player) {
+        player.connected = false;
+        player.speaking = false;
+        player.muted = true;
+      }
       for (const obj of room.objects) if (obj.ownerId === playerId) obj.ownerId = null;
+      if (playerSocket.get(playerId) === socket.id) playerSocket.delete(playerId);
       const humans = room.players.filter((p) => !p.practice && p.connected);
       if (humans.length === 0) {
         setTimeout(() => {

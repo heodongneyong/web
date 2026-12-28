@@ -1,11 +1,15 @@
 import { useThree } from '@react-three/fiber';
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
-import { CARD_Y, clampToTable } from '@pickside/shared';
+import { CARD_Y } from '@pickside/shared';
+import { playSfx } from '../audio/sfx';
 import { socket } from '../net/socket';
 import { useLocal } from '../store/local';
 import { useRoom } from '../store/room';
 import { useSession } from '../store/session';
+import { applyLocalThrow } from './bodies';
+import { diceValueFromQuat, heldTarget, readPose } from './physics';
+import { setPttHeld } from '../voice/rtc';
 
 const DRAG_PX = 5;
 
@@ -13,10 +17,11 @@ export function Interaction() {
   const { camera, gl, scene } = useThree();
   const raycaster = useRef(new THREE.Raycaster());
   const pointer = useRef(new THREE.Vector2());
-  const plane = useRef(new THREE.Plane(new THREE.Vector3(0, 1, 0), -CARD_Y));
+  const plane = useRef(new THREE.Plane(new THREE.Vector3(0, 1, 0), -(CARD_Y + 0.05)));
   const hitPoint = useRef(new THREE.Vector3());
   const down = useRef<{ x: number; y: number; id: string | null; dragged: boolean } | null>(null);
   const lastSend = useRef(0);
+  const trail = useRef<{ t: number; x: number; y: number; z: number }[]>([]);
 
   useEffect(() => {
     const el = gl.domElement;
@@ -43,7 +48,7 @@ export function Interaction() {
     const tablePoint = () => {
       raycaster.current.setFromCamera(pointer.current, camera);
       if (raycaster.current.ray.intersectPlane(plane.current, hitPoint.current)) {
-        return clampToTable({ x: hitPoint.current.x, y: CARD_Y + 0.04, z: hitPoint.current.z }, CARD_Y + 0.04);
+        return { x: hitPoint.current.x, y: CARD_Y + 0.06, z: hitPoint.current.z };
       }
       return null;
     };
@@ -69,8 +74,13 @@ export function Interaction() {
         useLocal.getState().closeDetail();
         useLocal.getState().setDragging(down.current.id);
         socket.emit('grab', down.current.id);
+        heldTarget.id = down.current.id;
       }
       if (down.current.dragged && down.current.id && pt) {
+        heldTarget.id = down.current.id;
+        heldTarget.position = pt;
+        trail.current.push({ t: performance.now(), ...pt });
+        if (trail.current.length > 6) trail.current.shift();
         socket.emit('move', { objectId: down.current.id, position: pt });
         useRoom.getState().patchObject({ id: down.current.id, position: pt });
       }
@@ -81,6 +91,7 @@ export function Interaction() {
       setPointer(e);
       const id = pick();
       down.current = { x: e.clientX, y: e.clientY, id, dragged: false };
+      trail.current = [];
     };
 
     const onUp = (e: PointerEvent) => {
@@ -90,7 +101,31 @@ export function Interaction() {
       down.current = null;
       const pt = tablePoint();
       if (state.dragged && state.id) {
-        socket.emit('release', { objectId: state.id, position: pt || undefined });
+        const now = performance.now();
+        const recent = trail.current.filter((p) => now - p.t < 120);
+        let linvel = { x: 0, y: 0.2, z: 0 };
+        if (recent.length >= 2) {
+          const a = recent[0];
+          const b = recent[recent.length - 1];
+          const dt = Math.max(0.016, (b.t - a.t) / 1000);
+          linvel = {
+            x: THREE.MathUtils.clamp((b.x - a.x) / dt, -4, 4),
+            y: 0.35,
+            z: THREE.MathUtils.clamp((b.z - a.z) / dt, -4, 4),
+          };
+        }
+        const angvel = { x: linvel.z * 1.4, y: linvel.x * 0.4, z: -linvel.x * 1.4 };
+        const pose = readPose(state.id);
+        applyLocalThrow(state.id, linvel, angvel);
+        socket.emit('release', {
+          objectId: state.id,
+          position: pose?.position || pt || undefined,
+          rotation: pose?.rotation,
+          linvel,
+          angvel,
+        });
+        playSfx(Math.hypot(linvel.x, linvel.z) > 1.2 ? 'throw' : 'chip');
+        heldTarget.id = null;
         useLocal.getState().setDragging(null);
         return;
       }
@@ -98,6 +133,17 @@ export function Interaction() {
         const room = useRoom.getState().room;
         const obj = room?.objects.find((o) => o.id === state.id);
         if (!obj) return;
+        if (obj.kind === 'dice') {
+          const pose = readPose(obj.id);
+          const value = pose ? diceValueFromQuat(pose.rotation) : undefined;
+          socket.emit('roll_dice', value);
+          playSfx('dice');
+          return;
+        }
+        if (obj.kind === 'chip' || obj.kind === 'votechip') {
+          playSfx('chip');
+          return;
+        }
         if (obj.kind === 'pack' || obj.kind === 'card') {
           useLocal.getState().openDetail({
             kind: obj.kind === 'pack' ? 'pack' : 'card',
@@ -129,13 +175,20 @@ export function Interaction() {
         else local.setMenuOpen(!local.menuOpen);
         return;
       }
+      if (e.code === 'KeyT') setPttHeld(true);
       const id = local.draggingId || local.hoveredId;
       if (!id || !room) return;
-      if (e.key === 'f' || e.key === 'F') socket.emit('flip', id);
+      if (e.key === 'f' || e.key === 'F') {
+        socket.emit('flip', id);
+        playSfx('card');
+      }
       if (e.key === 'r' || e.key === 'R') socket.emit('rotate', { objectId: id, delta: Math.PI / 8 });
       if (e.key === 'q' || e.key === 'Q') socket.emit('rotate', { objectId: id, delta: -Math.PI / 8 });
       if (e.key === 'e' || e.key === 'E') socket.emit('rotate', { objectId: id, delta: Math.PI / 8 });
-      if (e.key === 's' || e.key === 'S') socket.emit('shuffle');
+      if (e.key === 's' || e.key === 'S') {
+        socket.emit('shuffle');
+        playSfx('card');
+      }
       if (e.key === 'g' || e.key === 'G') socket.emit('gather');
       if (e.key === 'Alt') {
         e.preventDefault();
@@ -144,6 +197,7 @@ export function Interaction() {
     };
     const onUp = (e: KeyboardEvent) => {
       if (e.key === 'Alt') useLocal.getState().setAltZoom(false);
+      if (e.code === 'KeyT') setPttHeld(false);
     };
     window.addEventListener('keydown', onKey);
     window.addEventListener('keyup', onUp);
@@ -167,7 +221,13 @@ export function Interaction() {
           y: rect.top + ((-v.y + 1) / 2) * rect.height,
         };
       },
+      readPose,
+      socket,
+      voiceStats: () => (window as unknown as { __voiceStats?: () => unknown }).__voiceStats?.(),
     };
+    void import('../voice/rtc').then((m) => {
+      (window as unknown as { __voiceStats?: () => unknown }).__voiceStats = m.voiceStats;
+    });
   }, [camera, gl]);
 
   return null;
