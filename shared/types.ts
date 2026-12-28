@@ -100,6 +100,8 @@ export interface TableObject {
   voteOwnerId?: string | null;
   linvel?: Vec3;
   angvel?: Vec3;
+  /** Player whose client simulates the current impulse; when empty the host simulates. */
+  simBy?: string | null;
 }
 
 export interface PlayerPublic {

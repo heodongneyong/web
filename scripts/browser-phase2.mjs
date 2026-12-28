@@ -143,7 +143,9 @@ try {
     pass('voice-signaling', JSON.stringify({ hostVoice, guestVoice }));
   } else fail('voice-signaling', JSON.stringify({ hostVoice, guestVoice }));
   await host.click('[data-testid="mic-test-hud"]');
-  await sleep(800);
+  await host
+    .waitForFunction(() => /마이크 입력을 확인했습니다|마이크 시험에 실패/.test(document.body.innerText), { timeout: 10000 })
+    .catch(() => undefined);
   const micNote = await host.evaluate(() => document.body.innerText);
   if (micNote.includes('마이크 입력을 확인했습니다') || micNote.includes('마이크 시험에 실패')) {
     pass('mic-test', micNote.includes('확인했습니다') ? 'mic test succeeded' : 'mic test failed but UI reported it');
@@ -245,7 +247,8 @@ try {
     await host.mouse.move(p0.screen.x + 70, p0.screen.y - 40, { steps: 10 });
     await host.mouse.up();
     await sleep(900);
-    const p1 = await host.evaluate((id) => window.__pickside.getRoom().objects.find((o) => o.id === id)?.position, card.id);
+    // The thrower's own room snapshot is not updated by its pose messages, so live physics poses are read.
+    const p1 = await host.evaluate((id) => window.__pickside.readPose(id)?.position, card.id);
     const moved = p1 && (Math.hypot(p1.x - p0.x, p1.z - p0.z) > 0.03 || Math.abs(p1.y - p0.y) > 0.01);
     if (moved) pass('card-physics-drag', JSON.stringify({ p0, p1 }));
     else fail('card-physics-drag', JSON.stringify({ p0, p1 }));
@@ -254,24 +257,30 @@ try {
     const cards = await host.evaluate(() => window.__pickside.getRoom().objects.filter((o) => o.kind === 'card' && !o.locked).map((o) => o.id));
     if (cards.length >= 2) {
       const a = await host.evaluate((id) => {
-        const obj = window.__pickside.getRoom().objects.find((o) => o.id === id);
-        return window.__pickside.project(obj.position.x, obj.position.y, obj.position.z);
+        const p = window.__pickside.readPose(id).position;
+        return window.__pickside.project(p.x, p.y, p.z);
       }, cards[0]);
       const b = await host.evaluate((id) => {
-        const obj = window.__pickside.getRoom().objects.find((o) => o.id === id);
-        return { pos: obj.position, screen: window.__pickside.project(obj.position.x, obj.position.y, obj.position.z) };
+        const p = window.__pickside.readPose(id).position;
+        return { pos: p, screen: window.__pickside.project(p.x, p.y, p.z) };
       }, cards[1]);
       await host.mouse.move(a.x, a.y);
       await host.mouse.down();
       await host.mouse.move(b.screen.x, b.screen.y, { steps: 10 });
+      await sleep(400);
       await host.mouse.up();
-      await sleep(1000);
+      await sleep(1500);
       const stacked = await host.evaluate((ids) => {
-        const objs = ids.map((id) => window.__pickside.getRoom().objects.find((o) => o.id === id));
-        return { y0: objs[0]?.position.y, y1: objs[1]?.position.y, d: Math.hypot((objs[0]?.position.x || 0) - (objs[1]?.position.x || 0), (objs[0]?.position.z || 0) - (objs[1]?.position.z || 0)) };
+        const objs = ids.map((id) => window.__pickside.readPose(id).position);
+        return { y0: objs[0]?.y, y1: objs[1]?.y, d: Math.hypot((objs[0]?.x || 0) - (objs[1]?.x || 0), (objs[0]?.z || 0) - (objs[1]?.z || 0)) };
       }, cards.slice(0, 2));
       if (stacked.d < 0.18 && Math.abs((stacked.y0 || 0) - (stacked.y1 || 0)) > 0.008) pass('card-stack', JSON.stringify(stacked));
       else fail('card-stack', JSON.stringify(stacked));
+      const hostTop = await host.evaluate((id) => window.__pickside.readPose(id).position, cards[0]);
+      const guestTop = await guest.evaluate((id) => window.__pickside.readPose(id).position, cards[0]);
+      const syncGap = Math.hypot(hostTop.x - guestTop.x, hostTop.y - guestTop.y, hostTop.z - guestTop.z);
+      if (syncGap < 0.03) pass('card-pose-sync', JSON.stringify({ hostTop, guestTop, syncGap }));
+      else fail('card-pose-sync', JSON.stringify({ hostTop, guestTop, syncGap }));
       await host.screenshot({ path: `${OUT}/stack.png` });
     }
 

@@ -10,6 +10,7 @@ import {
   getPeerMute,
   getPeerVolume,
   isMicMuted,
+  isPttHeld,
   isPushToTalk,
   setMicMuted,
   setPeerMute,
@@ -175,10 +176,18 @@ function VoiceDock() {
           data-testid="ptt-hold"
           onPointerDown={() => setPttHeld(true)}
           onPointerUp={() => setPttHeld(false)}
+          onPointerLeave={() => setPttHeld(false)}
         >
           T 누르기
         </button>
         <button className="rounded-full bg-white/10 px-2 py-1" data-testid="mic-test-hud" onClick={async () => setNote(await testMic())}>마이크 시험</button>
+      </div>
+      <div className="mt-1 text-white/70" data-testid="voice-status">
+        {isMicMuted()
+          ? '내 마이크: 음소거'
+          : isPushToTalk() && !isPttHeld()
+            ? '내 마이크: T를 누르는 동안만 전송'
+            : '내 마이크: 전송 중'}
       </div>
       {room.players.filter((p) => p.id !== session.playerId && !p.practice).map((p) => (
         <div key={p.id} className="mt-2">
@@ -201,7 +210,7 @@ function VoiceDock() {
         </div>
       ))}
       {note ? <p className="mt-1 text-[#d4b15a]">{note}</p> : null}
-      {voiceFailed() ? <p className="mt-1 text-[#e06b5c]">{voiceFailed()} 채팅은 됩니다.</p> : null}
+      {voiceFailed() ? <p className="mt-1 text-[#e06b5c]">{voiceFailed()}</p> : null}
     </div>
   );
 }
@@ -245,6 +254,14 @@ export function Hud() {
           <div className="font-bold">{phaseLabel}</div>
           <div>{remain !== null ? `남은 시간 ${remain}초` : packNames || '카드팩을 골라 주세요'}</div>
           {room.condition ? <div className="mt-1 text-xs text-[#d4b15a]" data-testid="condition-text">조건 · {room.condition}</div> : null}
+          {room.mode === 'unanimous' && room.unanimousTries > 0 && room.phase !== 'round_end' ? (
+            <div className="mt-1 text-xs text-[#f2cc8f]" data-testid="unanimous-tries">만장일치 재토론 {room.unanimousTries}/2</div>
+          ) : null}
+          {room.mode === 'forced' && room.phase === 'discuss' ? (
+            <div className="mt-1 text-xs" data-testid="debate-status">
+              변론 {room.players.filter((p) => room.debateReady[p.id]).length}/{room.players.filter((p) => p.connected && !p.practice).length}
+            </div>
+          ) : null}
           {room.dice ? <div className="mt-1 text-xs" data-testid="dice-result">주사위 {room.dice.value} · {room.dice.nickname}</div> : null}
         </div>
         <div className="glass pointer-events-auto flex gap-2 rounded-2xl px-3 py-2 text-sm">

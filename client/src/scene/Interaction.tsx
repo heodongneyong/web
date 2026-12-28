@@ -8,10 +8,12 @@ import { useLocal } from '../store/local';
 import { useRoom } from '../store/room';
 import { useSession } from '../store/session';
 import { applyLocalThrow } from './bodies';
-import { diceValueFromQuat, heldTarget, readPose } from './physics';
+import { diceValueFromQuat, heldTarget, readPose, rememberSent } from './physics';
 import { setPttHeld } from '../voice/rtc';
 
 const DRAG_PX = 5;
+
+let lastRelease: unknown = null;
 
 export function Interaction() {
   const { camera, gl, scene } = useThree();
@@ -79,9 +81,18 @@ export function Interaction() {
       if (down.current.dragged && down.current.id && pt) {
         heldTarget.id = down.current.id;
         heldTarget.position = pt;
-        trail.current.push({ t: performance.now(), ...pt });
-        if (trail.current.length > 6) trail.current.shift();
+        // Browsers merge pointer moves into one event per frame, so the per-move samples (with their
+        // own timestamps) are needed to measure release speed at low frame rates.
+        const samples = e.getCoalescedEvents?.().length ? e.getCoalescedEvents() : [e];
+        for (const s of samples) {
+          setPointer(s);
+          const sp = tablePoint();
+          if (sp) trail.current.push({ t: s.timeStamp, ...sp });
+        }
+        setPointer(e);
+        if (trail.current.length > 24) trail.current.splice(0, trail.current.length - 24);
         socket.emit('move', { objectId: down.current.id, position: pt });
+        rememberSent(down.current.id, pt);
         useRoom.getState().patchObject({ id: down.current.id, position: pt });
       }
     };
@@ -101,25 +112,32 @@ export function Interaction() {
       down.current = null;
       const pt = tablePoint();
       if (state.dragged && state.id) {
-        const now = performance.now();
-        const recent = trail.current.filter((p) => now - p.t < 120);
-        let linvel = { x: 0, y: 0.2, z: 0 };
-        if (recent.length >= 2) {
-          const a = recent[0];
-          const b = recent[recent.length - 1];
+        const now = e.timeStamp;
+        const recent = trail.current.filter((p) => now - p.t < 100);
+        const kind = useRoom.getState().room?.objects.find((o) => o.id === state.id)?.kind;
+        const last = trail.current[trail.current.length - 1];
+        const heldStill = !last || now - last.t > 80;
+        const anchor = recent.length >= 2 ? recent[0] : trail.current[trail.current.length - 2];
+        let linvel = { x: 0, y: 0, z: 0 };
+        if (anchor && last && anchor !== last && !heldStill && kind !== 'votechip' && kind !== 'pack') {
+          const a = anchor;
+          const b = last;
           const dt = Math.max(0.016, (b.t - a.t) / 1000);
           linvel = {
-            x: THREE.MathUtils.clamp((b.x - a.x) / dt, -4, 4),
-            y: 0.35,
-            z: THREE.MathUtils.clamp((b.z - a.z) / dt, -4, 4),
+            x: THREE.MathUtils.clamp((b.x - a.x) / dt, -3, 3),
+            y: 0.25,
+            z: THREE.MathUtils.clamp((b.z - a.z) / dt, -3, 3),
           };
         }
-        const angvel = { x: linvel.z * 1.4, y: linvel.x * 0.4, z: -linvel.x * 1.4 };
+        const angvel = { x: linvel.z * 0.6, y: linvel.x * 0.3, z: -linvel.x * 0.6 };
+        lastRelease = { id: state.id, samples: trail.current.length, recent: recent.length, heldStill, msSinceLastMove: last ? now - last.t : null, linvel };
+        const throwable = kind !== 'votechip' && kind !== 'pack';
+        const releaseAt = heldTarget.id === state.id ? { ...heldTarget.position } : undefined;
+        if (throwable) applyLocalThrow(state.id, linvel, angvel, releaseAt);
         const pose = readPose(state.id);
-        applyLocalThrow(state.id, linvel, angvel);
         socket.emit('release', {
           objectId: state.id,
-          position: pose?.position || pt || undefined,
+          position: (throwable && releaseAt) || pose?.position || pt || undefined,
           rotation: pose?.rotation,
           linvel,
           angvel,
@@ -223,10 +241,15 @@ export function Interaction() {
       },
       readPose,
       socket,
+      lastRelease: () => lastRelease,
+      held: () => ({ id: heldTarget.id, position: { ...heldTarget.position } }),
       voiceStats: () => (window as unknown as { __voiceStats?: () => unknown }).__voiceStats?.(),
+      remoteAudioStats: () => (window as unknown as { __remoteAudioStats?: () => unknown }).__remoteAudioStats?.(),
     };
     void import('../voice/rtc').then((m) => {
-      (window as unknown as { __voiceStats?: () => unknown }).__voiceStats = m.voiceStats;
+      const w = window as unknown as { __voiceStats?: () => unknown; __remoteAudioStats?: () => unknown };
+      w.__voiceStats = m.voiceStats;
+      w.__remoteAudioStats = m.remoteAudioStats;
     });
   }, [camera, gl]);
 

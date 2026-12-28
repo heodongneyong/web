@@ -4,6 +4,26 @@ import type { Quat, Vec3 } from '@pickside/shared';
 export const bodies = new Map<string, RapierRigidBody>();
 export const localAuthority = new Set<string>();
 export const lastPoseSend = new Map<string, number>();
+/** Velocity key of the last throw this client started per object, so the server's echo is not replayed. */
+export const localThrowKey = new Map<string, string>();
+
+const sentPositions = new Map<string, Vec3[]>();
+
+/** Positions this client sent for an object (drag moves, release, poses); their echoes are not server placements. */
+export function rememberSent(id: string, p: Vec3) {
+  const list = sentPositions.get(id) || [];
+  list.push({ x: p.x, y: p.y, z: p.z });
+  if (list.length > 60) list.splice(0, list.length - 60);
+  sentPositions.set(id, list);
+}
+
+export function wasSent(id: string, p: Vec3, tolerance = 0.01) {
+  return (sentPositions.get(id) || []).some((s) => Math.hypot(s.x - p.x, s.y - p.y, s.z - p.z) < tolerance);
+}
+
+export function velocityKey(linvel: Vec3, angvel?: Vec3) {
+  return `${linvel.x},${linvel.y},${linvel.z},${angvel?.x || 0}`;
+}
 export const heldTarget = {
   id: null as string | null,
   position: { x: 0, y: 0.82, z: 0 } as Vec3,

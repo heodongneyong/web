@@ -24,7 +24,6 @@ import { PhysicsBody } from './bodies';
 import { useLocal } from '../store/local';
 import { useRoom } from '../store/room';
 import { useSession } from '../store/session';
-import { speakingLevel } from '../voice/rtc';
 
 function WoodTable() {
   return (
@@ -293,7 +292,9 @@ function Avatar({
   const hideLabels = useLocal((s) => Boolean(s.detail) || s.altZoom);
   const { position, yaw } = seatWorld(seat, maxPlayers);
   const scale = local ? 0.72 : 1;
-  const liveSpeak = speaking || speakingLevel(id) > 0.05;
+  const live = useRoom((s) => s.voicePeers[id]);
+  const liveMuted = live ? live.muted : muted;
+  const liveSpeak = !liveMuted && (live ? live.speaking : speaking);
   return (
     <group position={[position.x, 0, position.z]} rotation={[0, yaw, 0]} scale={scale}>
       <AvatarFigure look={look} color={color} />
@@ -313,7 +314,7 @@ function Avatar({
           <div className="rounded-full px-2 py-1 text-xs font-bold" style={{ background: 'rgba(10,12,20,0.7)', color, whiteSpace: 'nowrap' }}>
             {nickname}
             {voted ? ' · 투표 완료' : lobby && ready ? ' · 준비' : ''}
-            {muted ? ' · 음소거' : liveSpeak ? ' · 말하는 중' : ''}
+            {liveMuted ? ' · 음소거' : liveSpeak ? ' · 말하는 중' : ''}
           </div>
           {speech ? (
             <div

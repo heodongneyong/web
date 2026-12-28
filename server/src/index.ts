@@ -464,7 +464,7 @@ io.on('connection', (socket) => {
 
   socket.on('voice_state', (payload: { muted?: boolean; speaking?: boolean }) => withRoom((room, playerId) => {
     setVoiceState(room, playerId, payload?.muted !== false, Boolean(payload?.speaking));
-    socket.to(room.code).emit('voice_state', { playerId, muted: payload?.muted !== false, speaking: Boolean(payload?.speaking) && payload?.muted === false });
+    io.to(room.code).emit('voice_state', { playerId, muted: payload?.muted !== false, speaking: Boolean(payload?.speaking) && payload?.muted === false });
   }));
 
   socket.on('voice_signal', (payload: { to: string; data: unknown }) => {
@@ -486,7 +486,10 @@ io.on('connection', (socket) => {
         player.speaking = false;
         player.muted = true;
       }
-      for (const obj of room.objects) if (obj.ownerId === playerId) obj.ownerId = null;
+      for (const obj of room.objects) {
+        if (obj.ownerId === playerId) obj.ownerId = null;
+        if (obj.simBy === playerId) obj.simBy = null;
+      }
       if (playerSocket.get(playerId) === socket.id) playerSocket.delete(playerId);
       const humans = room.players.filter((p) => !p.practice && p.connected);
       if (humans.length === 0) {

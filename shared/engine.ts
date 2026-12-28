@@ -517,6 +517,8 @@ export function poseObject(
   const obj = room.objects.find((o) => o.id === objectId);
   if (!obj) return;
   if (obj.ownerId && obj.ownerId !== playerId) return;
+  if (obj.simBy && obj.simBy !== playerId) return;
+  if (!obj.simBy && room.hostId !== playerId) return;
   if (isProtected(room, obj) && obj.kind !== 'votechip') return;
   applyPose(obj, position, rotation, linvel, angvel);
 }
@@ -528,6 +530,7 @@ function returnIfOffTable(obj: TableObject) {
     obj.rotation = obj.kind === 'card' ? yawQuat(0, obj.faceUp) : { ...IDENTITY_QUAT };
     obj.linvel = { x: 0, y: 0, z: 0 };
     obj.angvel = { x: 0, y: 0, z: 0 };
+    obj.simBy = null;
     return true;
   }
   return false;
@@ -546,6 +549,7 @@ export function releaseObject(
   if (!obj || obj.ownerId !== playerId) return;
   if (position) applyPose(obj, position, rotation, linvel, angvel);
   obj.ownerId = null;
+  obj.simBy = obj.kind === 'votechip' ? null : playerId;
   if (obj.kind === 'pack' && obj.packId) {
     const selected = dist2(obj.position, CENTER) <= PACK_SELECT_RADIUS * PACK_SELECT_RADIUS;
     setPackSelected(room, obj.packId, selected, playerId);
@@ -1001,6 +1005,7 @@ function winnerOf(mode: GameMode, counts: { A: number; B: number }): VoteChoice 
   if (mode !== 'minority' && mode !== 'majority') return null;
   if (counts.A === counts.B) return 'tie';
   if (mode === 'majority') return counts.A > counts.B ? 'A' : 'B';
+  if (counts.A === 0 || counts.B === 0) return null;
   return counts.A < counts.B ? 'A' : 'B';
 }
 
@@ -1026,7 +1031,9 @@ export function finishFinal(room: InternalRoom) {
   }
   const winner = winnerOf(room.mode, counts);
   let modeNote = '';
-  if (room.mode === 'minority') modeNote = winner === 'tie' ? '소수결 · 동점' : `소수결 승자 ${winner}`;
+  if (room.mode === 'minority') {
+    modeNote = winner === 'tie' ? '소수결 · 동점' : winner ? `소수결 승자 ${winner}` : '소수결 · 모두 같은 쪽이라 소수 의견이 없습니다';
+  }
   if (room.mode === 'majority') modeNote = winner === 'tie' ? '다수결 · 동점' : `다수결 승자 ${winner}`;
   if (room.mode === 'persuade') modeNote = `설득으로 마음이 바뀐 사람 ${votes.filter((v) => v.changed).length}명`;
   if (room.mode === 'unanimous') modeNote = unanimous ? '만장일치 성공' : '만장일치에 이르지 못했습니다';
@@ -1069,6 +1076,7 @@ export function tidyObjects(room: InternalRoom) {
     obj.rotation = obj.kind === 'card' ? yawQuat(0, obj.faceUp) : { ...IDENTITY_QUAT };
     obj.linvel = { x: 0, y: 0, z: 0 };
     obj.angvel = { x: 0, y: 0, z: 0 };
+    obj.simBy = null;
   }
 }
 
@@ -1081,6 +1089,7 @@ export function shuffleLooseCards(room: InternalRoom, playerId: string) {
     card.linvel = { x: (Math.random() - 0.5) * 1.4, y: 0.6 + Math.random() * 0.5, z: (Math.random() - 0.5) * 1.4 };
     card.angvel = { x: (Math.random() - 0.5) * 8, y: (Math.random() - 0.5) * 6, z: (Math.random() - 0.5) * 8 };
     card.ownerId = null;
+    card.simBy = playerId;
   });
   const p = findPlayer(room, playerId);
   systemChat(room, `${p?.nickname ?? '누군가'} 님이 카드를 섞었습니다.`);
@@ -1093,6 +1102,7 @@ export function gatherCards(room: InternalRoom) {
     card.linvel = { x: 0, y: 0, z: 0 };
     card.angvel = { x: 0, y: 0, z: 0 };
     card.ownerId = null;
+    card.simBy = null;
   });
 }
 
@@ -1105,6 +1115,7 @@ export function rollDice(room: InternalRoom, playerId: string, value?: number): 
   dice.position = { ...dice.position, y: CARD_Y + 0.12 };
   dice.linvel = { x: (Math.random() - 0.5) * 1.2, y: 1.4, z: (Math.random() - 0.5) * 1.2 };
   dice.angvel = { x: 8 + Math.random() * 6, y: 6 + Math.random() * 6, z: 7 + Math.random() * 5 };
+  dice.simBy = playerId;
   const p = findPlayer(room, playerId);
   room.dice = { value: face, playerId, nickname: p?.nickname || '누군가', at: Date.now() };
   systemChat(room, `${p?.nickname ?? '누군가'} 님이 주사위를 굴려 ${face}이(가) 나왔습니다.`);
@@ -1124,6 +1135,7 @@ export function applyPrank(room: InternalRoom, playerId: string, kind: string): 
       obj.position = clampToTable(vec3((Math.random() - 0.5) * 1.1, CARD_Y + 0.08, (Math.random() - 0.5) * 1.1), CARD_Y + 0.08);
       obj.linvel = { x: (Math.random() - 0.5) * 1.6, y: 0.8, z: (Math.random() - 0.5) * 1.6 };
       obj.angvel = { x: Math.random() * 6, y: Math.random() * 4, z: Math.random() * 6 };
+      obj.simBy = playerId;
     }
   }
   const p = findPlayer(room, playerId);
