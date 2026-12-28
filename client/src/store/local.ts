@@ -18,6 +18,7 @@ interface LocalState {
   menuOpen: boolean;
   adultAsk: boolean;
   adultConsentAsk: boolean;
+  altZoom: boolean;
   openDetail: (detail: DetailTarget) => void;
   closeDetail: () => void;
   setHovered: (id: string | null) => void;
@@ -29,6 +30,7 @@ interface LocalState {
   setMenuOpen: (v: boolean) => void;
   setAdultAsk: (v: boolean) => void;
   setAdultConsentAsk: (v: boolean) => void;
+  setAltZoom: (v: boolean) => void;
 }
 
 const CAMERAS: CameraMode[] = ['player', 'top', 'free', 'center'];
@@ -43,6 +45,7 @@ export const useLocal = create<LocalState>((set, get) => ({
   menuOpen: false,
   adultAsk: false,
   adultConsentAsk: false,
+  altZoom: false,
   openDetail: (detail) => set({ detail }),
   closeDetail: () => set({ detail: null }),
   setHovered: (hoveredId) => set({ hoveredId }),
@@ -57,4 +60,5 @@ export const useLocal = create<LocalState>((set, get) => ({
   setMenuOpen: (menuOpen) => set({ menuOpen }),
   setAdultAsk: (adultAsk) => set({ adultAsk }),
   setAdultConsentAsk: (adultConsentAsk) => set({ adultConsentAsk }),
+  setAltZoom: (altZoom) => set({ altZoom }),
 }));

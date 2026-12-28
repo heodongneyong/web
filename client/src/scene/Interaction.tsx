@@ -137,9 +137,20 @@ export function Interaction() {
       if (e.key === 'e' || e.key === 'E') socket.emit('rotate', { objectId: id, delta: Math.PI / 8 });
       if (e.key === 's' || e.key === 'S') socket.emit('shuffle');
       if (e.key === 'g' || e.key === 'G') socket.emit('gather');
+      if (e.key === 'Alt') {
+        e.preventDefault();
+        useLocal.getState().setAltZoom(true);
+      }
+    };
+    const onUp = (e: KeyboardEvent) => {
+      if (e.key === 'Alt') useLocal.getState().setAltZoom(false);
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    window.addEventListener('keyup', onUp);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('keyup', onUp);
+    };
   }, []);
 
   useEffect(() => {

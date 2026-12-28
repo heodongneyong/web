@@ -15,6 +15,7 @@ import {
 import { cardBackTexture, cardFrontTexture, packTexture } from './cardTexture';
 import { useLocal } from '../store/local';
 import { useRoom } from '../store/room';
+import { useSession } from '../store/session';
 
 function WoodTable() {
   return (
@@ -60,15 +61,31 @@ function useObjectPose(obj: TableObject) {
 function PackMesh({ obj }: { obj: TableObject }) {
   const group = useObjectPose(obj);
   const hovered = useLocal((s) => s.hoveredId === obj.id);
+  const inspecting = useLocal((s) => Boolean(s.detail) || s.altZoom);
   const pack = obj.packId ? PACK_BY_ID[obj.packId] : null;
   const tex = pack ? packTexture(pack, Boolean(obj.selected)) : null;
   if (!pack || !tex) return null;
   return (
     <group ref={group} userData={{ objectId: obj.id }}>
-      <mesh castShadow position={[0, hovered ? 0.05 : 0.02, 0]} userData={{ objectId: obj.id }}>
-        <boxGeometry args={[0.22, 0.05, 0.3]} />
-        <meshStandardMaterial map={tex} roughness={0.45} />
+      <mesh castShadow position={[0, hovered ? 0.06 : 0.03, 0]} userData={{ objectId: obj.id }}>
+        <boxGeometry args={[0.38, 0.06, 0.5]} />
+        <meshStandardMaterial attach="material-0" color={pack.color} roughness={0.5} />
+        <meshStandardMaterial attach="material-1" color={pack.color} roughness={0.5} />
+        <meshStandardMaterial attach="material-2" map={tex} roughness={0.42} />
+        <meshStandardMaterial attach="material-3" color={pack.color} roughness={0.55} />
+        <meshStandardMaterial attach="material-4" color={pack.color} roughness={0.5} />
+        <meshStandardMaterial attach="material-5" color={pack.color} roughness={0.5} />
       </mesh>
+      {!inspecting ? (
+        <Html position={[0, 0.14, 0]} center distanceFactor={3.4} zIndexRange={[1, 0]} style={{ pointerEvents: 'none' }}>
+          <div
+            className="rounded-md px-2 py-0.5 text-[15px] font-bold leading-tight"
+            style={{ background: 'rgba(18,16,14,0.82)', color: '#f6efe2', whiteSpace: 'nowrap', fontFamily: '"Noto Sans KR", sans-serif' }}
+          >
+            {pack.shortName}
+          </div>
+        </Html>
+      ) : null}
     </group>
   );
 }
@@ -145,6 +162,7 @@ function Avatar({
   voted,
   speech,
   lobby,
+  local,
 }: {
   nickname: string;
   color: string;
@@ -154,10 +172,13 @@ function Avatar({
   voted: boolean;
   speech?: string;
   lobby: boolean;
+  local: boolean;
 }) {
+  const hideLabels = useLocal((s) => Boolean(s.detail) || s.altZoom);
   const { position, yaw } = seatWorld(seat, maxPlayers);
+  const scale = local ? 0.72 : 1;
   return (
-    <group position={[position.x, 0, position.z]} rotation={[0, yaw, 0]}>
+    <group position={[position.x, 0, position.z]} rotation={[0, yaw, 0]} scale={scale}>
       <mesh position={[0, 0.42, 0]} castShadow>
         <capsuleGeometry args={[0.16, 0.28, 6, 12]} />
         <meshStandardMaterial color={color} />
@@ -166,15 +187,22 @@ function Avatar({
         <sphereGeometry args={[0.14, 16, 16]} />
         <meshStandardMaterial color="#f3d7c4" />
       </mesh>
-      <Html position={[0, 1.08, 0]} center distanceFactor={6} zIndexRange={[10, 0]} style={{ pointerEvents: 'none' }}>
+      {!hideLabels ? (
+      <Html position={[0, 1.08, 0]} center distanceFactor={8} zIndexRange={[1, 0]} style={{ pointerEvents: 'none' }}>
         <div className="rounded-full px-2 py-1 text-xs font-bold" style={{ background: 'rgba(10,12,20,0.7)', color, whiteSpace: 'nowrap' }}>
           {nickname}
           {voted ? ' · 투표 완료' : lobby && ready ? ' · 준비' : ''}
         </div>
         {speech ? (
-          <div className="mt-1 max-w-[160px] rounded-xl bg-white/90 px-2 py-1 text-xs text-slate-900">{speech}</div>
+          <div
+            className="mt-1 rounded-xl bg-white/90 px-2 py-1 text-left text-xs leading-snug text-slate-900"
+            style={{ width: 168, whiteSpace: 'normal', overflowWrap: 'anywhere', wordBreak: 'break-word' }}
+          >
+            {speech}
+          </div>
         ) : null}
       </Html>
+      ) : null}
     </group>
   );
 }
@@ -200,6 +228,8 @@ function Cursors() {
 export function TableScene() {
   const room = useRoom((s) => s.room);
   const speech = useRoom((s) => s.speech);
+  const playerId = useSession((s) => s.playerId);
+  const inspecting = useLocal((s) => s.detail?.kind === 'card' || s.altZoom);
   const objects = room?.objects || [];
   const physicsReady = useMemo(() => true, []);
 
@@ -220,22 +250,25 @@ export function TableScene() {
           if (obj.kind === 'card') return <CardMesh key={obj.id} obj={obj} />;
           return <PropMesh key={obj.id} obj={obj} />;
         })}
-        {(room?.players || []).map((p) => {
-          const bubble = speech[p.id] && Date.now() - speech[p.id].at < 4000 ? speech[p.id].text : undefined;
-          return (
-            <Avatar
-              key={p.id}
-              nickname={p.nickname}
-              color={p.color}
-              seat={p.seat}
-              maxPlayers={room?.maxPlayers || 4}
-              ready={p.ready}
-              voted={p.voted}
-              lobby={room?.phase === 'lobby'}
-              speech={bubble}
-            />
-          );
-        })}
+        {inspecting
+          ? null
+          : (room?.players || []).map((p) => {
+              const bubble = speech[p.id] && Date.now() - speech[p.id].at < 4000 ? speech[p.id].text : undefined;
+              return (
+                <Avatar
+                  key={p.id}
+                  nickname={p.nickname}
+                  color={p.color}
+                  seat={p.seat}
+                  maxPlayers={room?.maxPlayers || 4}
+                  ready={p.ready}
+                  voted={p.voted}
+                  lobby={room?.phase === 'lobby'}
+                  local={p.id === playerId}
+                  speech={bubble}
+                />
+              );
+            })}
         <Cursors />
       </Physics>
     </>

@@ -9,10 +9,12 @@ import { useRoom } from './store/room';
 import { useSession } from './store/session';
 import { HelpModals, Menu } from './ui/Menu';
 import { AdultModals, AnimateLayer, ChatPanel, Hud, Toast } from './ui/Overlays';
+import { CardInspect } from './ui/CardInspect';
 
 export default function App() {
   const screen = useSession((s) => s.screen);
   const room = useRoom((s) => s.room);
+  const inspectingCard = useLocal((s) => s.detail?.kind === 'card' || s.altZoom);
   const inTable = screen === 'table' && Boolean(room);
 
   useEffect(() => {
@@ -32,16 +34,19 @@ export default function App() {
     const join = params.get('join');
     if (join) useSession.getState().setScreen('join');
 
-    const code = useSession.getState().roomCode;
-    const playerId = useSession.getState().playerId;
-    if (code && playerId) {
+    const restore = () => {
+      const code = useSession.getState().roomCode;
+      const playerId = useSession.getState().playerId;
+      if (!code || !playerId) return;
       emitAck<AckRoom>('reconnect_room', { code, playerId }).then((res) => {
         if (res.ok) {
           useRoom.getState().setRoom(res.room);
           useSession.getState().setPlayer(res.playerId, res.room.code);
         }
       }).catch(() => undefined);
-    }
+    };
+    restore();
+    socket.on('connect', restore);
 
     return () => {
       socket.off('room_state', onState);
@@ -49,6 +54,7 @@ export default function App() {
       socket.off('object_patch', onPatch);
       socket.off('speech', onSpeech);
       socket.off('error_message', onError);
+      socket.off('connect', restore);
     };
   }, []);
 
@@ -75,9 +81,11 @@ export default function App() {
       {!inTable ? <Menu /> : null}
       {inTable ? (
         <>
-          <Hud />
-          <ChatPanel />
+          {inspectingCard ? null : <Hud />}
           <AnimateLayer />
+          <CardInspect />
+          <CardInspect temporary />
+          <ChatPanel />
           <AdultModals />
         </>
       ) : null}

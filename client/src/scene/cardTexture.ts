@@ -3,6 +3,12 @@ import type { PackMeta, PublicCard, Question } from '@pickside/shared';
 import { PACK_BY_ID } from '@pickside/shared';
 
 const cache = new Map<string, THREE.CanvasTexture>();
+let fontEpoch = 0;
+
+export function bumpFontEpoch() {
+  fontEpoch += 1;
+  cache.clear();
+}
 
 function wrapText(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): string[] {
   const chars = [...text];
@@ -35,37 +41,40 @@ function makeCanvas(draw: (ctx: CanvasRenderingContext2D, w: number, h: number) 
 }
 
 export function packTexture(pack: PackMeta, selected: boolean) {
-  const key = `pack:${pack.id}:${selected}`;
+  const key = `pack:${fontEpoch}:${pack.id}:${selected}`;
   const hit = cache.get(key);
   if (hit) return hit;
   const tex = makeCanvas((ctx, w, h) => {
     ctx.fillStyle = pack.color;
     ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = 'rgba(255,255,255,0.12)';
-    for (let i = 0; i < 8; i++) ctx.fillRect(24, 40 + i * 28, w - 48, 8);
     ctx.fillStyle = pack.accent;
-    ctx.fillRect(28, 28, w - 56, h - 56);
+    ctx.fillRect(22, 22, w - 44, h - 44);
     ctx.fillStyle = pack.color;
-    ctx.font = '700 42px "Noto Sans KR", sans-serif';
+    roundRect(ctx, 48, 56, w - 96, 70, 16);
+    ctx.fill();
+    ctx.fillStyle = '#f6efe2';
+    ctx.font = '700 28px "Noto Sans KR", sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText(pack.icon, w / 2, 180);
-    ctx.font = '700 36px "Noto Sans KR", sans-serif';
-    const lines = wrapText(ctx, pack.shortName, w - 120);
-    lines.forEach((line, i) => ctx.fillText(line, w / 2, 280 + i * 46));
-    ctx.font = '500 22px "Noto Sans KR", sans-serif';
-    ctx.fillText(pack.heat, w / 2, 430);
+    ctx.fillText(pack.heat, w / 2, 102);
+    ctx.fillStyle = '#1b1d27';
+    ctx.font = '700 96px "Noto Sans KR", sans-serif';
+    const lines = wrapText(ctx, pack.shortName, w - 56);
+    lines.forEach((line, i) => ctx.fillText(line, w / 2, 280 + i * 100));
+    ctx.font = '500 28px "Noto Sans KR", sans-serif';
+    ctx.fillStyle = '#3a3140';
+    wrapText(ctx, pack.name, w - 72).slice(0, 2).forEach((line, i) => ctx.fillText(line, w / 2, 470 + i * 36));
     if (selected) {
-      ctx.strokeStyle = '#f2cc8f';
-      ctx.lineWidth = 16;
-      ctx.strokeRect(18, 18, w - 36, h - 36);
+      ctx.strokeStyle = '#d4b15a';
+      ctx.lineWidth = 18;
+      ctx.strokeRect(16, 16, w - 32, h - 32);
     }
-  }, 384, 512);
+  }, 512, 640);
   cache.set(key, tex);
   return tex;
 }
 
 export function cardBackTexture() {
-  const key = 'card-back';
+  const key = `card-back:${fontEpoch}`;
   const hit = cache.get(key);
   if (hit) return hit;
   const tex = makeCanvas((ctx, w, h) => {
@@ -80,44 +89,57 @@ export function cardBackTexture() {
     ctx.font = '700 48px "Noto Sans KR", sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('PickSide', w / 2, h / 2);
-  }, 384, 536);
+  }, 512, 720);
   cache.set(key, tex);
   return tex;
 }
 
-export function cardFrontTexture(card: Pick<PublicCard, 'title' | 'optionA' | 'optionB' | 'packId' | 'packName'> | Question) {
+export function cardFrontTexture(
+  card: Pick<PublicCard, 'title' | 'optionA' | 'optionB' | 'packId' | 'packName' | 'extra' | 'difficulty' | 'index'> | Question,
+  hidden = false,
+) {
   const packId = 'packId' in card ? card.packId : 'mild';
   const pack = PACK_BY_ID[packId as keyof typeof PACK_BY_ID];
-  const title = card.title || '';
-  const a = card.optionA || '';
-  const b = card.optionB || '';
-  const key = `front:${packId}:${title}:${a}:${b}`;
+  const title = hidden ? '아직 공개되지 않은 카드' : card.title || '';
+  const a = hidden ? '뒷면만 보입니다' : card.optionA || '';
+  const b = hidden ? '내용을 볼 수 없습니다' : card.optionB || '';
+  const extra = hidden ? '' : ('extra' in card ? card.extra || '' : '');
+  const key = `front:${fontEpoch}:${hidden}:${packId}:${title}:${a}:${b}:${extra}`;
   const hit = cache.get(key);
   if (hit) return hit;
   const tex = makeCanvas((ctx, w, h) => {
-    ctx.fillStyle = '#f6efe2';
+    ctx.fillStyle = '#f7f1e6';
     ctx.fillRect(0, 0, w, h);
     ctx.fillStyle = pack?.color || '#3d4f8a';
-    ctx.fillRect(0, 0, w, 78);
+    ctx.fillRect(0, 0, w, 92);
     ctx.fillStyle = '#f6efe2';
-    ctx.font = '700 26px "Noto Sans KR", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(pack?.shortName || '카드', w / 2, 50);
-    ctx.fillStyle = '#1b1d27';
     ctx.font = '700 30px "Noto Sans KR", sans-serif';
-    wrapText(ctx, title, w - 64).slice(0, 2).forEach((line, i) => ctx.fillText(line, w / 2, 130 + i * 38));
+    ctx.textAlign = 'center';
+    ctx.fillText(pack?.name || '카드', w / 2, 58);
+    ctx.fillStyle = '#1b1d27';
+    ctx.font = '700 36px "Noto Sans KR", sans-serif';
+    wrapText(ctx, title, w - 72).slice(0, 3).forEach((line, i) => ctx.fillText(line, w / 2, 160 + i * 46));
     ctx.fillStyle = '#4f7fe0';
-    roundRect(ctx, 36, 230, w - 72, 150, 18);
+    roundRect(ctx, 40, 300, w - 80, 150, 18);
     ctx.fill();
     ctx.fillStyle = '#fff';
-    ctx.font = '700 26px "Noto Sans KR", sans-serif';
-    wrapText(ctx, `A  ${a}`, w - 110).slice(0, 3).forEach((line, i) => ctx.fillText(line, w / 2, 285 + i * 34));
+    ctx.font = '700 30px "Noto Sans KR", sans-serif';
+    wrapText(ctx, `A  ${a}`, w - 120).slice(0, 3).forEach((line, i) => ctx.fillText(line, w / 2, 355 + i * 36));
+    ctx.fillStyle = '#6b4226';
+    ctx.font = '700 24px "Noto Sans KR", sans-serif';
+    ctx.fillText('VS', w / 2, 485);
     ctx.fillStyle = '#e06b5c';
-    roundRect(ctx, 36, 410, w - 72, 150, 18);
+    roundRect(ctx, 40, 510, w - 80, 150, 18);
     ctx.fill();
     ctx.fillStyle = '#fff';
-    wrapText(ctx, `B  ${b}`, w - 110).slice(0, 3).forEach((line, i) => ctx.fillText(line, w / 2, 465 + i * 34));
-  }, 384, 536);
+    ctx.font = '700 30px "Noto Sans KR", sans-serif';
+    wrapText(ctx, `B  ${b}`, w - 120).slice(0, 3).forEach((line, i) => ctx.fillText(line, w / 2, 565 + i * 36));
+    if (extra) {
+      ctx.fillStyle = '#5a4636';
+      ctx.font = '500 22px "Noto Sans KR", sans-serif';
+      wrapText(ctx, `추가 조건 · ${extra}`, w - 80).slice(0, 2).forEach((line, i) => ctx.fillText(line, w / 2, 700 + i * 28));
+    }
+  }, 640, 900);
   cache.set(key, tex);
   return tex;
 }

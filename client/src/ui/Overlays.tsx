@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { PACKS, PACK_BY_ID, PHASE_LABEL, questionById, sampleQuestions, type VoteChoice } from '@pickside/shared';
 import { socket } from '../net/socket';
 import { useLocal } from '../store/local';
@@ -7,6 +7,10 @@ import { useRoom } from '../store/room';
 import { useSession } from '../store/session';
 
 export function CardDetail() {
+  return null;
+}
+
+function LegacyCardDetail() {
   const detail = useLocal((s) => s.detail);
   const close = useLocal((s) => s.closeDetail);
   const room = useRoom((s) => s.room);
@@ -123,7 +127,7 @@ export function PackDetail() {
   };
 
   return (
-    <div className="absolute inset-0 z-30 flex items-center justify-center bg-black/50 backdrop-blur-sm" onClick={close} data-testid="pack-detail">
+    <div className="fixed inset-0 z-[100000] flex items-center justify-center bg-black/50 backdrop-blur-sm" onClick={close} data-testid="pack-detail">
       <motion.div
         initial={{ opacity: 0, y: 24, scale: 0.92 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -159,20 +163,34 @@ export function PackDetail() {
 export function ChatPanel() {
   const room = useRoom((s) => s.room);
   const hidden = useLocal((s) => s.chatHidden);
+  const inspecting = useLocal((s) => s.detail?.kind === 'card' || s.altZoom);
   const scale = useLocal((s) => s.chatScale);
   const setHidden = useLocal((s) => s.setChatHidden);
   const setScale = useLocal((s) => s.setChatScale);
   const [text, setText] = useState('');
+  const logRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = logRef.current;
+    if (!el) return;
+    const pin = () => { el.scrollTop = el.scrollHeight; };
+    pin();
+    const frame = requestAnimationFrame(pin);
+    return () => cancelAnimationFrame(frame);
+  }, [room?.chat.length, inspecting, hidden]);
   if (!room) return null;
   if (hidden) {
     return (
-      <button className="glass absolute bottom-4 left-4 z-20 rounded-full px-3 py-2 text-sm" onClick={() => setHidden(false)}>
+      <button className="glass absolute bottom-4 left-4 z-[100001] rounded-full px-3 py-2 text-sm" onClick={() => setHidden(false)}>
         채팅 열기
       </button>
     );
   }
   return (
-    <div className="glass absolute bottom-4 left-4 z-20 flex w-[min(360px,42vw)] flex-col rounded-2xl p-3" style={{ transform: `scale(${scale})`, transformOrigin: 'bottom left' }} data-testid="chat-panel">
+    <div
+      className={`glass absolute bottom-4 left-4 z-[100001] flex min-w-0 flex-col rounded-2xl p-3 ${inspecting ? 'w-[min(280px,30vw)]' : 'w-[min(380px,44vw)]'}`}
+      style={{ fontSize: `${scale}rem` }}
+      data-testid="chat-panel"
+    >
       <div className="mb-2 flex items-center justify-between text-xs text-[#d4b15a]">
         <span>채팅</span>
         <div className="flex gap-2">
@@ -181,9 +199,9 @@ export function ChatPanel() {
           <button onClick={() => setHidden(true)}>숨기기</button>
         </div>
       </div>
-      <div className="mb-2 h-36 overflow-y-auto text-sm">
+      <div ref={logRef} className="chat-log mb-2 h-40 overflow-x-hidden overflow-y-auto pb-1 text-sm" data-testid="chat-log">
         {room.chat.map((m) => (
-          <div key={m.id} className="mb-1 leading-snug">
+          <div key={m.id} className="chat-line mb-1 leading-snug">
             <span style={{ color: m.color }} className="font-bold">{m.nickname}</span>
             <span className="text-[#f6efe2]"> · {m.text}</span>
           </div>
@@ -312,6 +330,7 @@ export function Hud() {
       <div className="absolute bottom-4 right-4 z-20 flex flex-col gap-2">
         <button className="glass rounded-xl px-3 py-2 text-sm" onClick={() => local.cycleCamera()}>카메라 전환</button>
         <button className="glass rounded-xl px-3 py-2 text-sm" onClick={() => socket.emit('tidy')}>오브젝트 정리</button>
+        <div className="glass rounded-xl px-3 py-2 text-xs text-white/60">주사위·칩 · 조작 준비 중</div>
         <div className="glass rounded-xl px-3 py-2 text-xs text-white/60">리액션 · 준비 중</div>
       </div>
 
@@ -428,7 +447,6 @@ export function Toast() {
 export function AnimateLayer() {
   return (
     <AnimatePresence>
-      <CardDetail key="card-detail" />
       <PackDetail key="pack-detail" />
     </AnimatePresence>
   );

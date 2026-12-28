@@ -13,7 +13,7 @@ export function CameraRig({ living }: { living: boolean }) {
   const playerId = useSession((s) => s.playerId);
   const target = useRef(new THREE.Vector3(0, 0.8, 0));
   const desired = useRef(new THREE.Vector3(0, 3.2, 4.2));
-  const spherical = useRef({ theta: 0.2, phi: 1.05, radius: 4.4 });
+  const spherical = useRef({ theta: 0, phi: 1.05, radius: 4.4 });
   const pan = useRef(new THREE.Vector3());
   const drag = useRef<{ btn: number; x: number; y: number } | null>(null);
 
@@ -64,7 +64,7 @@ export function CameraRig({ living }: { living: boolean }) {
       if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA')) return;
       if (e.code === 'Space') {
         e.preventDefault();
-        spherical.current = { theta: 0.15, phi: 1.05, radius: 4.4 };
+        spherical.current = { theta: 0, phi: 1.05, radius: 4.4 };
         pan.current.set(0, 0, 0);
         useLocal.getState().setCameraMode('player');
       }
@@ -97,17 +97,13 @@ export function CameraRig({ living }: { living: boolean }) {
       target.current.set(pan.current.x, 0.75, pan.current.z);
     } else {
       const back = seat.position;
-      const look = new THREE.Vector3(0, 0.78, 0);
       const dir = new THREE.Vector3(back.x, 0, back.z).normalize();
-      desired.current.set(dir.x * 3.35, 2.35, dir.z * 3.35);
-      target.current.copy(look);
-      const { theta, phi, radius } = spherical.current;
-      if (Math.abs(theta) > 0.01 || Math.abs(phi - 1.05) > 0.01 || Math.abs(radius - 4.4) > 0.01) {
-        desired.current.set(
-          dir.x * radius * 0.7 + Math.sin(theta) * 0.8,
-          Math.max(1.2, 1.4 + Math.cos(phi)),
-          dir.z * radius * 0.7 + Math.cos(theta) * 0.8,
-        );
+      const radius = spherical.current.radius;
+      desired.current.set(dir.x * (radius + 0.15), 3.15, dir.z * (radius + 0.15));
+      target.current.set(-dir.x * 0.05, 0.58, -dir.z * 0.05);
+      if (Math.abs(spherical.current.theta) > 0.02) {
+        desired.current.x += Math.sin(spherical.current.theta) * 0.9;
+        desired.current.z += Math.cos(spherical.current.theta) * 0.35;
       }
     }
     desired.current.y = Math.max(desired.current.y, 1.12);

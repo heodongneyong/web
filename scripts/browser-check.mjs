@@ -67,6 +67,7 @@ try {
   await page.setViewport({ width: 1920, height: 1080 });
   await page.goto(BASE, { waitUntil: 'domcontentloaded', timeout: 30000 });
   await page.waitForSelector('[data-testid="nickname"]');
+  await sleep(900);
   await page.screenshot({ path: `${OUT}/menu-1920.png` });
   const menuText = await page.evaluate(() => document.body.innerText);
   if (menuText.includes('방 만들기') && menuText.includes('준비 중')) pass('menu-ko', 'Korean menu and coming-soon labels');
@@ -208,14 +209,23 @@ try {
   const cardId = await page.evaluate(() => window.__pickside.getRoom().currentCard.objectId);
   const cardScreen = await projectObject(page, cardId);
   await page.mouse.click(cardScreen.x, cardScreen.y);
-  await sleep(400);
+  await sleep(1200);
   const faceDownDetail = await page.evaluate(() => {
     const d = document.querySelector('[data-testid="card-detail"]');
-    return d ? d.innerText : '';
+    const title = window.__pickside.getRoom()?.currentCard?.title || '';
+    return {
+      open: Boolean(d),
+      hidden: d?.getAttribute('data-hidden') || '',
+      face: d?.getAttribute('data-face') || '',
+      text: d ? d.innerText : '',
+      leaked: Boolean(title && d?.innerText?.includes(title)),
+    };
   });
-  if (faceDownDetail.includes('공개되지 않은') || faceDownDetail.includes('뒷면')) pass('facedown-hides-front', 'detail did not leak question');
-  else if (!faceDownDetail) fail('facedown-hides-front', 'detail did not open on click');
-  else fail('facedown-hides-front', faceDownDetail.slice(0, 180));
+  await page.screenshot({ path: `${OUT}/card-detail-facedown.png` });
+  if (faceDownDetail.open && faceDownDetail.hidden === 'true' && faceDownDetail.face === 'back' && !faceDownDetail.leaked) {
+    pass('facedown-hides-front', 'detail showed the card back and did not leak the question');
+  } else if (!faceDownDetail.open) fail('facedown-hides-front', 'detail did not open on click');
+  else fail('facedown-hides-front', JSON.stringify(faceDownDetail));
   await page.keyboard.press('Escape');
 
   await page.bringToFront();
@@ -246,7 +256,10 @@ try {
   else fail('local-only-zoom', JSON.stringify({ aDetail, bDetail, samePos, tableBefore, tableAfter }));
   await page.screenshot({ path: `${OUT}/card-detail-host.png` });
   await pageB.screenshot({ path: `${OUT}/card-detail-guest.png` });
-  await page.keyboard.press('Escape');
+  const closeDetail = await page.$('[data-testid="detail-close"]');
+  if (closeDetail) await closeDetail.click();
+  else await page.keyboard.press('Escape');
+  await sleep(250);
 
   const secretBefore = await pageB.evaluate(() => window.__pickside.getRoom());
   await page.click('[data-testid="vote-a"]');
